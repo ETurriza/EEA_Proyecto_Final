@@ -53,3 +53,12 @@ def test_unir_lineas_hasta_fin_de_oracion():
         "México aún carece de políticas públicas y marco jurídico.",
         "Nuevo párrafo.",
     ]
+
+
+def test_reparar_glotip():
+    from scripts.convertir.rag import _mayuscula_intercalada, _reparar_glotip
+
+    assert _reparar_glotip("7his region comprises of &anada\x0f 0exico") == "This region comprises of Canada, Mexico"
+    assert _reparar_glotip("\x0bб per cent\x0c in вавв") == "(1 per cent) in 2022"
+    assert _reparar_glotip("pre-pandemic") == "pre-pandemic"
+    assert _mayuscula_intercalada("the maMority, subseTuent") == "the majority, subsequent"

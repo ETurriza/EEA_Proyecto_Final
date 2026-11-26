@@ -4,9 +4,11 @@ Originales en data/raw/rag/fuente/ (PDFs) y data/raw/rag/fuente/web/ (HTML de no
 El texto se extrae por párrafos (separados por una línea en blanco) para que el
 cargador los agrupe en fragmentos sin partir ideas a la mitad.
 
-Excluido: UNODC, Global Report on Trafficking in Persons 2024 (GLOTIP2024_BOOK.pdf).
-No tiene secciones sobre México (solo la región "North America" agregada con Canadá
-y EUA) y una de sus fuentes está mal codificada en el PDF ("0exico", "7he").
+UNODC, Global Report on Trafficking in Persons 2024 (GLOTIP2024_BOOK.pdf): solo se
+toman las secciones regionales de América Latina (Centroamérica y el Caribe,
+Norteamérica, donde aparece México junto con Canadá y EUA, y Sudamérica). Su fuente
+OpenSans-Regular está mal codificada en el PDF ("0exico", "7he", números en cirílico);
+_reparar_glotip() la corrige.
 """
 
 import re
@@ -80,6 +82,22 @@ DOCUMENTOS = [
      "2025-11-10"),
 ]
 
+# Documentos de los que solo se usa un rango de páginas y que necesitan reparación.
+UNODC = (
+    "unodc_glotip_2024_latam", "GLOTIP2024_BOOK.pdf",
+    "Global Report on Trafficking in Persons 2024: secciones regionales de América Latina "
+    "(Centroamérica y el Caribe; Norteamérica, incluye México; Sudamérica). En inglés",
+    "UNODC (Oficina de las Naciones Unidas contra la Droga y el Delito)",
+    "https://www.unodc.org/documents/data-and-analysis/glotip/2024/GLOTIP2024_BOOK.pdf",
+    "2024-12",
+)
+UNODC_PAGINAS = range(127, 144)  # índices 0-based; páginas impresas 126–142
+_FUENTE_ROTA = "OpenSans-Regular"
+_FUENTE_GRAFICAS = "OpenSans"  # etiquetas y ejes de gráficas, con otro cifrado: se descartan
+_TITULOS = {"eǀstice": "Justice", "ǝ": "w"}  # fuente Bitter-Medium de los títulos
+_GLIFOS = {"E": "b", "[": "x", "\\": "y", "]": "z", "\u038b": "fi", "\u038c": "fl",
+           "\u0201": "—", "\u0206": "’", "\u0209": "“", "\u020a": "”"}
+
 # Párrafos de navegación, suscripción o publicidad que traen las páginas web.
 _RUIDO_WEB = re.compile(
     r"suscr[ií]b|javascript|newsletter|bolet[ií]n de noticias|todos los derechos|"
@@ -88,13 +106,57 @@ _RUIDO_WEB = re.compile(
 )
 
 
-def _parrafos_pdf(ruta) -> list[str]:
+def _reparar_glotip(texto: str) -> str:
+    """En esa fuente las mayúsculas y la puntuación vienen desplazadas 29 posiciones
+    ('7' → 'T', '\\x0f' → ',') y los dígitos en cirílico ('в' → '2')."""
+    salida = []
+    for c in texto:
+        o = ord(c)
+        if c in " -":
+            salida.append(c)
+        elif o < 32 or 37 <= o <= 58:
+            salida.append(chr(o + 29))
+        elif 0x430 <= o <= 0x439:  # а..й
+            salida.append(chr(o - 0x400))
+        else:
+            salida.append(_GLIFOS.get(c, c))
+    return "".join(salida)
+
+
+def _mayuscula_intercalada(texto: str) -> str:
+    """Una mayúscula en medio de una palabra en minúsculas también viene desplazada
+    ("maMority" → "majority", "subseTuent" → "subsequent"). Se aplica por línea porque
+    la letra puede caer en el borde entre dos fragmentos de texto."""
+    return re.sub(r"(?<=[a-z])[D-\]](?=[a-z])", lambda m: chr(ord(m[0]) + 29), texto)
+
+
+def _bloques_reparados(pagina: pymupdf.Page) -> list[str]:
+    bloques = []
+    for b in pagina.get_text("dict")["blocks"]:
+        lineas = []
+        for linea in b.get("lines", []):
+            texto = "".join(
+                _reparar_glotip(s["text"]) if s["font"] == _FUENTE_ROTA else s["text"]
+                for s in linea["spans"]
+                if s["font"] != _FUENTE_GRAFICAS
+            )
+            for malo, bueno in _TITULOS.items():
+                texto = texto.replace(malo, bueno)
+            lineas.append(_mayuscula_intercalada(texto))
+        bloques.append(" ".join(lineas))
+    return bloques
+
+
+def _parrafos_pdf(ruta, paginas=None, reparar=False) -> list[str]:
     parrafos = []
-    for pagina in pymupdf.open(ruta):
-        for bloque in pagina.get_text("blocks"):
-            if bloque[6] != 0:  # 0 = texto, 1 = imagen
-                continue
-            texto = " ".join(bloque[4].split())
+    doc = pymupdf.open(ruta)
+    for pagina in (doc[i] for i in (paginas or range(doc.page_count))):
+        if reparar:
+            textos = _bloques_reparados(pagina)
+        else:
+            textos = [b[4] for b in pagina.get_text("blocks") if b[6] == 0]  # 0 = texto
+        for crudo in textos:
+            texto = " ".join(crudo.split())
             texto = re.sub(r"(\w)- (\w)", r"\1\2", texto)  # palabras cortadas con guion
             if len(texto) >= 3 and not texto.isdigit():
                 parrafos.append(texto)
@@ -148,12 +210,17 @@ def _parrafos_html(ruta) -> list[str]:
 def convertir() -> list[dict]:
     TEXTOS.mkdir(parents=True, exist_ok=True)
     catalogo = []
-    for id_, archivo, titulo, fuente, url, fecha in DOCUMENTOS:
+    for id_, archivo, titulo, fuente, url, fecha in DOCUMENTOS + [UNODC]:
         ruta = FUENTE / archivo
         if not ruta.exists():
             print(f"FALTA {ruta.relative_to(RAW)}; se omite {id_}")
             continue
-        parrafos = _parrafos_html(ruta) if ruta.suffix == ".html" else _parrafos_pdf(ruta)
+        if ruta.suffix == ".html":
+            parrafos = _parrafos_html(ruta)
+        elif id_ == UNODC[0]:
+            parrafos = _parrafos_pdf(ruta, UNODC_PAGINAS, reparar=True)
+        else:
+            parrafos = _parrafos_pdf(ruta)
         texto = "\n\n".join(parrafos)
         (TEXTOS / f"{id_}.txt").write_text(texto, encoding="utf-8")
         print(f"  {id_}: {len(texto):,} caracteres")

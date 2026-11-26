@@ -11,11 +11,12 @@ Investigación hecha el 25-nov-2026. Las URLs se abrieron y revisaron salvo las 
 | Padrón de seguridad de Oaxaca (PDF) | 98 autorizaciones estatales |
 | SAT 69-B + No localizados | 65,668 registros (69-B solo "Presunto" y "Definitivo") |
 | Periódico de Ofertas CDMX, 2a quincena nov-2026 | 432 vacantes legítimas |
-| RAG: Colmex ×4, REDIM, gob.mx, SSPE Chihuahua, Quinto Elemento, CONNECTAS, InSight Crime, Milenio | 11 documentos, 352 fragmentos |
+| RAG: Colmex ×4, REDIM, gob.mx, SSPE Chihuahua, Quinto Elemento, CONNECTAS, InSight Crime, Milenio, UNODC (solo América Latina) | 12 documentos |
 
 **Descartados:**
 - **Lista AFAC** (`listado-empresas-seguridad-autorizados-vigentes-nov23…pdf`): no es el padrón de la DGSP. Es la lista de acreditaciones para seguridad **aeroportuaria** de la Agencia Federal de Aviación Civil, con vigencias vencidas en 2024. El padrón DGSP la cubre.
-- **UNODC GLOTIP 2024**: no tiene secciones sobre México (solo la región "North America" agregada con Canadá y EUA), y una de sus fuentes está mal codificada en el PDF ("0exico", "7he").
+
+**Parcial:** del **UNODC GLOTIP 2024** solo entran las secciones regionales de América Latina (págs. impresas 126–142): Centroamérica y el Caribe, Norteamérica (México aparece agregado con Canadá y EUA; no hay sección propia de México) y Sudamérica. El PDF tiene una fuente mal codificada ("0exico", "7he", números en cirílico); `scripts/convertir/rag.py` la repara y descarta las etiquetas de las gráficas.
 
 ---
 

@@ -57,7 +57,7 @@ data/raw/**/fuente/  →  scripts/convertir/<fuente>.py  →  CSV/JSONL en data/
 | `anuncios`, `anuncio_senales` | Legítimos, trampas reales y sintéticos, con `etiqueta`, `origen`, `uso` y `fuente` | Adolfo (legítimos), Medina (trampas reales), Turriza (sintéticos) |
 | `empresas` | DENUE (seguridad privada y agencias de colocación, 6,829) y padrones de seguridad privada DGSP + Oaxaca (1,563). Buscar por `nombre_norm` | Adolfo |
 | `alertas_sat` | Listas del SAT: 69-B vigente y No localizados (65,668). Bandera roja | Adolfo |
-| `documentos_rag`, `fragmentos` | 11 documentos (Colmex ×4, REDIM, gob.mx, SSPE Chihuahua, 4 notas de prensa), 352 fragmentos | Medina |
+| `documentos_rag`, `fragmentos` | 12 documentos (Colmex ×4, REDIM, gob.mx, SSPE Chihuahua, 4 notas de prensa, UNODC solo América Latina) | Medina |
 | `casos`, `telefonos` | Lo que el sistema registra al operar. Se reinicia a la semilla antes de cada corrida de evals | Turriza |
 
 - **Regla anti-fuga:** un anuncio con `uso = 'referencia'` (el que puede recuperar el RAG) nunca puede estar en `golden`.
@@ -93,7 +93,7 @@ Las fuentes, con sus URLs y hallazgos, están en [docs/fuentes_fase1.md](docs/fu
 **Medina** (señales, trampas, RAG):
 - [ ] Capturar las 30 señales investigadas en `data/raw/senales.csv`
 - [ ] Capturar las ~20 trampas reales en `anuncios/trampas_reales.jsonl` (solo 4 son anuncios completos)
-- [x] Documentos RAG: 11 documentos en `rag/textos/` + `rag/documentos.csv` (los genera `scripts/convertir/rag.py`). UNODC excluido: no tiene secciones sobre México y su PDF está mal codificado
+- [x] Documentos RAG: 12 documentos en `rag/textos/` + `rag/documentos.csv` (los genera `scripts/convertir/rag.py`). Del informe UNODC solo entran las secciones regionales de América Latina, con el texto reparado (el PDF está mal codificado)
 - [ ] Opcional: OCR de las capturas de TikTok de los PDFs del Colmex para sacar más trampas reales
 - [ ] Resolver la discrepancia de Teuchitlán: ¿4–12 mil semanales o mensuales?
 
