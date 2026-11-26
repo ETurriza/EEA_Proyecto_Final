@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Secretos
+.env
+
+# Datos generados (se reconstruyen con scripts/construir_base.py)
+data/base.sqlite
+data/procesado/*
+!data/procesado/.gitkeep
+data/indice_rag/
+
+# ADK
+.adk/
+
+# Sistema
+.DS_Store
+
+# Descargas originales (PDFs, CSVs pesados): se procesan con scripts, no se versionan
+data/raw/**/fuente/
