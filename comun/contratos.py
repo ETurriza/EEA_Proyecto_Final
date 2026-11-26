@@ -105,6 +105,10 @@ class Verificacion(BaseModel):
     registro_coincidente: str | None = Field(
         None, description="Nombre y domicilio del registro que coincidió."
     )
+    alertas_sat: list[str] = Field(
+        default_factory=list,
+        description="Listas del SAT donde aparece la empresa o su RFC (p. ej. '69b: Definitivo').",
+    )
     telefono_apariciones: int = Field(
         0, description="En cuántos otros anuncios o casos aparece el mismo teléfono."
     )

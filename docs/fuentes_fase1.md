@@ -2,6 +2,21 @@
 
 Investigación hecha el 25-nov-2026. Las URLs se abrieron y revisaron salvo las marcadas como **no verificado**. Sirve como referencia para llenar `data/raw/`.
 
+## Estado al 26-nov-2026 (qué se descargó y se cargó)
+
+| Fuente | Resultado en la base |
+|---|---|
+| DENUE sector 56 | 6,829 empresas (SCIAN 5613* colocación, 5616* seguridad) |
+| Padrón DGSP (30 páginas web) | 1,465 empresas de seguridad con autorización federal |
+| Padrón de seguridad de Oaxaca (PDF) | 98 autorizaciones estatales |
+| SAT 69-B + No localizados | 65,668 registros (69-B solo "Presunto" y "Definitivo") |
+| Periódico de Ofertas CDMX, 2a quincena nov-2026 | 432 vacantes legítimas |
+| RAG: Colmex ×4, REDIM, gob.mx, SSPE Chihuahua, Quinto Elemento, CONNECTAS, InSight Crime, Milenio | 11 documentos, 352 fragmentos |
+
+**Descartados:**
+- **Lista AFAC** (`listado-empresas-seguridad-autorizados-vigentes-nov23…pdf`): no es el padrón de la DGSP. Es la lista de acreditaciones para seguridad **aeroportuaria** de la Agencia Federal de Aviación Civil, con vigencias vencidas en 2024. El padrón DGSP la cubre.
+- **UNODC GLOTIP 2024**: no tiene secciones sobre México (solo la región "North America" agregada con Canadá y EUA), y una de sus fuentes está mal codificada en el PDF ("0exico", "7he").
+
 ---
 
 ## 1. Registro de empresas (Adolfo): tabla `empresas`
