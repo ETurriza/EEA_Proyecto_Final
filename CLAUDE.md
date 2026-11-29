@@ -30,7 +30,8 @@ Lector → Parallel[Verificador ‖ Analista] → Abogado → Juez → Gestor (r
 
 - Los contratos entre agentes están en [comun/contratos.py](comun/contratos.py). Usar `CLAVES.<agente>` como `output_key` y el modelo Pydantic como `output_schema`. Cambiar un contrato afecta a otros dueños: se acuerda entre los 3.
 - El docstring de cada `agentes/<x>/agent.py` dice qué lee, qué escribe y qué herramientas usa.
-- El Juez decide entre `baja`, `alerta`, `revision_humana` o `descartar`. Si el Analista y el Abogado no coinciden, la decisión es `revision_humana`.
+- La entrada son dos claves: `anuncio_crudo` (solo la lee el Lector) y `metadatos` (`MetadatosAnuncio`: plataforma, cuenta, fechas; la lee el Verificador).
+- El Juez decide entre `baja`, `alerta`, `revision_humana` o `descartar`. Las reglas fijas están en código, en [comun/reglas.py](comun/reglas.py): si el Analista y el Abogado no coinciden, o el anuncio es demasiado vago, la decisión es `revision_humana` sin preguntarle al modelo.
 - El Gestor solo corre si la decisión es `baja` o `alerta`. Es el único agente que escribe, vía el servidor MCP de casos ([mcp_casos/](mcp_casos/)).
 
 ## Reglas de diseño (no romper)
