@@ -1,0 +1,21 @@
+# Changelog
+
+Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
+Las corridas de evals y el cambio entre ellas también se anotan aquí.
+
+## 2026-11-29
+
+- `requirements.txt` con las versiones fijas (Google ADK 2.15.1), generado desde `uv.lock`.
+- README con la descripción del sistema, la arquitectura y cómo correrlo.
+- **Contratos v2** (`comun/contratos.py`, `comun/reglas.py`):
+  - Nueva entrada `metadatos` (`MetadatosAnuncio`): plataforma, canal, cuenta y fechas del reporte. No pasan por el Lector porque no vienen del texto del anuncio.
+  - `Verificacion`: nuevos campos `alertas_sat` (listas 69-B y no localizados) y `cuenta_dias` (antigüedad de la cuenta).
+  - `Decision`: se quita `desacuerdo_analista_abogado`. Las reglas que obligan a revisión humana (desacuerdo entre Analista y Abogado, anuncio vago) ahora se calculan en código y no las decide el modelo.
+
+## 2026-11-25
+
+- Fase 0 y 1: esqueleto de los seis agentes, contratos de estado en borrador, esquema de la base SQLite, cargadores de datos y pruebas de la base.
+
+## 2026-11-24
+
+- Repositorio inicial.
