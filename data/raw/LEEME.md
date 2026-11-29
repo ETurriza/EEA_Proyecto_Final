@@ -26,3 +26,4 @@ uv run python -m scripts.construir_base
 - **Anti-fuga:** el mismo texto no puede estar en `referencia` y en `golden`. La construcción falla si pasa. Si dos anuncios salen de la misma nota (misma `url_fuente`) y uno está en referencia y otro en golden, sale un aviso para revisarlo a mano.
 - **Archivos pesados:** las descargas originales van en una carpeta `fuente/` dentro de su área (`empresas/fuente/`, `anuncios/fuente/`, `rag/fuente/`), que no se versiona. Al repo solo suben los CSV y JSONL ya procesados. Fuentes y URLs: [docs/fuentes_fase1.md](../../docs/fuentes_fase1.md).
 - **Datos personales:** no guardar nombres de personas reales ni de víctimas. Los teléfonos de anuncios trampa citados en prensa sí se guardan, porque son evidencia pública del anuncio.
+- **Teléfonos ficticios:** los teléfonos de casos y anuncios sintéticos empiezan con `00`, que no existe en México, para no usar números de personas reales.

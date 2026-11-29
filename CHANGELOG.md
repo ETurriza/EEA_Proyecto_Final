@@ -5,6 +5,7 @@ Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
 ## 2026-11-29
 
+- `data/raw/casos_semilla.jsonl`: 6 casos históricos simulados (bajas aprobadas, una rechazada, una alerta, un descarte y uno pendiente). CS-001 y CS-002 comparten teléfono para probar la detección de números repetidos.
 - `requirements.txt` con las versiones fijas (Google ADK 2.15.1), generado desde `uv.lock`.
 - README con la descripción del sistema, la arquitectura y cómo correrlo.
 - **Contratos v2** (`comun/contratos.py`, `comun/reglas.py`):
