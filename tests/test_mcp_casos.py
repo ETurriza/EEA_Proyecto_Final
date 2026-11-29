@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from mcp_casos import operaciones
+from mcp_casos.conexion import herramientas_escritura, herramientas_lectura
 from mcp_casos.servidor import crear_servidor
 from scripts.cargadores import casos
 
@@ -58,3 +59,15 @@ def test_solo_lectura_no_expone_escritura():
     assert nombres == {"buscar_telefono", "buscar_caso"}
     nombres = {t.name for t in asyncio.run(crear_servidor().list_tools())}
     assert "registrar_caso" in nombres
+
+
+async def _nombres(toolset):
+    try:
+        return {t.name for t in await toolset.get_tools()}
+    finally:
+        await toolset.close()
+
+
+def test_conexion_de_agentes_respeta_permisos():
+    assert asyncio.run(_nombres(herramientas_lectura())) == {"buscar_telefono", "buscar_caso"}
+    assert asyncio.run(_nombres(herramientas_escritura())) == {"registrar_caso"}
