@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Sistema multi-agente (Google ADK) para detectar reclutamiento del crimen organizado disfrazado de ofertas de empleo."
 requires-python = ">=3.12"
 dependencies = [
-    "google-adk>=2.12",
+    "google-adk[mcp]>=2.12",
     "pydantic>=2.13",
     "python-dotenv>=1.0",
 ]
