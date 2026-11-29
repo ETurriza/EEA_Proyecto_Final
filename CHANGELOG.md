@@ -5,6 +5,8 @@ Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
 ## 2026-11-29
 
+- Servidor MCP de casos (`mcp_casos/`): `buscar_telefono` y `buscar_caso` (lectura) y `registrar_caso` (escritura, solo `baja` o `alerta`). En modo `--solo-lectura` la herramienta de escritura no existe. Se agrega la dependencia `google-adk[mcp]` (mcp 2.3.0).
+- `mcp_casos/conexion.py`: `herramientas_lectura()` para el Verificador y `herramientas_escritura()` para el Gestor (con `require_confirmation`).
 - `data/raw/casos_semilla.jsonl`: 6 casos históricos simulados (bajas aprobadas, una rechazada, una alerta, un descarte y uno pendiente). CS-001 y CS-002 comparten teléfono para probar la detección de números repetidos.
 - `requirements.txt` con las versiones fijas (Google ADK 2.15.1), generado desde `uv.lock`.
 - README con la descripción del sistema, la arquitectura y cómo correrlo.
