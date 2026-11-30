@@ -16,10 +16,6 @@ En la integración se usan `aplicar_reglas` y `juez` como nodos del sistema comp
 `root_agent` sirve para probar al Juez solo.
 """
 
-import os
-from pathlib import Path
-
-from dotenv import load_dotenv
 from google.adk import Context, Event, Workflow
 from google.adk.agents import LlmAgent
 from google.genai import types
@@ -31,9 +27,8 @@ from comun.contratos import (
     Decision,
     EvaluacionRiesgo,
 )
+from comun.modelo import modelo
 from comun.reglas import motivo_revision_humana
-
-load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
 # Estructura de la Clase 5 ("System Instructions Best Practices").
 INSTRUCCION = """\
@@ -97,7 +92,7 @@ def aplicar_reglas(ctx: Context, node_input):
 
 juez = LlmAgent(
     name="juez",
-    model=os.environ["MODELO"],
+    model=modelo(),
     description="Decide la acción final sobre un anuncio con la evidencia de los otros agentes.",
     instruction=INSTRUCCION,
     output_schema=Decision,
