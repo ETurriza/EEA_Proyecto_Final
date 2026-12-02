@@ -237,7 +237,9 @@ class Decision(BaseModel):
 
 
 class Caso(BaseModel):
-    caso_id: str
+    caso_id: str | None = Field(
+        None, description="ID del caso registrado; None si no se registró (p. ej. rechazo)."
+    )
     accion: Accion
     solicitud: str | None = Field(
         None, description="Texto de la solicitud de baja o de la alerta preventiva."
