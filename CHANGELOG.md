@@ -5,6 +5,11 @@ Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
 ## 2026-12-02
 
+- **Runner de evals** (`evals/unitarios/correr.py`): extensión compatible para revisar salidas más ricas que las del Juez.
+  - Claves con punto para campos anidados (`"contacto.telefonos"`).
+  - Comparadores `{"$no_vacio": true}`, `{"$contiene": "x"}` y `{"$entre": [a, b]}`. Sirven para cosas como "detectó la instrucción incrustada" o "el sueldo semanal está en un rango razonable", donde el valor exacto no se puede fijar.
+  - Los valores normales se siguen comparando exactos, así que los casos del Juez no cambian.
+  - Pruebas en `tests/test_evals_runner.py`.
 - **Integración de los datos de la Fase 1 a `main`.** El PR #1 se fusionó solo con su primer commit (la infraestructura); los dos commits de datos del 26-nov se quedaron en la rama `fase-0-1/cimientos-y-datos`. Este merge los trae:
   - **Datos cargados:**
     - `empresas`: 8,392. Son 6,829 del DENUE (SCIAN 5616 seguridad privada y 5613 agencias de colocación), 1,465 del padrón federal DGSP y 98 del padrón estatal de Oaxaca.
