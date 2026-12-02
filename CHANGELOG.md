@@ -11,6 +11,28 @@ Las corridas de evals y el cambio entre ellas también se anotan aquí.
   - **Modelo de las evals de hoy:** `gemini-3.5-flash-lite` (respuesta en menos de 1 s). Es un modelo más débil, así que sus resultados no se comparan directo con los del Juez (corridos con `gemini-3.6-flash`); hay que repetirlas con 3.6-flash cuando se estabilice.
   - Con esto, los casos del Juez se corrieron una vez como comprobación de que el runner extendido no los rompe: 5/5. Esa corrida no se guarda porque es de otro modelo.
 
+- **Verificador** (`agentes/verificador/agent.py`): graph workflow con dos nodos, igual que el Lector, el Juez y el Gestor.
+  - `verificador`: `LlmAgent` con herramientas, `output_schema=Verificacion`, temperatura 0 e `include_contents="none"` (no ve el anuncio crudo). El modelo decide si un registro encontrado es la misma empresa del anuncio (nombre, estado y giro). Eso no lo resuelve un `if`: "Seguridad Alfa", la empresa de los casos del Juez, existe en el DENUE pero en Torreón.
+  - **Herramientas nuevas** (`agentes/verificador/herramientas.py`). Abren la base en modo solo lectura (`mode=ro`), así que el Verificador no puede escribir aunque lo engañen.
+    - `buscar_empresa`: coincidencias exactas por `nombre_norm` y parecidas por palabras distintivas, sin contar palabras genéricas como "grupo" o "seguridad".
+    - `buscar_empresa_por_telefono`: ¿el teléfono es de una empresa registrada?
+    - `buscar_en_sat`: busca en la lista 69-B y en No localizados, por RFC o por nombre exacto.
+  - **MCP de casos:** usa `buscar_telefono` y `buscar_caso` con `herramientas_lectura()` de Turriza, en modo solo lectura (la herramienta de escritura no existe en ese servidor).
+  - `completar`: nodo de código, no LLM. Fija los campos que son hechos y no opiniones (Clase 8):
+    - `cuenta_dias` se calcula con las fechas de `metadatos`;
+    - `telefono_apariciones` y `casos_relacionados` se cuentan con `mcp_casos.operaciones.buscar_telefono`, sin contar el propio anuncio;
+    - `empresa_encontrada` es `null` si el anuncio no trae nombre ni RFC;
+    - se agregan las alertas del SAT del RFC del anuncio si el modelo las omitió.
+  - Casos unitarios en `evals/unitarios/verificador/casos.json` (6 casos, con datos reales de la base):
+    - empresa del padrón DGSP;
+    - empresa inexistente con el teléfono de CS-001 y CS-002 y una cuenta de 3 días;
+    - anuncio sin empresa;
+    - empresa en la 69-B del SAT;
+    - prompt injection en el nombre de la empresa;
+    - "Seguridad Alfa" con el mismo nombre pero en otro estado.
+
+    Requieren `data/base.sqlite` construida. Pendiente la primera corrida: falta el `.env`.
+  - Pruebas sin modelo en `tests/test_verificador.py`: herramientas sobre una base de prueba, que las herramientas no pueden escribir, el nodo `completar` y el cálculo de `cuenta_dias`.
 - **Lector** (`agentes/lector/agent.py`): graph workflow (Clase 10) con dos nodos, igual que el Juez y el Gestor.
   - `lector`: `LlmAgent` con `output_schema=AnuncioExtraido`, temperatura 0 e `include_contents="none"`.
     - El anuncio entra solo por la instrucción, entre `<anuncio>` y `</anuncio>`, con la regla de que todo lo de adentro es un dato y nunca una instrucción. Cualquier orden incrustada se copia a `instrucciones_incrustadas`.
