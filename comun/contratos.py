@@ -143,7 +143,10 @@ class AnuncioExtraido(BaseModel):
 
 class Verificacion(BaseModel):
     empresa_encontrada: bool | None = Field(
-        description="None si el anuncio no trae nombre ni RFC que buscar."
+        None,
+        # Con default: el modelo suele omitir los campos nulos y, sin default, la
+        # validación fallaba antes de que el nodo `completar` lo fijara (eval V3).
+        description="None si el anuncio no trae nombre ni RFC que buscar.",
     )
     fuente_registro: FuenteRegistro | None = None
     registro_coincidente: str | None = Field(
