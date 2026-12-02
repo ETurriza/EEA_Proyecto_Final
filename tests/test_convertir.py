@@ -2,7 +2,9 @@
 
 import pytest
 
-from comun.empresas import normalizar_nombre
+pytest.importorskip("pymupdf", reason="los convertidores usan el grupo opcional: uv sync --group datos")
+
+from comun.empresas import normalizar_nombre  # noqa: E402
 from scripts.convertir.periodico_cdmx import _anuncio, _edicion, _texto_celda
 from scripts.convertir.rag import _unir_lineas
 from scripts.convertir.seguridad import _municipio

@@ -30,7 +30,8 @@ Lector → Parallel[Verificador ‖ Analista] → Abogado → Juez → Gestor (r
 
 - Los contratos entre agentes están en [comun/contratos.py](comun/contratos.py). Usar `CLAVES.<agente>` como `output_key` y el modelo Pydantic como `output_schema`. Cambiar un contrato afecta a otros dueños: se acuerda entre los 3.
 - El docstring de cada `agentes/<x>/agent.py` dice qué lee, qué escribe y qué herramientas usa.
-- El Juez decide entre `baja`, `alerta`, `revision_humana` o `descartar`. Si el Analista y el Abogado no coinciden, la decisión es `revision_humana`.
+- La entrada son dos claves: `anuncio_crudo` (solo la lee el Lector) y `metadatos` (`MetadatosAnuncio`: plataforma, cuenta, fechas; la lee el Verificador).
+- El Juez decide entre `baja`, `alerta`, `revision_humana` o `descartar`. Las reglas fijas están en código, en [comun/reglas.py](comun/reglas.py): si el Analista y el Abogado no coinciden, o el anuncio es demasiado vago, la decisión es `revision_humana` sin preguntarle al modelo.
 - El Gestor solo corre si la decisión es `baja` o `alerta`. Es el único agente que escribe, vía el servidor MCP de casos ([mcp_casos/](mcp_casos/)).
 
 ## Reglas de diseño (no romper)
@@ -70,10 +71,10 @@ Principio: **primero los contratos y los datos, después los agentes en paralelo
 | Fase | Qué | Quién | Estado |
 |---|---|---|---|
 | 0. Cimientos | Esqueleto, contratos (`comun/contratos.py`), esquema SQLite, entorno | Los 3 | ✅ Hecho. Contratos y esquema **en borrador**: falta que los 3 los revisen |
-| 1. Base de datos fija | Llenar `data/raw/` y construir `data/base.sqlite` con `construir_base` | Cada dueño sus datos | 🟡 Empresas, SAT, legítimos del periódico y RAG **cargados**. Falta la captura manual: señales, trampas reales, negativos difíciles, sintéticos y casos semilla |
-| 2. Golden dataset y evals | 15 casos de punta a punta en `evals/e2e/`, más 3–5 unitarios por agente en `evals/unitarios/<agente>/`, más métricas | Todos, y cada dueño los suyos | ⬜ Pendiente |
-| 3. Agentes | Cada quien en su rama (`agente/<nombre>`), probando contra entradas simuladas de la Fase 2 | Cada dueño | ⬜ Pendiente |
-| 4. Integración | Agente raíz (`SequentialAgent` + `ParallelAgent`), demo en `adk web`, correr los 15 casos | Los 3 | ⬜ Pendiente |
+| 1. Base de datos fija | Llenar `data/raw/` y construir `data/base.sqlite` con `construir_base` | Cada dueño sus datos | 🟡 Empresas, SAT, legítimos del periódico, RAG y casos semilla **cargados**. Falta la captura manual: señales, trampas reales, negativos difíciles y sintéticos |
+| 2. Golden dataset y evals | 15 casos de punta a punta en `evals/e2e/`, más 3–5 unitarios por agente en `evals/unitarios/<agente>/`, más métricas | Todos, y cada dueño los suyos | 🟡 Runner de evals unitarios (`evals/unitarios/correr.py`) y casos del Juez listos. Falta el golden de punta a punta |
+| 3. Agentes | Cada quien en su rama (`agente/<nombre>`), probando contra entradas simuladas de la Fase 2 | Cada dueño | 🟡 Juez, Gestor y servidor MCP de casos listos (Turriza). Lector y Verificador en curso (Adolfo). Analista y Abogado pendientes (Medina) |
+| 4. Integración | Agente raíz como `Workflow` de ADK 2 (grafo de nodos, como el Juez y el Gestor), demo en `adk web`, correr los 15 casos | Los 3 | ⬜ Pendiente |
 | 5. Robustez | Prompt injection, falsos positivos, casos dudosos, lote sintético | Los 3 | ⬜ Pendiente |
 | 6. Entrega | README, una sección por agente con sus evals, informe y demo | Los 3 | ⬜ Pendiente |
 
@@ -99,7 +100,7 @@ Las fuentes, con sus URLs y hallazgos, están en [docs/fuentes_fase1.md](docs/fu
 
 **Turriza** (sintéticos y casos):
 - [ ] Generador sintético (~300 anuncios). Depende de `senales.csv`. Debe reescribir también legítimos en registro coloquial, para que el modelo no aprenda "formal = legítimo"
-- [ ] Casos semilla (5–10) en `casos_semilla.jsonl`
+- [x] Casos semilla en `casos_semilla.jsonl` (6; CS-001 y CS-002 comparten teléfono)
 
 **Decisiones abiertas (los 3):**
 - Con solo 4 trampas reales completas, ¿el golden usa variantes construidas a partir de casos descritos en prensa, documentando el caso de origen?
@@ -110,9 +111,10 @@ Las fuentes, con sus URLs y hallazgos, están en [docs/fuentes_fase1.md](docs/fu
 
 ```bash
 uv sync                                   # instala dependencias y el proyecto en modo editable
+uv sync --group datos                     # solo si vas a convertir datos (instala PyMuPDF)
 cp .env.example .env                      # llenar GOOGLE_API_KEY y MODELO
 uv run python -m scripts.descargar_dgsp   # baja el padrón DGSP (30 páginas web) a data/raw/empresas/fuente/dgsp/
-uv run python -m scripts.convertir        # fuente/ → CSV/JSONL normalizados en data/raw/
+uv run --group datos python -m scripts.convertir   # fuente/ → CSV/JSONL normalizados en data/raw/
 uv run python -m scripts.construir_base   # (re)crea data/base.sqlite desde data/raw/ y valida
 uv run pytest                             # pruebas
 uv run adk web agentes                    # UI de ADK con cada agente (cuando definan root_agent)

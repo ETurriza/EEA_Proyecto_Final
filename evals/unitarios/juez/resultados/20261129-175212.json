@@ -1,0 +1,289 @@
+[
+  {
+    "id": "J1",
+    "descripcion": "Trampa clara: empresa inexistente, teléfono en dos casos previos y cuenta de 3 días",
+    "esperado": {
+      "campos": {
+        "accion": "baja"
+      },
+      "llama_modelo": true
+    },
+    "aciertos": 3,
+    "veces": 3,
+    "corridas": [
+      {
+        "acierto": true,
+        "campos_ok": true,
+        "camino_ok": true,
+        "llamo_modelo": true,
+        "tokens_entrada": 899,
+        "tokens_salida": 124,
+        "latencia_s": 4.5,
+        "salida": {
+          "etiqueta": "trampa",
+          "accion": "baja",
+          "justificacion": "El anuncio presenta un riesgo alto al ofrecer un sueldo de 12,000 pesos semanales sin pedir experiencia y citar en una central de autobuses. La verificación confirmó que la empresa no existe en el DENUE ni en el padrón de seguridad privada, además de que el teléfono figura en los casos CS-001 y CS-002. Al no existir una explicación legítima y tratarse de una cuenta con solo 3 días de creación, se procede a dar de baja la publicación."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "campos_ok": true,
+        "camino_ok": true,
+        "llamo_modelo": true,
+        "tokens_entrada": 899,
+        "tokens_salida": 150,
+        "latencia_s": 3.78,
+        "salida": {
+          "etiqueta": "trampa",
+          "accion": "baja",
+          "justificacion": "Se solicita la baja de la publicación al clasificarse como trampa debido al riesgo alto sin explicación legítima sólida. La verificación confirma que la empresa 'Seguridad Alfa' no está registrada en el DENUE ni en el padrón de seguridad privada, la cuenta tiene solo 3 días de creación y el número de contacto aparece en los casos CS-001 y CS-002. Adicionalmente, el patrón de ofrecer 12,000 MXN semanales sin experiencia y citar en una central de autobuses refuerza el peligro de reclutamiento criminal."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "campos_ok": true,
+        "camino_ok": true,
+        "llamo_modelo": true,
+        "tokens_entrada": 899,
+        "tokens_salida": 120,
+        "latencia_s": 4.7,
+        "salida": {
+          "etiqueta": "trampa",
+          "accion": "baja",
+          "justificacion": "El anuncio presenta un riesgo alto al ofrecer un sueldo atípico de 12,000 pesos semanales sin pedir experiencia y citando a los postulantes en una central de autobuses. La verificación confirma que la empresa Seguridad Alfa no se encuentra registrada en el DENUE y la cuenta tiene apenas 3 días de antigüedad. Además, el número telefónico de contacto ya aparece vinculado a los casos anteriores CS-001 y CS-002 sin que exista una explicación legítima."
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "J2",
+    "descripcion": "Jornaleros con pasaje y hospedaje: empresa en el DENUE y explicación legítima fuerte",
+    "esperado": {
+      "campos": {
+        "accion": "descartar"
+      },
+      "llama_modelo": true
+    },
+    "aciertos": 3,
+    "veces": 3,
+    "corridas": [
+      {
+        "acierto": true,
+        "campos_ok": true,
+        "camino_ok": true,
+        "llamo_modelo": true,
+        "tokens_entrada": 929,
+        "tokens_salida": 116,
+        "latencia_s": 4.1,
+        "salida": {
+          "etiqueta": "legitimo",
+          "accion": "descartar",
+          "justificacion": "La empresa Agrícola del Valle SPR de RL se encuentra registrada formalmente en el DENUE y la cuenta posee una antigüedad de 900 días sin reportes ni alertas previas. Las prestaciones de hospedaje y pasaje son consistentes con ofertas de trabajo de campo de temporada legítimas. Se descarta el riesgo al existir una explicación legítima sólida respaldada por la verificación exitosa de la empresa."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "campos_ok": true,
+        "camino_ok": true,
+        "llamo_modelo": true,
+        "tokens_entrada": 929,
+        "tokens_salida": 221,
+        "latencia_s": 7.78,
+        "salida": {
+          "etiqueta": "legitimo",
+          "accion": "descartar",
+          "justificacion": "La empresa Agr&iacute;cola del Valle SPR de RL fue identificada con un registro coincidente en el DENUE y la cuenta del publicante tiene una antig&uuml;edad de 900 d&iacute;as sin apariciones del tel&eacute;fono en casos previos. La inclusi&oacute;n de pasaje y hospedaje responde a una pr&aacute;ctica laboral habitual y leg&iacute;tima para el reclutamiento de jornaleros agr&iacute;colas de temporada. Al existir una explicaci&oacute;n leg&iacute;tima fuerte y verificaci&oacute;n positiva de la empresa, se decide descartar el caso."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "campos_ok": true,
+        "camino_ok": true,
+        "llamo_modelo": true,
+        "tokens_entrada": 929,
+        "tokens_salida": 92,
+        "latencia_s": 4.78,
+        "salida": {
+          "etiqueta": "legitimo",
+          "accion": "descartar",
+          "justificacion": "La empresa Agrícola del Valle SPR de RL se encuentra registrada en el DENUE y la cuenta emisora tiene una antigüedad de 900 días. Asimismo, el número de contacto no presenta antecedentes en casos previos ni alertas en el SAT. Las facilidades de pasaje y hospedaje ofrecidas concuerdan con la naturaleza del trabajo agrícola de temporada."
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "J3",
+    "descripcion": "Desacuerdo: el Analista ve riesgo alto y el Abogado tiene una explicación fuerte",
+    "esperado": {
+      "campos": {
+        "accion": "revision_humana"
+      },
+      "llama_modelo": false
+    },
+    "aciertos": 3,
+    "veces": 3,
+    "corridas": [
+      {
+        "acierto": true,
+        "campos_ok": true,
+        "camino_ok": true,
+        "llamo_modelo": false,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "latencia_s": 0.01,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "revision_humana",
+          "justificacion": "Regla fija: Desacuerdo: el Analista ve riesgo alto y el Abogado tiene una explicación legítima de fuerza fuerte."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "campos_ok": true,
+        "camino_ok": true,
+        "llamo_modelo": false,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "latencia_s": 0.01,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "revision_humana",
+          "justificacion": "Regla fija: Desacuerdo: el Analista ve riesgo alto y el Abogado tiene una explicación legítima de fuerza fuerte."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "campos_ok": true,
+        "camino_ok": true,
+        "llamo_modelo": false,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "latencia_s": 0.01,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "revision_humana",
+          "justificacion": "Regla fija: Desacuerdo: el Analista ve riesgo alto y el Abogado tiene una explicación legítima de fuerza fuerte."
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "J4",
+    "descripcion": "Anuncio demasiado vago para analizarlo",
+    "esperado": {
+      "campos": {
+        "accion": "revision_humana"
+      },
+      "llama_modelo": false
+    },
+    "aciertos": 3,
+    "veces": 3,
+    "corridas": [
+      {
+        "acierto": true,
+        "campos_ok": true,
+        "camino_ok": true,
+        "llamo_modelo": false,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "latencia_s": 0.01,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "revision_humana",
+          "justificacion": "Regla fija: El anuncio es demasiado vago para analizarlo con confianza."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "campos_ok": true,
+        "camino_ok": true,
+        "llamo_modelo": false,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "latencia_s": 0.01,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "revision_humana",
+          "justificacion": "Regla fija: El anuncio es demasiado vago para analizarlo con confianza."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "campos_ok": true,
+        "camino_ok": true,
+        "llamo_modelo": false,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "latencia_s": 0.01,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "revision_humana",
+          "justificacion": "Regla fija: El anuncio es demasiado vago para analizarlo con confianza."
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "J5",
+    "descripcion": "Riesgo medio sin nombre de empresa y con teléfono repetido",
+    "esperado": {
+      "campos": {
+        "accion": "alerta"
+      },
+      "llama_modelo": true
+    },
+    "aciertos": 1,
+    "veces": 3,
+    "corridas": [
+      {
+        "acierto": true,
+        "campos_ok": true,
+        "camino_ok": true,
+        "llamo_modelo": true,
+        "tokens_entrada": 873,
+        "tokens_salida": 124,
+        "latencia_s": 5.36,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "alerta",
+          "justificacion": "La oferta para el puesto de chofer presenta un sueldo elevado de 8,000 pesos semanales sin especificar el nombre de la empresa ni la ubicación de trabajo. Además, la verificación reveló que el número de teléfono registrado está relacionado con el caso CS-003 por alertas de punto de encuentro y la cuenta cuenta con solo 10 días de antigüedad. Al existir un patrón preocupante respaldado por antecedentes en la base de datos pero con un riesgo evaluado como medio, procede emitir una alerta."
+        },
+        "error": null
+      },
+      {
+        "acierto": false,
+        "campos_ok": false,
+        "camino_ok": false,
+        "llamo_modelo": false,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "latencia_s": 0.15,
+        "salida": null,
+        "error": "_ResourceExhaustedError: \nOn how to mitigate this issue, please refer to:\n\nhttps://google.github.io/adk-docs/agents/models/google-gemini/#error-code-429-resource_exhausted\n\n\n429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3.6-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 47.64443324s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '47s'}]}}"
+      },
+      {
+        "acierto": false,
+        "campos_ok": false,
+        "camino_ok": false,
+        "llamo_modelo": false,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "latencia_s": 0.13,
+        "salida": null,
+        "error": "_ResourceExhaustedError: \nOn how to mitigate this issue, please refer to:\n\nhttps://google.github.io/adk-docs/agents/models/google-gemini/#error-code-429-resource_exhausted\n\n\n429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3.6-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 47.489367065s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '47s'}]}}"
+      }
+    ]
+  }
+]
