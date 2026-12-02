@@ -10,6 +10,9 @@ dependencies = [
 ]
 
 [dependency-groups]
+datos = [
+    "pymupdf>=2.2",
+]
 dev = ["pytest>=8"]
 
 [tool.pytest.ini_options]

@@ -11,7 +11,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from scripts.cargadores import anuncios, casos, empresas, rag, senales
+from scripts.cargadores import alertas_sat, anuncios, casos, empresas, rag, senales
 from scripts.validar import resumen, validar
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -24,6 +24,7 @@ CARGADORES = [
     ("senales", senales.cargar),
     ("anuncios", anuncios.cargar),
     ("empresas", empresas.cargar),
+    ("alertas_sat", alertas_sat.cargar),
     ("rag", rag.cargar),
     ("casos", casos.cargar),
 ]

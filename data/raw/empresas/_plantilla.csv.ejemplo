@@ -1,1 +1,1 @@
-id,nombre,rfc,domicilio,municipio,estado,actividad,telefono,fuente,clave_fuente
+id,nombre,razon_social,rfc,domicilio,municipio,estado,actividad,telefono,correo,sitio_web,fuente,clave_fuente

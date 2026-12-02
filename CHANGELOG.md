@@ -3,6 +3,29 @@
 Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
 Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
+## 2026-12-02
+
+- **Integración de los datos de la Fase 1 a `main`.** El PR #1 se fusionó solo con su primer commit (la infraestructura); los dos commits de datos del 26-nov se quedaron en la rama `fase-0-1/cimientos-y-datos`. Este merge los trae:
+  - **Datos cargados:**
+    - `empresas`: 8,392. Son 6,829 del DENUE (SCIAN 5616 seguridad privada y 5613 agencias de colocación), 1,465 del padrón federal DGSP y 98 del padrón estatal de Oaxaca.
+    - `alertas_sat`: 65,668. Del 69-B solo "Presunto" y "Definitivo"; "Desvirtuado" y "Sentencia favorable" son empresas limpias y darían falsos positivos. Más la lista de No localizados.
+    - Legítimos: 432 vacantes del Periódico de Ofertas de Empleo CDMX (`anuncios/legitimos_poe_cdmx.jsonl`).
+    - RAG: 12 documentos y 377 fragmentos (`rag/textos/` y `rag/documentos.csv`).
+  - **Esquema** (`data/esquema.sql`):
+    - `empresas` gana `razon_social`, `nombre_norm`, `correo` y `sitio_web`. `nombre_norm` permite que "GRUPO 4-A, SEGU - JETT, S.A. DE C.V." y "GRUPO 4 A SEGU JETT" se encuentren igual.
+    - Tabla nueva `alertas_sat` (rfc, nombre, nombre_norm, lista, situacion, entidad, fecha).
+  - **Código:**
+    - `comun/empresas.py` (`normalizar_nombre`): mayúsculas, sin acentos, puntuación ni sufijo societario.
+    - `scripts/cargadores/alertas_sat.py`.
+    - `scripts/convertir/` (DENUE, SAT, padrones de seguridad, periódico CDMX, RAG).
+    - `scripts/descargar_dgsp.py`: el padrón DGSP es una tabla web de 30 páginas; se baja con una petición cada 2 s.
+  - **Descartado:**
+    - La lista de la AFAC: solo cubre seguridad aeroportuaria y sus vigencias vencieron en 2024.
+    - Del informe UNODC GLOTIP 2024, todo menos las secciones de América Latina. No tiene sección propia de México y una de sus fuentes está mal codificada en el PDF ("0exico", "7he"); `scripts/convertir/rag.py` la repara.
+  - **Contratos:** se queda la versión v2 de `main`. El campo `alertas_sat` de `Verificacion` venía duplicado en las dos ramas y se conserva el de `main`.
+  - **Dependencias:** `pymupdf` (lectura de PDFs) entra en un grupo opcional `datos` (`uv sync --group datos`), no en las dependencias base. Solo la usan los convertidores, y la versión 2.2 trae dependencias pesadas (onnxruntime). `requirements.txt` no cambia. Las pruebas de los convertidores se saltan si no está instalada.
+  - `CLAUDE.md`: estado de las fases actualizado con el avance de Turriza (Juez, Gestor, MCP, casos semilla) y comandos con el grupo `datos`.
+
 ## 2026-11-29
 
 - **Gestor** (`agentes/gestor/agent.py`): un nodo de código lo deja correr solo si el Juez decidió `baja` o `alerta`; el `LlmAgent` redacta la solicitud con lo que el analista necesita para decidir (Clase 8) y llama a `registrar_caso`, que no se ejecuta sin aprobación humana. `Caso.caso_id` pasa a ser opcional porque un rechazo no registra caso.
