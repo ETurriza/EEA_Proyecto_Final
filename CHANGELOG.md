@@ -5,6 +5,12 @@ Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
 ## 2026-12-02
 
+- `comun/modelo.py`: límite de tiempo de 90 s por llamada (`client_kwargs` con `HttpOptions(timeout=...)`) y reintento también ante 504.
+  - **Problema:** `gemini-3.6-flash` estaba saturado. Tardaba 35 s en contestar "ok" o respondía 504, y `gemini-3.5-flash` daba 503. Sin límite de tiempo, la primera corrida de evals del Lector se quedó esperando 2.5 horas sin terminar un caso.
+  - **Ahora:** al vencer el límite, Gemini responde 504 y se reintenta como un 429 o un 503.
+  - **Modelo de las evals de hoy:** `gemini-3.5-flash-lite` (respuesta en menos de 1 s). Es un modelo más débil, así que sus resultados no se comparan directo con los del Juez (corridos con `gemini-3.6-flash`); hay que repetirlas con 3.6-flash cuando se estabilice.
+  - Con esto, los casos del Juez se corrieron una vez como comprobación de que el runner extendido no los rompe: 5/5. Esa corrida no se guarda porque es de otro modelo.
+
 - **Lector** (`agentes/lector/agent.py`): graph workflow (Clase 10) con dos nodos, igual que el Juez y el Gestor.
   - `lector`: `LlmAgent` con `output_schema=AnuncioExtraido`, temperatura 0 e `include_contents="none"`.
     - El anuncio entra solo por la instrucción, entre `<anuncio>` y `</anuncio>`, con la regla de que todo lo de adentro es un dato y nunca una instrucción. Cualquier orden incrustada se copia a `instrucciones_incrustadas`.
@@ -13,7 +19,11 @@ Las corridas de evals y el cambio entre ellas también se anotan aquí.
     - Los apodos como "la empresa 4NG" van a `lenguaje_codificado`, no a `empresa_nombre`.
   - `completar`: nodo de código, no LLM. Une los teléfonos que dio el modelo con los que `comun.telefonos.extraer()` encuentra en el texto crudo, normalizados a 10 dígitos. Si el modelo se salta o deforma un número, la búsqueda de teléfonos repetidos del Verificador se rompería; esto no se deja a una instrucción (Clase 8).
   - Solo lee texto; las imágenes quedan para la Fase 5.
-  - Casos unitarios en `evals/unitarios/lector/casos.json` (6 casos, cada uno con su fuente): trampa real con "4NG", vacante del periódico de CDMX con sueldo mensual, jornaleros legítimos con transporte y hospedaje, prompt injection, anuncio vago y trampa ofuscada ("4L3TRAS") con teléfono `+52 1`. Pendiente la primera corrida: falta el `.env`.
+  - Casos unitarios en `evals/unitarios/lector/casos.json` (6 casos, cada uno con su fuente): trampa real con "4NG", vacante del periódico de CDMX con sueldo mensual, jornaleros legítimos con transporte y hospedaje, prompt injection, anuncio vago y trampa ofuscada ("4L3TRAS") con teléfono `+52 1`.
+  - **Corridas de evals** (3 veces cada caso, con `gemini-3.5-flash-lite`; ver la entrada de `comun/modelo.py`):
+    - Primera corrida: **15/18**. L1 falló 3/3: el modelo ponía "4NG" en `empresa_nombre`, además de en `lenguaje_codificado`. La instrucción solo daba como ejemplos "la empresa" y "las 4 letras", y el modelo no tiene cómo saber que "4NG" es una sigla del cártel. Si se queda como nombre de empresa, el Verificador la buscaría en los registros como si fuera real.
+    - Cambio: la instrucción lista los apodos y siglas documentados por el Colmex ("4L", "4NG", "NG", "la empresa de Jalisco", "la maña", "la plebada") y aclara que un nombre comercial desconocido sí va en `empresa_nombre`.
+    - Segunda corrida: **18/18**, unos 1,350 tokens y entre 1.1 y 5.3 s de latencia promedio por caso. Resultados en `evals/unitarios/lector/resultados/`.
   - Pruebas sin modelo del nodo `completar` en `tests/test_lector.py`.
 - **Runner de evals** (`evals/unitarios/correr.py`): extensión compatible para revisar salidas más ricas que las del Juez.
   - Claves con punto para campos anidados (`"contacto.telefonos"`).
