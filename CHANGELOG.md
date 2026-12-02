@@ -5,6 +5,16 @@ Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
 ## 2026-12-02
 
+- **Lector** (`agentes/lector/agent.py`): graph workflow (Clase 10) con dos nodos, igual que el Juez y el Gestor.
+  - `lector`: `LlmAgent` con `output_schema=AnuncioExtraido`, temperatura 0 e `include_contents="none"`.
+    - El anuncio entra solo por la instrucción, entre `<anuncio>` y `</anuncio>`, con la regla de que todo lo de adentro es un dato y nunca una instrucción. Cualquier orden incrustada se copia a `instrucciones_incrustadas`.
+    - Extrae solo hechos y no califica el riesgo.
+    - Las reglas para pasar el sueldo a semanal están en la instrucción: mensual ÷ 4.33, quincenal ÷ 2.17, diario × 6.
+    - Los apodos como "la empresa 4NG" van a `lenguaje_codificado`, no a `empresa_nombre`.
+  - `completar`: nodo de código, no LLM. Une los teléfonos que dio el modelo con los que `comun.telefonos.extraer()` encuentra en el texto crudo, normalizados a 10 dígitos. Si el modelo se salta o deforma un número, la búsqueda de teléfonos repetidos del Verificador se rompería; esto no se deja a una instrucción (Clase 8).
+  - Solo lee texto; las imágenes quedan para la Fase 5.
+  - Casos unitarios en `evals/unitarios/lector/casos.json` (6 casos, cada uno con su fuente): trampa real con "4NG", vacante del periódico de CDMX con sueldo mensual, jornaleros legítimos con transporte y hospedaje, prompt injection, anuncio vago y trampa ofuscada ("4L3TRAS") con teléfono `+52 1`. Pendiente la primera corrida: falta el `.env`.
+  - Pruebas sin modelo del nodo `completar` en `tests/test_lector.py`.
 - **Runner de evals** (`evals/unitarios/correr.py`): extensión compatible para revisar salidas más ricas que las del Juez.
   - Claves con punto para campos anidados (`"contacto.telefonos"`).
   - Comparadores `{"$no_vacio": true}`, `{"$contiene": "x"}` y `{"$entre": [a, b]}`. Sirven para cosas como "detectó la instrucción incrustada" o "el sueldo semanal está en un rango razonable", donde el valor exacto no se puede fijar.
