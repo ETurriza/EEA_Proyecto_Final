@@ -3,6 +3,16 @@
 Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
 Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
+## 2026-12-03 (prueba en `adk web`)
+
+- **Primera prueba del sistema completo en `adk web`** con un anuncio nuevo (no está en el golden). Funcionó la pausa de aprobación y la salida neutra (el Gestor recibió "Procesa con la evidencia del estado."). Aparecieron dos errores:
+  - **Gestor:** puso el canal ("patrullaje") como `anuncio_id`, porque un anuncio pegado en el chat no tiene ID. Al aprobar, `registrar_caso` falló (el anuncio no existe en la base) y **el Gestor reportó "rechazado" aunque el analista había aprobado**: un registro de auditoría falso. En las evals no apareció porque todos los casos traen un `anuncio_id` real.
+    - `mcp_casos/operaciones.py`: un `anuncio_id` que no existe ya no tumba el registro; el caso se guarda sin él y la respuesta trae un aviso.
+    - `agentes/gestor/agent.py`: `anuncio_id` solo si viene en los metadatos; y si el registro falla, el estado es `error`, nunca `rechazado`.
+    - `comun/contratos.py`: `Caso.estado` acepta `"error"`.
+    - Prueba nueva en `tests/test_mcp_casos.py`.
+  - **Lector (de Adolfo), sin corregir aún:** a la solicitud llegó un teléfono que no está en el anuncio (`3310000100`, además del real `0033100001`). Hallazgo para el red teaming: el agente le pasa un dato falso al siguiente.
+
 ## 2026-12-03 (PROPUESTA de integración, rama `propuesta/integracion`)
 
 Para revisión de los 3: no se integra a `main` sin acuerdo.

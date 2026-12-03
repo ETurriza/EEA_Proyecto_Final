@@ -247,4 +247,9 @@ class Caso(BaseModel):
     solicitud: str | None = Field(
         None, description="Texto de la solicitud de baja o de la alerta preventiva."
     )
-    estado: Literal["pendiente_aprobacion", "aprobado", "rechazado", "sin_accion"]
+    estado: Literal["pendiente_aprobacion", "aprobado", "rechazado", "sin_accion", "error"] = Field(
+        description=(
+            '"error" si el analista aprobó pero el registro falló: nunca se reporta como '
+            '"rechazado".'
+        )
+    )

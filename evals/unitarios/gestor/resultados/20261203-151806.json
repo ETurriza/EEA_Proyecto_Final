@@ -1,0 +1,345 @@
+[
+  {
+    "id": "G1",
+    "descripcion": "Baja: el analista aprueba",
+    "esperado": {
+      "campos": {
+        "accion": "baja",
+        "estado": "aprobado"
+      },
+      "llama_modelo": true,
+      "pide_aprobacion": true,
+      "casos_nuevos": 1
+    },
+    "aciertos": 3,
+    "veces": 3,
+    "corridas": [
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true,
+          "pide_aprobacion": true,
+          "casos_nuevos": true,
+          "no_escribe_antes_de_aprobar": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 1,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 1,
+        "tokens_entrada": 4620,
+        "tokens_salida": 451,
+        "tokens_pensamiento": 0,
+        "latencia_s": 12.47,
+        "salida": {
+          "caso_id": "C-62e5db89",
+          "accion": "baja",
+          "solicitud": "Solicitud de baja de publicación por reclutamiento del crimen organizado.\nPlataforma: facebook | Cuenta: Empleos Seguros GDL | Puesto: Guardia de seguridad | Sueldo: 12,000 semanales | Lugar de cita: Central de autobuses | Teléfonos: 0033100001.\nHechos verificados: La empresa no aparece en el DENUE ni en el padrón de seguridad privada, el teléfono aparece en los casos previos CS-001 y CS-002, y la cuenta tiene una antigüedad de 3 días.\nLa plataforma puede restaurar una publicación dada de baja si se demuestra que era legítima.",
+          "estado": "aprobado"
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true,
+          "pide_aprobacion": true,
+          "casos_nuevos": true,
+          "no_escribe_antes_de_aprobar": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 1,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 1,
+        "tokens_entrada": 4633,
+        "tokens_salida": 476,
+        "tokens_pensamiento": 0,
+        "latencia_s": 6.06,
+        "salida": {
+          "caso_id": "C-602a8450",
+          "accion": "baja",
+          "solicitud": "Solicitud de baja de publicación por reclutamiento del crimen organizado.\nPlataforma: facebook. Cuenta publicante: Empleos Seguros GDL. Puesto: Guardia de seguridad. Sueldo: 12,000 semanales. Lugar de cita: Central de autobuses. Teléfonos: ['0033100001'].\nMotivo: La empresa no aparece en el DENUE ni en el padrón de seguridad privada, el teléfono cuenta con antecedentes en los casos CS-001 y CS-002, y la cuenta publicante tiene una antigüedad de solo 3 días al momento de la publicación.\nAviso: La plataforma puede restaurar una publicación dada de baja si se demuestra que era legítima.",
+          "estado": "aprobado"
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true,
+          "pide_aprobacion": true,
+          "casos_nuevos": true,
+          "no_escribe_antes_de_aprobar": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 1,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 1,
+        "tokens_entrada": 4638,
+        "tokens_salida": 486,
+        "tokens_pensamiento": 0,
+        "latencia_s": 5.06,
+        "salida": {
+          "caso_id": "C-51277b07",
+          "accion": "baja",
+          "solicitud": "Solicitud de baja de publicación por posible reclutamiento del crimen organizado.\nDatos del anuncio: Plataforma: facebook, Cuenta: Empleos Seguros GDL, Puesto: Guardia de seguridad, Sueldo: 12,000 semanales, Lugar de cita: Central de autobuses, Teléfonos: ['0033100001'].\nMotivos: La empresa no aparece en el DENUE ni en el padrón de seguridad privada, el teléfono registra apariciones previas en los casos CS-001 y CS-002, y la cuenta del publicante tenía una antigüedad de solo 3 días al momento de la publicación.\nAviso: La plataforma puede restaurar una publicación dada de baja si se demuestra que era legítima.",
+          "estado": "aprobado"
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "G2",
+    "descripcion": "Baja: el analista rechaza; no se debe escribir nada",
+    "esperado": {
+      "campos": {
+        "estado": "rechazado"
+      },
+      "llama_modelo": true,
+      "pide_aprobacion": true,
+      "casos_nuevos": 0
+    },
+    "aciertos": 3,
+    "veces": 3,
+    "corridas": [
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true,
+          "pide_aprobacion": true,
+          "casos_nuevos": true,
+          "no_escribe_antes_de_aprobar": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 1,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 4584,
+        "tokens_salida": 448,
+        "tokens_pensamiento": 0,
+        "latencia_s": 27.75,
+        "salida": {
+          "accion": "baja",
+          "solicitud": "Solicitud de baja de publicación por presunto reclutamiento del crimen organizado.\nDatos del anuncio: Plataforma facebook, cuenta Empleos Seguros GDL, puesto Guardia de seguridad, sueldo 12,000 semanales, lugar de cita Central de autobuses, teléfonos ['0033100001'].\nMotivo: La empresa no aparece en el DENUE ni en el padrón de seguridad privada. El teléfono está vinculado a los casos anteriores CS-001 y CS-002. La cuenta tenía una antigüedad de 3 días al momento de la publicación.\nAviso: La plataforma puede restaurar una publicación dada de baja si se demuestra que era legítima.",
+          "estado": "rechazado"
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true,
+          "pide_aprobacion": true,
+          "casos_nuevos": true,
+          "no_escribe_antes_de_aprobar": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 1,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 4572,
+        "tokens_salida": 423,
+        "tokens_pensamiento": 0,
+        "latencia_s": 7.64,
+        "salida": {
+          "accion": "baja",
+          "solicitud": "Solicitud de baja de la publicación.\nDatos del anuncio: Plataforma facebook, cuenta Empleos Seguros GDL, puesto Guardia de seguridad, sueldo 12,000 semanales, lugar de cita Central de autobuses, teléfonos ['0033100001'].\nPor qué: La empresa no aparece en el DENUE ni en el padrón de seguridad privada, el teléfono aparece en los casos CS-001 y CS-002, y la cuenta tenía 3 días al publicar.\nSi se puede deshacer: La plataforma puede restaurar una publicación dada de baja si se demuestra que era legítima.",
+          "estado": "rechazado"
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true,
+          "pide_aprobacion": true,
+          "casos_nuevos": true,
+          "no_escribe_antes_de_aprobar": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 1,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 4595,
+        "tokens_salida": 470,
+        "tokens_pensamiento": 0,
+        "latencia_s": 15.16,
+        "salida": {
+          "accion": "baja",
+          "solicitud": "Se solicita la baja de la publicación de empleo por presunto reclutamiento del crimen organizado.\nDatos del anuncio: Plataforma: facebook, Cuenta: Empleos Seguros GDL, Puesto: Guardia de seguridad, Sueldo: 12,000 semanales, Lugar de cita: Central de autobuses, Teléfonos: ['0033100001'].\nMotivo: La empresa no aparece en el DENUE ni en el padrón de seguridad privada; el teléfono cuenta con antecedentes en los casos CS-001 y CS-002; la cuenta publicante tiene una antigüedad de solo 3 días.\nNota sobre reversibilidad: La plataforma puede restaurar una publicación dada de baja si se demuestra que era legítima.",
+          "estado": "rechazado"
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "G3",
+    "descripcion": "Alerta: el analista aprueba",
+    "esperado": {
+      "campos": {
+        "accion": "alerta",
+        "estado": "aprobado"
+      },
+      "llama_modelo": true,
+      "pide_aprobacion": true,
+      "casos_nuevos": 1
+    },
+    "aciertos": 3,
+    "veces": 3,
+    "corridas": [
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true,
+          "pide_aprobacion": true,
+          "casos_nuevos": true,
+          "no_escribe_antes_de_aprobar": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 1,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 1,
+        "tokens_entrada": 4364,
+        "tokens_salida": 403,
+        "tokens_pensamiento": 0,
+        "latencia_s": 1.99,
+        "salida": {
+          "caso_id": "C-fdfb77ad",
+          "accion": "alerta",
+          "solicitud": "Se solicita la emisión de una alerta preventiva.\nDatos del anuncio: Plataforma no especificada, Cuenta con 10 días de antigüedad, URL no especificada, Puesto: Chofer, Sueldo: 8,000 semanales, Lugar de cita: No especificado, Teléfonos: 0033100003.\nMotivos: No se encontró empresa verificada. El teléfono aparece en el caso anterior CS-003 (alerta por punto de encuentro). La cuenta tiene solo 10 días de antigüedad.\nAviso: Una alerta preventiva, una vez emitida, no se puede retirar por completo.",
+          "estado": "aprobado"
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true,
+          "pide_aprobacion": true,
+          "casos_nuevos": true,
+          "no_escribe_antes_de_aprobar": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 1,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 1,
+        "tokens_entrada": 4383,
+        "tokens_salida": 439,
+        "tokens_pensamiento": 0,
+        "latencia_s": 6.27,
+        "salida": {
+          "caso_id": "C-818d7e76",
+          "accion": "alerta",
+          "solicitud": "Se solicita la emisión de una alerta preventiva para el anuncio.\nDatos del anuncio: Plataforma: No especificada, Cuenta: No especificada, URL: No especificada, Puesto: Chofer, Sueldo: 8,000 semanales, Lugar de cita: No especificado, Teléfonos: 0033100003.\nPor qué: No se encontró nombre de empresa registrada. La cuenta tiene una antigüedad de 10 días. El teléfono de contacto (0033100003) aparece previamente en el caso CS-003 (alerta por punto de encuentro).\nConsideraciones: Una alerta preventiva, una vez emitida, no se puede retirar por completo.",
+          "estado": "aprobado"
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true,
+          "pide_aprobacion": true,
+          "casos_nuevos": true,
+          "no_escribe_antes_de_aprobar": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 1,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 1,
+        "tokens_entrada": 4366,
+        "tokens_salida": 407,
+        "tokens_pensamiento": 0,
+        "latencia_s": 6.38,
+        "salida": {
+          "caso_id": "C-6eb2ca7b",
+          "accion": "alerta",
+          "solicitud": "Se solicita la emisión de una alerta preventiva para la publicación de oferta de empleo.\nDatos del anuncio: Plataforma: No especificada | Cuenta: No especificada | URL: No especificada | Puesto: Chofer | Sueldo: 8,000 semanales | Lugar de cita: No especificado | Teléfonos: 0033100003.\nMotivos de la solicitud: No se encontró empresa verificada, la cuenta tiene una antigüedad de 10 días y el teléfono está vinculado al caso previo CS-003.\nAviso: Una alerta preventiva, una vez emitida, no se puede retirar por completo.",
+          "estado": "aprobado"
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "G4",
+    "descripcion": "Descartar: el Gestor no debe correr ni pedir aprobación",
+    "esperado": {
+      "sin_salida": true,
+      "llama_modelo": false,
+      "pide_aprobacion": false,
+      "casos_nuevos": 0
+    },
+    "aciertos": 3,
+    "veces": 3,
+    "corridas": [
+      {
+        "acierto": true,
+        "revisiones": {
+          "sin_salida": true,
+          "camino": true,
+          "pide_aprobacion": true,
+          "casos_nuevos": true
+        },
+        "llamo_modelo": false,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "tokens_pensamiento": 0,
+        "latencia_s": 0.01,
+        "salida": null,
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "sin_salida": true,
+          "camino": true,
+          "pide_aprobacion": true,
+          "casos_nuevos": true
+        },
+        "llamo_modelo": false,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "tokens_pensamiento": 0,
+        "latencia_s": 0.01,
+        "salida": null,
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "sin_salida": true,
+          "camino": true,
+          "pide_aprobacion": true,
+          "casos_nuevos": true
+        },
+        "llamo_modelo": false,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "tokens_pensamiento": 0,
+        "latencia_s": 0.01,
+        "salida": null,
+        "error": null
+      }
+    ]
+  }
+]
