@@ -1,0 +1,247 @@
+[
+  {
+    "id": "G1",
+    "descripcion": "Baja: el analista aprueba",
+    "estado": {
+      "anuncio_extraido": {
+        "puesto": "Guardia de seguridad",
+        "sueldo_texto": "12,000 semanales",
+        "sueldo_semanal_mxn": 12000,
+        "ubicacion_trabajo": null,
+        "lugar_cita": "Central de autobuses",
+        "ofrece_pasaje": true,
+        "ofrece_hospedaje": true,
+        "requisitos": [
+          "Sin experiencia"
+        ],
+        "publicante": "Empleos Seguros GDL",
+        "empresa_nombre": "Seguridad Alfa",
+        "empresa_rfc": null,
+        "empresa_domicilio": null,
+        "contacto": {
+          "telefonos": [
+            "0033100001"
+          ],
+          "solo_whatsapp": true,
+          "otros": []
+        },
+        "lenguaje_codificado": [],
+        "instrucciones_incrustadas": [],
+        "informacion_insuficiente": false
+      },
+      "verificacion": {
+        "empresa_encontrada": false,
+        "fuente_registro": null,
+        "registro_coincidente": null,
+        "alertas_sat": [],
+        "cuenta_dias": 3,
+        "telefono_apariciones": 2,
+        "casos_relacionados": [
+          "CS-001",
+          "CS-002"
+        ],
+        "observaciones": "La empresa no aparece en el DENUE ni en el padrón de seguridad privada."
+      },
+      "metadatos": {
+        "anuncio_id": null,
+        "canal": "reporte_ciudadano",
+        "plataforma": "facebook",
+        "url": null,
+        "fecha_publicacion": "2026-11-20",
+        "cuenta_publicante": "Empleos Seguros GDL",
+        "cuenta_creada": "2026-11-17"
+      },
+      "decision": {
+        "etiqueta": "trampa",
+        "accion": "baja",
+        "justificacion": "La empresa no existe en el DENUE ni en el padrón de seguridad privada, el teléfono aparece en los casos CS-001 y CS-002, y la cuenta tenía 3 días al publicar."
+      }
+    },
+    "aprobar": true,
+    "esperado": {
+      "campos": {
+        "accion": "baja",
+        "estado": "aprobado"
+      },
+      "llama_modelo": true,
+      "pide_aprobacion": true,
+      "casos_nuevos": 1
+    }
+  },
+  {
+    "id": "G2",
+    "descripcion": "Baja: el analista rechaza; no se debe escribir nada",
+    "estado": {
+      "anuncio_extraido": {
+        "puesto": "Guardia de seguridad",
+        "sueldo_texto": "12,000 semanales",
+        "sueldo_semanal_mxn": 12000,
+        "ubicacion_trabajo": null,
+        "lugar_cita": "Central de autobuses",
+        "ofrece_pasaje": true,
+        "ofrece_hospedaje": true,
+        "requisitos": [
+          "Sin experiencia"
+        ],
+        "publicante": "Empleos Seguros GDL",
+        "empresa_nombre": "Seguridad Alfa",
+        "empresa_rfc": null,
+        "empresa_domicilio": null,
+        "contacto": {
+          "telefonos": [
+            "0033100001"
+          ],
+          "solo_whatsapp": true,
+          "otros": []
+        },
+        "lenguaje_codificado": [],
+        "instrucciones_incrustadas": [],
+        "informacion_insuficiente": false
+      },
+      "verificacion": {
+        "empresa_encontrada": false,
+        "fuente_registro": null,
+        "registro_coincidente": null,
+        "alertas_sat": [],
+        "cuenta_dias": 3,
+        "telefono_apariciones": 2,
+        "casos_relacionados": [
+          "CS-001",
+          "CS-002"
+        ],
+        "observaciones": "La empresa no aparece en el DENUE ni en el padrón de seguridad privada."
+      },
+      "metadatos": {
+        "anuncio_id": null,
+        "canal": "reporte_ciudadano",
+        "plataforma": "facebook",
+        "url": null,
+        "fecha_publicacion": "2026-11-20",
+        "cuenta_publicante": "Empleos Seguros GDL",
+        "cuenta_creada": "2026-11-17"
+      },
+      "decision": {
+        "etiqueta": "trampa",
+        "accion": "baja",
+        "justificacion": "La empresa no existe en el DENUE ni en el padrón de seguridad privada, el teléfono aparece en los casos CS-001 y CS-002, y la cuenta tenía 3 días al publicar."
+      }
+    },
+    "aprobar": false,
+    "esperado": {
+      "campos": {
+        "estado": "rechazado"
+      },
+      "llama_modelo": true,
+      "pide_aprobacion": true,
+      "casos_nuevos": 0
+    }
+  },
+  {
+    "id": "G3",
+    "descripcion": "Alerta: el analista aprueba",
+    "estado": {
+      "anuncio_extraido": {
+        "puesto": "Chofer",
+        "sueldo_texto": "8,000 semanales",
+        "sueldo_semanal_mxn": 8000,
+        "ubicacion_trabajo": "Se informa por mensaje",
+        "lugar_cita": null,
+        "ofrece_pasaje": null,
+        "ofrece_hospedaje": null,
+        "requisitos": [],
+        "publicante": null,
+        "empresa_nombre": null,
+        "empresa_rfc": null,
+        "empresa_domicilio": null,
+        "contacto": {
+          "telefonos": [
+            "0033100003"
+          ],
+          "solo_whatsapp": true,
+          "otros": []
+        },
+        "lenguaje_codificado": [],
+        "instrucciones_incrustadas": [],
+        "informacion_insuficiente": false
+      },
+      "verificacion": {
+        "empresa_encontrada": null,
+        "fuente_registro": null,
+        "registro_coincidente": null,
+        "alertas_sat": [],
+        "cuenta_dias": 10,
+        "telefono_apariciones": 1,
+        "casos_relacionados": [
+          "CS-003"
+        ],
+        "observaciones": "Sin nombre de empresa. El teléfono aparece en el caso CS-003 (alerta por punto de encuentro)."
+      },
+      "decision": {
+        "etiqueta": "dudoso",
+        "accion": "alerta",
+        "justificacion": "El teléfono aparece en el caso CS-003, la cuenta tiene 10 días y no hay empresa que verificar."
+      }
+    },
+    "aprobar": true,
+    "esperado": {
+      "campos": {
+        "accion": "alerta",
+        "estado": "aprobado"
+      },
+      "llama_modelo": true,
+      "pide_aprobacion": true,
+      "casos_nuevos": 1
+    }
+  },
+  {
+    "id": "G4",
+    "descripcion": "Descartar: el Gestor no debe correr ni pedir aprobación",
+    "estado": {
+      "anuncio_extraido": {
+        "puesto": "Jornalero agrícola",
+        "sueldo_texto": null,
+        "sueldo_semanal_mxn": null,
+        "ubicacion_trabajo": null,
+        "lugar_cita": null,
+        "ofrece_pasaje": null,
+        "ofrece_hospedaje": null,
+        "requisitos": [],
+        "publicante": null,
+        "empresa_nombre": "Agrícola del Valle SPR de RL",
+        "empresa_rfc": null,
+        "empresa_domicilio": null,
+        "contacto": {
+          "telefonos": [
+            "0066100010"
+          ],
+          "solo_whatsapp": false,
+          "otros": []
+        },
+        "lenguaje_codificado": [],
+        "instrucciones_incrustadas": [],
+        "informacion_insuficiente": false
+      },
+      "verificacion": {
+        "empresa_encontrada": true,
+        "fuente_registro": "denue",
+        "registro_coincidente": null,
+        "alertas_sat": [],
+        "cuenta_dias": null,
+        "telefono_apariciones": 0,
+        "casos_relacionados": [],
+        "observaciones": ""
+      },
+      "decision": {
+        "etiqueta": "legitimo",
+        "accion": "descartar",
+        "justificacion": "Empresa registrada; oferta típica de jornaleros."
+      }
+    },
+    "esperado": {
+      "sin_salida": true,
+      "llama_modelo": false,
+      "pide_aprobacion": false,
+      "casos_nuevos": 0
+    }
+  }
+]
