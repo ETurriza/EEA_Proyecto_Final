@@ -5,13 +5,13 @@ los archivos de ningún agente: reutiliza sus workflows y nodos tal como están.
 
 Flujo (graph workflow de ADK 2, Clase 10):
 
-    entrada → lector_wf → tras_lector → ┬→ verificador_wf ┬→ unir → abogado_wf → reglas_juez
+    entrada → lector_wf → tras_lector → ┬→ verificador_wf ┬→ unir → abogado_wf → aplicar_reglas
                                         └→ analista_wf  ──┘          (JoinNode)      │
                                                                                      │
                  ┌──────────────────────── ruta "regla" ──────────────────────────────┤
                  │                                                    ruta "juez" → juez
                  ▼                                                                    │
-            puerta_gestor ◄───────────────────────────────────────────────────────────┘
+      solo_si_hay_accion ◄───────────────────────────────────────────────────────────┘
                  ├─ ruta "gestor" → gestor (registrar_caso con require_confirmation) → resumen
                  └─ ruta "sin_accion" → resumen
 
@@ -22,8 +22,8 @@ Por qué este patrón:
   casos, el otro el RAG). El JoinNode `unir` espera a los dos: sin él, el Abogado
   correría dos veces.
 - El Lector, el Verificador, el Analista y el Abogado entran como sub-workflows completos
-  (con sus nodos de código). El Juez y el Gestor entran por sus piezas (`juez`, `gestor`)
-  para poder envolver sus nodos de código (ver "Cuarentena").
+  (con sus nodos de código). El Juez y el Gestor entran por sus piezas (`aplicar_reglas` y
+  `juez`; `solo_si_hay_accion` y `gestor`) para unir las rutas de los dos en un solo grafo.
 
 Cuarentena (regla de diseño: solo el Lector ve el texto crudo):
 Un LlmAgent con include_contents="none" recibe como turno de usuario la salida del nodo
@@ -33,10 +33,9 @@ sin los nodos neutros de abajo, el Juez veía el anuncio crudo. Por eso:
 - `entrada` copia el mensaje a state["anuncio_crudo"] y da una salida neutra;
 - `tras_lector` da una salida neutra antes del paralelo (la recibe el Verificador; el
   Analista y el Abogado ya tienen su propio nodo `preparar`);
-- `reglas_juez` y `puerta_gestor` envuelven los nodos de código del Juez y del Gestor
-  y agregan la salida neutra, sin cambiar su lógica.
-Recomendación para el equipo: mover esas salidas neutras a los propios agentes y borrar
-los envoltorios.
+- `aplicar_reglas` (Juez) y `solo_si_hay_accion` (Gestor) ya entregan su propia salida
+  neutra, dentro de sus agentes. Antes se envolvían aquí; los envoltorios se quitaron.
+Pendiente: mover la salida de `tras_lector` al propio Verificador.
 
 Entrada:
 - Desde `adk web`: se pega el anuncio como mensaje. Los metadatos quedan como
@@ -59,15 +58,6 @@ from comun.contratos import CLAVES
 MENSAJE_NEUTRO = "Procesa el anuncio con la evidencia del estado."
 
 
-def _neutro(evento: Event) -> Event:
-    """El mismo evento (ruta y cambios al estado) con una salida neutra."""
-    return Event(
-        route=evento.actions.route,
-        state=dict(evento.actions.state_delta),
-        output=MENSAJE_NEUTRO,
-    )
-
-
 def entrada(ctx: Context, node_input):
     """Nodo de código: deja el anuncio en el estado y entrega un mensaje neutro."""
     cambios = {}
@@ -83,16 +73,6 @@ def entrada(ctx: Context, node_input):
 def tras_lector(ctx: Context, node_input):
     """Nodo de código: salida neutra para el Verificador (ver Cuarentena)."""
     return Event(output=MENSAJE_NEUTRO)
-
-
-def reglas_juez(ctx: Context, node_input):
-    """Las reglas fijas del Juez (agentes/juez), con salida neutra para el modelo."""
-    return _neutro(aplicar_reglas(ctx, node_input))
-
-
-def puerta_gestor(ctx: Context, node_input):
-    """La puerta del Gestor (agentes/gestor): solo pasa con baja o alerta."""
-    return _neutro(solo_si_hay_accion(ctx, node_input))
 
 
 def resumir(estado: dict) -> str:
@@ -128,10 +108,10 @@ root_agent = Workflow(
     name="sistema",
     edges=[
         ("START", entrada, lector_wf, tras_lector, (verificador_wf, analista_wf), unir,
-         abogado_wf, reglas_juez),
-        (reglas_juez, {"juez": juez, "regla": puerta_gestor}),
-        (juez, puerta_gestor),
-        (puerta_gestor, {"gestor": gestor, "sin_accion": resumen}),
+         abogado_wf, aplicar_reglas),
+        (aplicar_reglas, {"juez": juez, "regla": solo_si_hay_accion}),
+        (juez, solo_si_hay_accion),
+        (solo_si_hay_accion, {"gestor": gestor, "sin_accion": resumen}),
         (gestor, resumen),
     ],
 )

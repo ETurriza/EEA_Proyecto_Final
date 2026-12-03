@@ -23,8 +23,15 @@ def motivo_revision_humana(
     riesgo: EvaluacionRiesgo,
     contraargumento: Contraargumento,
 ) -> str | None:
-    """Devuelve por qué el caso va obligatoriamente a revisión humana, o None."""
-    if anuncio.informacion_insuficiente:
+    """Devuelve por qué el caso va obligatoriamente a revisión humana, o None.
+
+    Anuncio vago: va a revisión humana, salvo que el resto del sistema tenga evidencia
+    fuerte (el Analista ve riesgo alto, con citas que valida su propio código, y el Abogado
+    no encuentra explicación legítima). En ese caso decide el Juez con su instrucción: una
+    regla pensada para casos ambiguos no debe tapar uno que no lo es.
+    """
+    evidencia_fuerte = riesgo.nivel == "alto" and not contraargumento.hay_explicacion_legitima
+    if anuncio.informacion_insuficiente and not evidencia_fuerte:
         return "El anuncio es demasiado vago para analizarlo con confianza."
     if hay_desacuerdo(riesgo, contraargumento):
         return (

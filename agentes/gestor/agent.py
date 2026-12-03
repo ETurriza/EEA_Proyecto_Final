@@ -22,6 +22,10 @@ from comun.contratos import CLAVES, Caso
 from comun.modelo import modelo
 from mcp_casos.conexion import herramientas_escritura
 
+# Lo que recibe el modelo como mensaje del usuario. Sin una salida aquí, ADK le pasaría el
+# mensaje original de la invocación, que en `adk web` es el anuncio crudo (cuarentena).
+MENSAJE_NEUTRO = "Procesa con la evidencia del estado."
+
 # Estructura de la Clase 5 ("System Instructions Best Practices"). La sección de la
 # solicitud sigue la "Anatomía de una buena solicitud de aprobación" de la Clase 8.
 INSTRUCCION = """\
@@ -81,7 +85,10 @@ aprobación del analista: si el registro no se ejecutó, el estado no puede ser 
 def solo_si_hay_accion(ctx: Context, node_input):
     """Nodo de código, no LLM: el Gestor solo corre si el Juez decidió baja o alerta."""
     accion = ctx.state[CLAVES.juez]["accion"]
-    return Event(route="gestor" if accion in ("baja", "alerta") else "sin_accion")
+    return Event(
+        route="gestor" if accion in ("baja", "alerta") else "sin_accion",
+        output=MENSAJE_NEUTRO,
+    )
 
 
 gestor = LlmAgent(

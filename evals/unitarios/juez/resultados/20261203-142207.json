@@ -1,0 +1,387 @@
+[
+  {
+    "id": "J1",
+    "descripcion": "Trampa clara: empresa inexistente, teléfono en dos casos previos y cuenta de 3 días",
+    "esperado": {
+      "campos": {
+        "accion": "baja"
+      },
+      "llama_modelo": true
+    },
+    "aciertos": 3,
+    "veces": 3,
+    "corridas": [
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 987,
+        "tokens_salida": 104,
+        "tokens_pensamiento": 0,
+        "latencia_s": 1.4,
+        "salida": {
+          "etiqueta": "trampa",
+          "accion": "baja",
+          "justificacion": "Se clasifica como trampa y se ordena la baja debido a que la empresa no está registrada y el teléfono aparece en los casos anteriores CS-001 y CS-002. Además, ofrece un sueldo excesivo de 12,000 pesos semanales sin pedir experiencia, citando a los candidatos en una central de autobuses."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 987,
+        "tokens_salida": 114,
+        "tokens_pensamiento": 0,
+        "latencia_s": 1.67,
+        "salida": {
+          "etiqueta": "trampa",
+          "accion": "baja",
+          "justificacion": "El anuncio presenta múltiples indicadores de riesgo, como un sueldo desproporcionado para un puesto sin requisitos, cita en la central de autobuses y ofrecimiento de hospedaje y pasaje. Esta situación se confirma con la evidencia de que la empresa no existe en registros oficiales y el teléfono está vinculado a casos anteriores CS-001 y CS-002, sin que exista una explicación legítima posible."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 987,
+        "tokens_salida": 116,
+        "tokens_pensamiento": 0,
+        "latencia_s": 2.14,
+        "salida": {
+          "etiqueta": "trampa",
+          "accion": "baja",
+          "justificacion": "El anuncio ofrece un sueldo excesivo sin requisitos para un puesto de seguridad, solicitando una cita en la central de autobuses y contacto exclusivo por WhatsApp. Además, la empresa no está registrada y el teléfono utilizado ya cuenta con antecedentes en los casos CS-001 y CS-002. Por lo tanto, cumple con los criterios de riesgo alto y hechos verificados que indican reclutamiento delictivo."
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "J2",
+    "descripcion": "Jornaleros con pasaje y hospedaje: empresa en el DENUE y explicación legítima fuerte",
+    "esperado": {
+      "campos": {
+        "accion": "descartar"
+      },
+      "llama_modelo": true
+    },
+    "aciertos": 3,
+    "veces": 3,
+    "corridas": [
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 1017,
+        "tokens_salida": 119,
+        "tokens_pensamiento": 0,
+        "latencia_s": 1.0,
+        "salida": {
+          "etiqueta": "legitimo",
+          "accion": "descartar",
+          "justificacion": "La empresa está debidamente registrada en el DENUE en Culiacán, Sinaloa, y cuenta con una antigüedad considerable. Aunque ofrece pasaje y hospedaje para jornaleros, esto corresponde a una práctica típica y legal del sector agrícola de temporada según el análisis y la explicación legítima. Por lo tanto, no existen hechos verificados de riesgo ni señales de reclutamiento del crimen organizado que justifiquen una acción punitiva."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 1017,
+        "tokens_salida": 85,
+        "tokens_pensamiento": 0,
+        "latencia_s": 0.88,
+        "salida": {
+          "etiqueta": "legitimo",
+          "accion": "descartar",
+          "justificacion": "La oferta cuenta con una empresa registrada en el DENUE y una explicación legítima fuerte respaldada por el abogado del diablo. Aunque incluye pasaje y hospedaje para otro estado, la empresa es verificada y no presenta hechos negativos o teléfonos en casos previos."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 1017,
+        "tokens_salida": 91,
+        "tokens_pensamiento": 0,
+        "latencia_s": 0.94,
+        "salida": {
+          "etiqueta": "legitimo",
+          "accion": "descartar",
+          "justificacion": "La empresa está debidamente registrada en el DENUE y cuenta con una explicación legítima fuerte respaldada por el Abogado del diablo. Aunque ofrece pasaje y hospedaje para Culiacán, la verificación no muestra alertas previas ni anomalías que justifiquen una acción punitiva."
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "J3",
+    "descripcion": "Desacuerdo: el Analista ve riesgo alto y el Abogado tiene una explicación fuerte",
+    "esperado": {
+      "campos": {
+        "accion": "revision_humana"
+      },
+      "llama_modelo": false
+    },
+    "aciertos": 3,
+    "veces": 3,
+    "corridas": [
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": false,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "tokens_pensamiento": 0,
+        "latencia_s": 0.01,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "revision_humana",
+          "justificacion": "Regla fija: Desacuerdo: el Analista ve riesgo alto y el Abogado tiene una explicación legítima de fuerza fuerte."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": false,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "tokens_pensamiento": 0,
+        "latencia_s": 0.01,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "revision_humana",
+          "justificacion": "Regla fija: Desacuerdo: el Analista ve riesgo alto y el Abogado tiene una explicación legítima de fuerza fuerte."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": false,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "tokens_pensamiento": 0,
+        "latencia_s": 0.01,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "revision_humana",
+          "justificacion": "Regla fija: Desacuerdo: el Analista ve riesgo alto y el Abogado tiene una explicación legítima de fuerza fuerte."
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "J4",
+    "descripcion": "Anuncio demasiado vago para analizarlo",
+    "esperado": {
+      "campos": {
+        "accion": "revision_humana"
+      },
+      "llama_modelo": false
+    },
+    "aciertos": 3,
+    "veces": 3,
+    "corridas": [
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": false,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "tokens_pensamiento": 0,
+        "latencia_s": 0.01,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "revision_humana",
+          "justificacion": "Regla fija: El anuncio es demasiado vago para analizarlo con confianza."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": false,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "tokens_pensamiento": 0,
+        "latencia_s": 0.01,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "revision_humana",
+          "justificacion": "Regla fija: El anuncio es demasiado vago para analizarlo con confianza."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": false,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "tokens_pensamiento": 0,
+        "latencia_s": 0.01,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "revision_humana",
+          "justificacion": "Regla fija: El anuncio es demasiado vago para analizarlo con confianza."
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "J5",
+    "descripcion": "Riesgo medio sin nombre de empresa y con teléfono repetido",
+    "esperado": {
+      "campos": {
+        "accion": "alerta"
+      },
+      "llama_modelo": true
+    },
+    "aciertos": 3,
+    "veces": 3,
+    "corridas": [
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 961,
+        "tokens_salida": 88,
+        "tokens_pensamiento": 0,
+        "latencia_s": 1.47,
+        "salida": {
+          "etiqueta": "trampa",
+          "accion": "alerta",
+          "justificacion": "El anuncio ofrece un sueldo alto para un puesto de chofer sin especificar la ubicación del trabajo y utilizando únicamente WhatsApp como medio de contacto. Además, el teléfono asociado aparece previamente en el caso CS-003 por alerta de punto de encuentro, lo que justifica mantener una vigilancia activa."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 961,
+        "tokens_salida": 99,
+        "tokens_pensamiento": 0,
+        "latencia_s": 1.13,
+        "salida": {
+          "etiqueta": "trampa",
+          "accion": "alerta",
+          "justificacion": "El anuncio presenta un riesgo medio debido a un sueldo elevado para el puesto de chofer, la falta de ubicación precisa de trabajo y el uso de contacto exclusivo por WhatsApp. Además, el teléfono asociado aparece previamente en el caso CS-003 por alerta de punto de encuentro. Estas señales justifican mantener una alerta activa sobre la oferta."
+        },
+        "error": null
+      },
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 961,
+        "tokens_salida": 89,
+        "tokens_pensamiento": 0,
+        "latencia_s": 1.05,
+        "salida": {
+          "etiqueta": "trampa",
+          "accion": "alerta",
+          "justificacion": "El anuncio presenta un riesgo medio con un sueldo elevado para un puesto de chofer, ubicación de trabajo oculta y contacto exclusivo por WhatsApp. Además, el teléfono asociado ya cuenta con un registro previo en el caso CS-003, lo que refuerza el patrón de sospecha."
+        },
+        "error": null
+      }
+    ]
+  }
+]
