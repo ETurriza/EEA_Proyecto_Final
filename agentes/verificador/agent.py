@@ -36,7 +36,7 @@ from agentes.verificador.herramientas import (
     buscar_en_sat,
 )
 from comun.contratos import CLAVES, AnuncioExtraido, MetadatosAnuncio, Verificacion
-from comun.modelo import modelo
+from comun.modelo import REINTENTO_FORMATO, modelo
 from mcp_casos import operaciones
 from mcp_casos.conexion import herramientas_lectura
 
@@ -163,6 +163,8 @@ def completar(ctx: Context, node_input):
 
 verificador = LlmAgent(
     name="verificador",
+    # Reintenta si su salida no cumple el contrato (comun/modelo.py).
+    retry_config=REINTENTO_FORMATO,
     model=modelo(),
     description="Verifica la empresa, las listas del SAT y los teléfonos de un anuncio de empleo.",
     instruction=INSTRUCCION,

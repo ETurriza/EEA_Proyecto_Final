@@ -16,6 +16,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from google.adk.models.google_llm import Gemini
+from google.adk.workflow import RetryConfig
 from google.genai import types
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
@@ -23,6 +24,13 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 # 90 s por llamada: holgado para una respuesta normal (segundos), corto frente a
 # una llamada colgada.
 TIMEOUT_MS = 90_000
+
+
+# Si el modelo entrega su salida fuera del formato del contrato (p. ej. una frase antes del
+# JSON), la validación falla con ValidationError y el nodo se cae, con todo el sistema. Con
+# esto, ADK vuelve a correr ese agente hasta 3 veces antes de rendirse. No se usa en el Gestor:
+# repetirlo podría volver a pedir aprobación o registrar dos veces el mismo caso.
+REINTENTO_FORMATO = RetryConfig(max_attempts=3, initial_delay=1, exceptions=["ValidationError"])
 
 
 def modelo() -> Gemini:

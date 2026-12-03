@@ -26,6 +26,13 @@ def test_normaliza_y_descarta_lo_que_no_es_telefono():
     assert resultado.contacto.telefonos == ["3312345678"]
 
 
+
+def test_descarta_telefonos_del_modelo_que_no_estan_en_el_texto():
+    texto = "Solo WhatsApp 00 3310 0001"
+    resultado = completar_telefonos(_extraido(["3310000100", "0033100001"]), texto)
+    assert resultado.contacto.telefonos == ["0033100001"]
+
+
 def test_no_toca_los_demas_campos():
     original = _extraido([])
     resultado = completar_telefonos(original, "wa.me/523312345678")

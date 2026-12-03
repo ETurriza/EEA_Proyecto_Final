@@ -75,24 +75,45 @@ def tras_lector(ctx: Context, node_input):
     return Event(output=MENSAJE_NEUTRO)
 
 
+RESULTADOS = {
+    "aprobado": "APROBADA por el analista. Caso {caso_id} registrado y solicitud enviada (simulado).",
+    "rechazado": "RECHAZADA por el analista. No se registró el caso ni se envió la solicitud.",
+    "error": (
+        "ERROR: el analista aprobó, pero el registro falló. No se envió la solicitud; "
+        "hay que revisarlo."
+    ),
+}
+
+
+def resultado(decision: dict, caso: dict | None) -> str:
+    """Lo que de verdad pasó, que no siempre es lo que recomendó el Juez."""
+    if caso:
+        plantilla = RESULTADOS.get(caso.get("estado"), "estado {estado}.")
+        return plantilla.format(caso_id=caso.get("caso_id"), estado=caso.get("estado"))
+    if decision.get("accion") == "revision_humana":
+        return "Pasa a revisión humana. No se registró ni se envió nada."
+    if decision.get("accion") in ("baja", "alerta"):
+        return "El Gestor no terminó. No se registró el caso ni se envió la solicitud."
+    return "Sin acción: no se pide baja ni alerta."
+
+
 def resumir(estado: dict) -> str:
-    """Texto final para el operador: qué decidió cada agente."""
+    """Texto final para el operador: la recomendación, el resultado y qué dijo cada agente."""
     riesgo = estado.get(CLAVES.analista) or {}
     contra = estado.get(CLAVES.abogado) or {}
     decision = estado.get(CLAVES.juez) or {}
     caso = estado.get(CLAVES.gestor)
     lineas = [
-        f"**Decisión:** {decision.get('accion')} (etiqueta: {decision.get('etiqueta')})",
+        f"**Recomendación del sistema:** {decision.get('accion')} "
+        f"(etiqueta: {decision.get('etiqueta')})",
+        f"**Resultado:** {resultado(decision, caso)}",
+        "",
         f"- Analista: riesgo {riesgo.get('nivel')}, "
         f"{len(riesgo.get('senales') or [])} señales, {len(riesgo.get('citas') or [])} citas",
         f"- Abogado: explicación legítima {contra.get('hay_explicacion_legitima')} "
         f"(fuerza {contra.get('fuerza')})",
         f"- Juez: {decision.get('justificacion')}",
     ]
-    if caso:
-        lineas.append(f"- Gestor: caso {caso.get('caso_id')} · estado {caso.get('estado')}")
-    else:
-        lineas.append("- Gestor: no interviene (ni baja ni alerta)")
     return "\n".join(lineas)
 
 

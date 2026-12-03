@@ -27,7 +27,7 @@ from comun.contratos import (
     Decision,
     EvaluacionRiesgo,
 )
-from comun.modelo import modelo
+from comun.modelo import REINTENTO_FORMATO, modelo
 from comun.reglas import motivo_revision_humana
 
 # Lo que recibe el modelo como mensaje del usuario. Sin una salida aquí, ADK le pasaría el
@@ -99,6 +99,8 @@ def aplicar_reglas(ctx: Context, node_input):
 
 juez = LlmAgent(
     name="juez",
+    # Reintenta si su salida no cumple el contrato (comun/modelo.py).
+    retry_config=REINTENTO_FORMATO,
     model=modelo(),
     description="Decide la acción final sobre un anuncio con la evidencia de los otros agentes.",
     instruction=INSTRUCCION,

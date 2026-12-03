@@ -31,7 +31,7 @@ from google.genai import types
 
 from agentes.abogado.herramientas import buscar_ofertas_legitimas, buscar_patrones
 from comun.contratos import CLAVES, Contraargumento, EvaluacionRiesgo
-from comun.modelo import modelo
+from comun.modelo import REINTENTO_FORMATO, modelo
 
 # Señales que ninguna explicación legítima neutraliza: un empleador real no se presenta
 # como "las 4 letras" ni recluta abiertamente para un grupo criminal. Si el Analista las
@@ -180,6 +180,8 @@ def validar(ctx: Context, node_input):
 
 abogado = LlmAgent(
     name="abogado",
+    # Reintenta si su salida no cumple el contrato (comun/modelo.py).
+    retry_config=REINTENTO_FORMATO,
     model=modelo(),
     description="Busca la explicación legítima de un anuncio de empleo marcado como riesgoso.",
     instruction=INSTRUCCION,

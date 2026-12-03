@@ -26,7 +26,7 @@ from google.genai import types
 from agentes.analista.herramientas import buscar_patrones, listar_senales
 from comun import rag
 from comun.contratos import CLAVES, EvaluacionRiesgo
-from comun.modelo import modelo
+from comun.modelo import REINTENTO_FORMATO, modelo
 
 # Estructura de la Clase 5 ("System Instructions Best Practices").
 INSTRUCCION = """\
@@ -150,6 +150,8 @@ def validar(ctx: Context, node_input):
 
 analista = LlmAgent(
     name="analista",
+    # Reintenta si su salida no cumple el contrato (comun/modelo.py).
+    retry_config=REINTENTO_FORMATO,
     model=modelo(),
     description="Evalúa el riesgo de reclutamiento de un anuncio de empleo, con citas.",
     instruction=INSTRUCCION,
