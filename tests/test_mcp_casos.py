@@ -54,6 +54,18 @@ def test_registrar_caso(base):
     )
 
 
+
+def test_anuncio_id_inexistente_no_tumba_el_registro(base):
+    nuevo = operaciones.registrar_caso(
+        accion="baja",
+        etiqueta="trampa",
+        justificacion="x",
+        solicitud="x",
+        anuncio_id="patrullaje",
+    )
+    assert nuevo["estado"] == "aprobado" and "aviso" in nuevo
+    assert operaciones.buscar_caso(nuevo["caso_id"])["anuncio_id"] is None
+
 def test_solo_lectura_no_expone_escritura():
     nombres = {t.name for t in asyncio.run(crear_servidor(solo_lectura=True).list_tools())}
     assert nombres == {"buscar_telefono", "buscar_caso"}

@@ -105,17 +105,28 @@ def registrar_caso(
         justificacion: Por qué se tomó la decisión, con los hechos verificados.
         solicitud: El texto de la solicitud de baja o de la alerta.
         telefonos: Los teléfonos del anuncio, para detectarlos en anuncios futuros.
-        anuncio_id: El ID del anuncio de origen, si existe en la base.
+        anuncio_id: El ID del anuncio de origen. Si no existe en la base, el caso se
+            registra sin él y la respuesta lo avisa.
 
     Returns:
-        El ID del caso nuevo y su estado ("aprobado"), o un error si la acción no es válida.
+        El ID del caso nuevo y su estado ("aprobado"), más un aviso si se ignoró el
+        anuncio_id; o un error si la acción no es válida.
     """
     if accion not in ("baja", "alerta"):
         return {"error": f"Acción no permitida: {accion}. Solo se registran 'baja' o 'alerta'."}
     caso_id = f"C-{uuid.uuid4().hex[:8]}"
     ahora = datetime.now().isoformat(timespec="seconds")
     numeros = sorted({tel.normalizar(t) for t in (telefonos or [])} - {None})
+    aviso = None
     with closing(_conectar()) as con, con:
+        # El modelo puede mandar un anuncio_id que no existe (p. ej. el canal "patrullaje").
+        # Eso no debe tumbar un registro que el analista ya aprobó (Clase 8: se controla en
+        # código, no con la instrucción).
+        if anuncio_id and con.execute(
+            "SELECT 1 FROM anuncios WHERE id = ?", (anuncio_id,)
+        ).fetchone() is None:
+            aviso = f"anuncio_id {anuncio_id!r} no existe en la base; el caso se registró sin él."
+            anuncio_id = None
         con.execute(
             """INSERT INTO casos (id, anuncio_id, creado_en, etiqueta, accion, justificacion,
                                   solicitud, estado, decidido_en)
@@ -126,4 +137,7 @@ def registrar_caso(
             "INSERT INTO telefonos (telefono, caso_id) VALUES (?, ?)",
             [(n, caso_id) for n in numeros],
         )
-    return {"caso_id": caso_id, "estado": "aprobado"}
+    respuesta = {"caso_id": caso_id, "estado": "aprobado"}
+    if aviso:
+        respuesta["aviso"] = aviso
+    return respuesta
