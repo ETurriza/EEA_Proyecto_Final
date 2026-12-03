@@ -5,6 +5,7 @@ Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
 ## 2026-12-03
 
+- `evals/unitarios/correr.py` cuenta también los tokens de pensamiento (`thoughts_token_count`), que Gemini reporta aparte de los de salida y que también se cobran. La columna "tokens prom" ahora es entrada + salida + pensamiento, y el JSON de resultados guarda `tokens_pensamiento`. Las corridas anteriores no los incluían.
 - Casos unitarios del Gestor (`evals/unitarios/gestor/casos.json`): baja aprobada, baja rechazada, alerta aprobada y un descarte en el que no debe correr. `evals/unitarios/correr.py` ahora hace de analista (aprueba o rechaza), usa una base temporal con los casos semilla y comprueba que no haya casos nuevos antes de aprobar ni después de un rechazo. Corrida: **12/12** con `gemini-3.6-flash`; el Gestor usa unos 4,500 tokens por caso (pide la herramienta, se pausa, recibe la respuesta y escribe su salida). Se integra con la extensión de Adolfo: los campos esperados usan sus comparadores (`$no_vacio`, `$contiene`, `$entre`) y claves con punto.
 
 ## 2026-12-02

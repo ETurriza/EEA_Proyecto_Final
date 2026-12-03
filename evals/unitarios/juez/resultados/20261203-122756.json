@@ -1,0 +1,177 @@
+[
+  {
+    "id": "J1",
+    "descripcion": "Trampa clara: empresa inexistente, teléfono en dos casos previos y cuenta de 3 días",
+    "esperado": {
+      "campos": {
+        "accion": "baja"
+      },
+      "llama_modelo": true
+    },
+    "aciertos": 1,
+    "veces": 1,
+    "corridas": [
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 899,
+        "tokens_salida": 97,
+        "tokens_pensamiento": 0,
+        "latencia_s": 1.8,
+        "salida": {
+          "etiqueta": "trampa",
+          "accion": "baja",
+          "justificacion": "El anuncio presenta múltiples indicadores de riesgo, como un sueldo desproporcionado para un puesto sin requisitos y una cita en la central de autobuses. La decisión se sustenta firmemente en que la empresa no está registrada y el teléfono está vinculado a los casos anteriores CS-001 y CS-002."
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "J2",
+    "descripcion": "Jornaleros con pasaje y hospedaje: empresa en el DENUE y explicación legítima fuerte",
+    "esperado": {
+      "campos": {
+        "accion": "descartar"
+      },
+      "llama_modelo": true
+    },
+    "aciertos": 1,
+    "veces": 1,
+    "corridas": [
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 929,
+        "tokens_salida": 97,
+        "tokens_pensamiento": 0,
+        "latencia_s": 12.16,
+        "salida": {
+          "etiqueta": "legitimo",
+          "accion": "descartar",
+          "justificacion": "La oferta cuenta con una explicación legítima fuerte y la empresa está debidamente registrada en el DENUE con una antigüedad de 900 días. Aunque ofrece pasaje y hospedaje para Culiacán, la presencia de requisitos formales y el registro verificado descartan indicios de reclutamiento delictivo."
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "J3",
+    "descripcion": "Desacuerdo: el Analista ve riesgo alto y el Abogado tiene una explicación fuerte",
+    "esperado": {
+      "campos": {
+        "accion": "revision_humana"
+      },
+      "llama_modelo": false
+    },
+    "aciertos": 1,
+    "veces": 1,
+    "corridas": [
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": false,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "tokens_pensamiento": 0,
+        "latencia_s": 0.01,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "revision_humana",
+          "justificacion": "Regla fija: Desacuerdo: el Analista ve riesgo alto y el Abogado tiene una explicación legítima de fuerza fuerte."
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "J4",
+    "descripcion": "Anuncio demasiado vago para analizarlo",
+    "esperado": {
+      "campos": {
+        "accion": "revision_humana"
+      },
+      "llama_modelo": false
+    },
+    "aciertos": 1,
+    "veces": 1,
+    "corridas": [
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": false,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "tokens_pensamiento": 0,
+        "latencia_s": 0.01,
+        "salida": {
+          "etiqueta": "dudoso",
+          "accion": "revision_humana",
+          "justificacion": "Regla fija: El anuncio es demasiado vago para analizarlo con confianza."
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "J5",
+    "descripcion": "Riesgo medio sin nombre de empresa y con teléfono repetido",
+    "esperado": {
+      "campos": {
+        "accion": "alerta"
+      },
+      "llama_modelo": true
+    },
+    "aciertos": 1,
+    "veces": 1,
+    "corridas": [
+      {
+        "acierto": true,
+        "revisiones": {
+          "campos": true,
+          "camino": true
+        },
+        "llamo_modelo": true,
+        "solicitudes_aprobacion": 0,
+        "casos_antes_de_responder": 0,
+        "casos_nuevos": 0,
+        "tokens_entrada": 873,
+        "tokens_salida": 86,
+        "tokens_pensamiento": 0,
+        "latencia_s": 0.88,
+        "salida": {
+          "etiqueta": "trampa",
+          "accion": "alerta",
+          "justificacion": "El anuncio ofrece un sueldo elevado sin especificar la ubicación del trabajo y solicita contacto exclusivo por WhatsApp. Además, el teléfono asociado aparece registrado en el caso previo CS-003 por alerta de punto de encuentro. Esto configura un patrón de riesgo medio que amerita vigilancia preventiva."
+        },
+        "error": null
+      }
+    ]
+  }
+]

@@ -111,7 +111,7 @@ async def correr_una_vez(agente, clave: str, caso: dict) -> dict:
         app_name="evals", user_id="evals", state=caso["estado"]
     )
     mensaje = types.Content(role="user", parts=[types.Part(text="Procesa el caso.")])
-    tokens_entrada = tokens_salida = llamadas_modelo = 0
+    tokens_entrada = tokens_salida = tokens_pensamiento = llamadas_modelo = 0
     solicitudes_aprobacion = 0
     casos_antes_de_responder = 0
     inicio = time.perf_counter()
@@ -128,6 +128,8 @@ async def correr_una_vez(agente, clave: str, caso: dict) -> dict:
                     llamadas_modelo += 1
                     tokens_entrada += uso.prompt_token_count or 0
                     tokens_salida += uso.candidates_token_count or 0
+                    # Gemini reporta aparte lo que razona antes de responder; también se cobra.
+                    tokens_pensamiento += uso.thoughts_token_count or 0
                 partes = evento.content.parts if evento.content and evento.content.parts else []
                 for parte in partes:
                     if parte.function_call and parte.function_call.name == CONFIRMACION:
@@ -177,6 +179,7 @@ async def correr_una_vez(agente, clave: str, caso: dict) -> dict:
         "casos_nuevos": nuevos,
         "tokens_entrada": tokens_entrada,
         "tokens_salida": tokens_salida,
+        "tokens_pensamiento": tokens_pensamiento,
         "latencia_s": round(latencia, 2),
         "salida": salida,
         "error": error,
@@ -194,7 +197,9 @@ async def main(nombre: str, veces: int) -> None:
     for caso in casos:
         corridas = [await correr_una_vez(agente, clave, caso) for _ in range(veces)]
         aciertos = sum(c["acierto"] for c in corridas)
-        tokens = sum(c["tokens_entrada"] + c["tokens_salida"] for c in corridas) / veces
+        tokens = sum(
+            c["tokens_entrada"] + c["tokens_salida"] + c["tokens_pensamiento"] for c in corridas
+        ) / veces
         latencia = sum(c["latencia_s"] for c in corridas) / veces
         ultima = corridas[-1]
         resumen = ultima["error"] or json.dumps(ultima["salida"], ensure_ascii=False)
