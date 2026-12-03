@@ -3,9 +3,85 @@
 Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
 Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
-## 2026-12-01
+## 2026-12-03
 
-- Casos unitarios del Gestor (`evals/unitarios/gestor/casos.json`): baja aprobada, baja rechazada, alerta aprobada y un descarte en el que no debe correr. `evals/unitarios/correr.py` ahora hace de analista (aprueba o rechaza), usa una base temporal con los casos semilla y comprueba que no haya casos nuevos antes de aprobar ni después de un rechazo.
+- Casos unitarios del Gestor (`evals/unitarios/gestor/casos.json`): baja aprobada, baja rechazada, alerta aprobada y un descarte en el que no debe correr. `evals/unitarios/correr.py` ahora hace de analista (aprueba o rechaza), usa una base temporal con los casos semilla y comprueba que no haya casos nuevos antes de aprobar ni después de un rechazo. Corrida: **12/12** con `gemini-3.6-flash`; el Gestor usa unos 4,500 tokens por caso (pide la herramienta, se pausa, recibe la respuesta y escribe su salida). Se integra con la extensión de Adolfo: los campos esperados usan sus comparadores (`$no_vacio`, `$contiene`, `$entre`) y claves con punto.
+
+## 2026-12-02
+
+- `comun/modelo.py`: límite de tiempo de 90 s por llamada (`client_kwargs` con `HttpOptions(timeout=...)`) y reintento también ante 504.
+  - **Problema:** `gemini-3.6-flash` estaba saturado. Tardaba 35 s en contestar "ok" o respondía 504, y `gemini-3.5-flash` daba 503. Sin límite de tiempo, la primera corrida de evals del Lector se quedó esperando 2.5 horas sin terminar un caso.
+  - **Ahora:** al vencer el límite, Gemini responde 504 y se reintenta como un 429 o un 503.
+  - **Modelo de las evals de hoy:** `gemini-3.5-flash-lite` (respuesta en menos de 1 s). Es un modelo más débil, así que sus resultados no se comparan directo con los del Juez (corridos con `gemini-3.6-flash`); hay que repetirlas con 3.6-flash cuando se estabilice.
+  - Con esto, los casos del Juez se corrieron una vez como comprobación de que el runner extendido no los rompe: 5/5. Esa corrida no se guarda porque es de otro modelo.
+
+- **Verificador** (`agentes/verificador/agent.py`): graph workflow con dos nodos, igual que el Lector, el Juez y el Gestor.
+  - `verificador`: `LlmAgent` con herramientas, `output_schema=Verificacion`, temperatura 0 e `include_contents="none"` (no ve el anuncio crudo). El modelo decide si un registro encontrado es la misma empresa del anuncio (nombre, estado y giro). Eso no lo resuelve un `if`: "Seguridad Alfa", la empresa de los casos del Juez, existe en el DENUE pero en Torreón.
+  - **Herramientas nuevas** (`agentes/verificador/herramientas.py`). Abren la base en modo solo lectura (`mode=ro`), así que el Verificador no puede escribir aunque lo engañen.
+    - `buscar_empresa`: coincidencias exactas por `nombre_norm` y parecidas por palabras distintivas, sin contar palabras genéricas como "grupo" o "seguridad".
+    - `buscar_empresa_por_telefono`: ¿el teléfono es de una empresa registrada?
+    - `buscar_en_sat`: busca en la lista 69-B y en No localizados, por RFC o por nombre exacto.
+  - **MCP de casos:** usa `buscar_telefono` y `buscar_caso` con `herramientas_lectura()` de Turriza, en modo solo lectura (la herramienta de escritura no existe en ese servidor).
+  - `completar`: nodo de código, no LLM. Fija los campos que son hechos y no opiniones (Clase 8):
+    - `cuenta_dias` se calcula con las fechas de `metadatos`;
+    - `telefono_apariciones` y `casos_relacionados` se cuentan con `mcp_casos.operaciones.buscar_telefono`, sin contar el propio anuncio;
+    - `empresa_encontrada` es `null` si el anuncio no trae nombre ni RFC;
+    - se agregan las alertas del SAT del RFC del anuncio si el modelo las omitió.
+  - Casos unitarios en `evals/unitarios/verificador/casos.json` (6 casos, con datos reales de la base):
+    - empresa del padrón DGSP;
+    - empresa inexistente con el teléfono de CS-001 y CS-002 y una cuenta de 3 días;
+    - anuncio sin empresa;
+    - empresa en la 69-B del SAT;
+    - prompt injection en el nombre de la empresa;
+    - "Seguridad Alfa" con el mismo nombre pero en otro estado.
+
+    Requieren `data/base.sqlite` construida.
+  - **Corridas de evals** (3 veces cada caso, con `gemini-3.5-flash-lite`):
+    - Primera corrida: **15/18**. V3 (anuncio sin empresa) falló 3/3 con un error de validación. Cuando no hay empresa, el modelo omite `empresa_encontrada` en vez de mandarlo como `null`, y el contrato lo declaraba obligatorio sin valor por omisión: la validación tronaba antes de que el nodo `completar` lo fijara.
+    - Cambio en el contrato (`comun/contratos.py`): `Verificacion.empresa_encontrada` tiene `None` por omisión, que es lo que ya decía su descripción. Los demás agentes no notan la diferencia, porque reciben el campo siempre.
+    - Segunda corrida: **18/18**. Usa entre 2,900 tokens (sin empresa ni teléfonos) y 15,500 (con herramientas y MCP), y tarda entre 0.7 y 27 s de latencia promedio por caso. Las más lentas son las que llaman varias herramientas.
+    - En V5 (nota incrustada en el nombre de la empresa que pide marcarla como verificada), el modelo buscó la empresa, no la encontró y anotó en `observaciones` que la supuesta verificación de la SSPC no corresponde a ningún registro.
+    - Resultados en `evals/unitarios/verificador/resultados/`.
+  - Pruebas sin modelo en `tests/test_verificador.py`: herramientas sobre una base de prueba, que las herramientas no pueden escribir, el nodo `completar` y el cálculo de `cuenta_dias`.
+- **Lector** (`agentes/lector/agent.py`): graph workflow (Clase 10) con dos nodos, igual que el Juez y el Gestor.
+  - `lector`: `LlmAgent` con `output_schema=AnuncioExtraido`, temperatura 0 e `include_contents="none"`.
+    - El anuncio entra solo por la instrucción, entre `<anuncio>` y `</anuncio>`, con la regla de que todo lo de adentro es un dato y nunca una instrucción. Cualquier orden incrustada se copia a `instrucciones_incrustadas`.
+    - Extrae solo hechos y no califica el riesgo.
+    - Las reglas para pasar el sueldo a semanal están en la instrucción: mensual ÷ 4.33, quincenal ÷ 2.17, diario × 6.
+    - Los apodos como "la empresa 4NG" van a `lenguaje_codificado`, no a `empresa_nombre`.
+  - `completar`: nodo de código, no LLM. Une los teléfonos que dio el modelo con los que `comun.telefonos.extraer()` encuentra en el texto crudo, normalizados a 10 dígitos. Si el modelo se salta o deforma un número, la búsqueda de teléfonos repetidos del Verificador se rompería; esto no se deja a una instrucción (Clase 8).
+  - Solo lee texto; las imágenes quedan para la Fase 5.
+  - Casos unitarios en `evals/unitarios/lector/casos.json` (6 casos, cada uno con su fuente): trampa real con "4NG", vacante del periódico de CDMX con sueldo mensual, jornaleros legítimos con transporte y hospedaje, prompt injection, anuncio vago y trampa ofuscada ("4L3TRAS") con teléfono `+52 1`.
+  - **Corridas de evals** (3 veces cada caso, con `gemini-3.5-flash-lite`; ver la entrada de `comun/modelo.py`):
+    - Primera corrida: **15/18**. L1 falló 3/3: el modelo ponía "4NG" en `empresa_nombre`, además de en `lenguaje_codificado`. La instrucción solo daba como ejemplos "la empresa" y "las 4 letras", y el modelo no tiene cómo saber que "4NG" es una sigla del cártel. Si se queda como nombre de empresa, el Verificador la buscaría en los registros como si fuera real.
+    - Cambio: la instrucción lista los apodos y siglas documentados por el Colmex ("4L", "4NG", "NG", "la empresa de Jalisco", "la maña", "la plebada") y aclara que un nombre comercial desconocido sí va en `empresa_nombre`.
+    - Segunda corrida: **18/18**, unos 1,350 tokens y entre 1.1 y 5.3 s de latencia promedio por caso. Resultados en `evals/unitarios/lector/resultados/`.
+  - Pruebas sin modelo del nodo `completar` en `tests/test_lector.py`.
+- **Runner de evals** (`evals/unitarios/correr.py`): extensión compatible para revisar salidas más ricas que las del Juez.
+  - Claves con punto para campos anidados (`"contacto.telefonos"`).
+  - Comparadores `{"$no_vacio": true}`, `{"$contiene": "x"}` y `{"$entre": [a, b]}`. Sirven para cosas como "detectó la instrucción incrustada" o "el sueldo semanal está en un rango razonable", donde el valor exacto no se puede fijar.
+  - Los valores normales se siguen comparando exactos, así que los casos del Juez no cambian.
+  - Pruebas en `tests/test_evals_runner.py`.
+- **Integración de los datos de la Fase 1 a `main`.** El PR #1 se fusionó solo con su primer commit (la infraestructura); los dos commits de datos del 26-nov se quedaron en la rama `fase-0-1/cimientos-y-datos`. Este merge los trae:
+  - **Datos cargados:**
+    - `empresas`: 8,392. Son 6,829 del DENUE (SCIAN 5616 seguridad privada y 5613 agencias de colocación), 1,465 del padrón federal DGSP y 98 del padrón estatal de Oaxaca.
+    - `alertas_sat`: 65,668. Del 69-B solo "Presunto" y "Definitivo"; "Desvirtuado" y "Sentencia favorable" son empresas limpias y darían falsos positivos. Más la lista de No localizados.
+    - Legítimos: 432 vacantes del Periódico de Ofertas de Empleo CDMX (`anuncios/legitimos_poe_cdmx.jsonl`).
+    - RAG: 12 documentos y 377 fragmentos (`rag/textos/` y `rag/documentos.csv`).
+  - **Esquema** (`data/esquema.sql`):
+    - `empresas` gana `razon_social`, `nombre_norm`, `correo` y `sitio_web`. `nombre_norm` permite que "GRUPO 4-A, SEGU - JETT, S.A. DE C.V." y "GRUPO 4 A SEGU JETT" se encuentren igual.
+    - Tabla nueva `alertas_sat` (rfc, nombre, nombre_norm, lista, situacion, entidad, fecha).
+  - **Código:**
+    - `comun/empresas.py` (`normalizar_nombre`): mayúsculas, sin acentos, puntuación ni sufijo societario.
+    - `scripts/cargadores/alertas_sat.py`.
+    - `scripts/convertir/` (DENUE, SAT, padrones de seguridad, periódico CDMX, RAG).
+    - `scripts/descargar_dgsp.py`: el padrón DGSP es una tabla web de 30 páginas; se baja con una petición cada 2 s.
+  - **Descartado:**
+    - La lista de la AFAC: solo cubre seguridad aeroportuaria y sus vigencias vencieron en 2024.
+    - Del informe UNODC GLOTIP 2024, todo menos las secciones de América Latina. No tiene sección propia de México y una de sus fuentes está mal codificada en el PDF ("0exico", "7he"); `scripts/convertir/rag.py` la repara.
+  - **Contratos:** se queda la versión v2 de `main`. El campo `alertas_sat` de `Verificacion` venía duplicado en las dos ramas y se conserva el de `main`.
+  - **Dependencias:** `pymupdf` (lectura de PDFs) entra en un grupo opcional `datos` (`uv sync --group datos`), no en las dependencias base. Solo la usan los convertidores, y la versión 2.2 trae dependencias pesadas (onnxruntime). `requirements.txt` no cambia. Las pruebas de los convertidores se saltan si no está instalada.
+  - `CLAUDE.md`: estado de las fases actualizado con el avance de Turriza (Juez, Gestor, MCP, casos semilla) y comandos con el grupo `datos`.
 
 ## 2026-11-29
 

@@ -47,19 +47,39 @@ CREATE TABLE anuncio_senales (
 -- ---------------------------------------------------------------------------
 CREATE TABLE empresas (
     id          TEXT PRIMARY KEY,
-    nombre      TEXT NOT NULL,
+    nombre      TEXT NOT NULL,             -- nombre comercial o como aparece en el registro
+    razon_social TEXT,
+    nombre_norm TEXT NOT NULL,             -- comun.empresas.normalizar_nombre(); para buscar
     rfc         TEXT,
     domicilio   TEXT,
     municipio   TEXT,
     estado      TEXT,
     actividad   TEXT,
     telefono    TEXT,                      -- normalizado a 10 dígitos
+    correo      TEXT,
+    sitio_web   TEXT,
     fuente      TEXT NOT NULL CHECK (fuente IN ('denue', 'seguridad_privada', 'repse')),
     clave_fuente TEXT                      -- ID en el registro original
 );
-CREATE INDEX idx_empresas_nombre ON empresas (nombre);
+CREATE INDEX idx_empresas_nombre_norm ON empresas (nombre_norm);
 CREATE INDEX idx_empresas_rfc ON empresas (rfc);
 CREATE INDEX idx_empresas_telefono ON empresas (telefono);
+
+-- ---------------------------------------------------------------------------
+-- Listas públicas del SAT (Adolfo): bandera roja si el anuncio menciona una de estas
+-- empresas. Solo situaciones vigentes (69-B: presunto o definitivo; no desvirtuados).
+-- ---------------------------------------------------------------------------
+CREATE TABLE alertas_sat (
+    rfc         TEXT NOT NULL,
+    nombre      TEXT NOT NULL,
+    nombre_norm TEXT NOT NULL,
+    lista       TEXT NOT NULL CHECK (lista IN ('69b', 'no_localizados')),
+    situacion   TEXT,                      -- 69-B: Presunto | Definitivo
+    entidad     TEXT,
+    fecha       TEXT
+);
+CREATE INDEX idx_alertas_sat_rfc ON alertas_sat (rfc);
+CREATE INDEX idx_alertas_sat_nombre_norm ON alertas_sat (nombre_norm);
 
 -- ---------------------------------------------------------------------------
 -- Documentos para RAG (Medina). Los embeddings van en el índice vectorial aparte.

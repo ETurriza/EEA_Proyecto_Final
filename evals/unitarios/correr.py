@@ -7,7 +7,9 @@ Lee evals/unitarios/<agente>/casos.json. Cada caso trae:
     estado    lo que dejarían los otros agentes en el estado de la sesión
     aprobar   (opcional) qué responde el analista si el agente pide aprobación: true o false
     esperado  todo es opcional:
-              campos            valores que debe tener la salida (state[CLAVES.<agente>])
+              campos            valores que debe tener la salida (state[CLAVES.<agente>]).
+                                Claves con punto para campos anidados ("contacto.telefonos")
+                                y comparadores $no_vacio, $contiene y $entre (ver cumple()).
               sin_salida        true si el agente no debe escribir salida (p. ej. no corrió)
               llama_modelo      el camino: false = lo resuelve una regla en código
               pide_aprobacion   si debe pausar para pedir aprobación humana
@@ -70,6 +72,37 @@ def casos_nuevos() -> int:
     return n
 
 
+def valor_en(salida: dict, clave: str):
+    """Valor de un campo; acepta claves con punto para campos anidados ("contacto.telefonos")."""
+    valor = salida
+    for parte in clave.split("."):
+        valor = valor.get(parte) if isinstance(valor, dict) else None
+    return valor
+
+
+def cumple(valor, esperado) -> bool:
+    """Compara un campo con lo esperado.
+
+    Un valor normal se compara exacto. Un dict con una sola clave que empieza con $ es
+    un comparador:
+        {"$no_vacio": true}   lista o texto con al menos un elemento
+        {"$contiene": "x"}    la lista tiene un elemento que contiene "x" (sin importar
+                              mayúsculas), o el texto contiene "x"
+        {"$entre": [a, b]}    número entre a y b, inclusive
+    """
+    if isinstance(esperado, dict) and len(esperado) == 1:
+        (op, arg), = esperado.items()
+        if op == "$no_vacio":
+            return bool(valor) == arg
+        if op == "$contiene":
+            if isinstance(valor, list):
+                return any(str(arg).lower() in str(x).lower() for x in valor)
+            return isinstance(valor, str) and str(arg).lower() in valor.lower()
+        if op == "$entre":
+            return isinstance(valor, (int, float)) and arg[0] <= valor <= arg[1]
+    return valor == esperado
+
+
 async def correr_una_vez(agente, clave: str, caso: dict) -> dict:
     reiniciar_base()
     servicio = InMemorySessionService()
@@ -122,7 +155,7 @@ async def correr_una_vez(agente, clave: str, caso: dict) -> dict:
     revisiones = {}
     if "campos" in esperado:
         revisiones["campos"] = isinstance(salida, dict) and all(
-            salida.get(k) == v for k, v in esperado["campos"].items()
+            cumple(valor_en(salida, k), v) for k, v in esperado["campos"].items()
         )
     if esperado.get("sin_salida"):
         revisiones["sin_salida"] = salida is None

@@ -57,7 +57,7 @@ def validar(con: sqlite3.Connection) -> tuple[list[str], list[str]]:
 
 def resumen(con: sqlite3.Connection) -> str:
     lineas = []
-    for tabla in ["senales", "anuncios", "empresas", "documentos_rag", "fragmentos", "casos", "telefonos"]:
+    for tabla in ["senales", "anuncios", "empresas", "alertas_sat", "documentos_rag", "fragmentos", "casos", "telefonos"]:
         (n,) = con.execute(f"SELECT count(*) FROM {tabla}").fetchone()
         lineas.append(f"  {tabla:<15}{n:>6}")
     filas = con.execute(
