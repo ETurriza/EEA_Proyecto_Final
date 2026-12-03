@@ -3,6 +3,54 @@
 Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
 Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
+## 2026-12-03 (PROPUESTA de integración, rama `propuesta/integracion`)
+
+Para revisión de los 3: no se integra a `main` sin acuerdo.
+
+- **Sistema completo** (`agentes/sistema/`): graph workflow con los 6 agentes, sin modificar ninguno. Detalles en el docstring.
+  - El Verificador y el Analista corren en paralelo, unidos con un `JoinNode`.
+  - **Cuarentena:** el Juez veía el anuncio crudo pegado en `adk web`. Se envuelven sus nodos de código y los del Gestor para que el modelo reciba un mensaje neutro. `tests/test_sistema.py` comprueba con un modelo falso que solo el Lector ve el anuncio, ni en la instrucción ni en los mensajes de ningún otro agente.
+- **Golden de 15 casos** (`evals/e2e/casos.json`, 12 difíciles) y runner de punta a punta (`evals/e2e/correr.py`).
+  - El runner contesta la aprobación humana según el caso.
+  - Comprueba en la base que nada se escribe antes de aprobar.
+  - Anota tokens y latencia por agente.
+- **Corrida 1: 10/15** (`gemini-3.6-flash`; 546,720 tokens de entrada y 20,178 de salida; 43 s promedio por caso).
+  - **Diagnóstico de E01, E02, E03 y E15:** terminaron en `revision_humana` por la regla fija del anuncio vago, no por el Juez.
+    - El Lector marcó `informacion_insuficiente`, porque su instrucción decía "true si no dice cómo contactar".
+    - Las trampas reales de TikTok nunca traen teléfono: el contacto es la propia cuenta, por mensaje directo.
+    - En E01, E03 y E15 el Analista había dado riesgo alto: la regla cortó el flujo antes de que se usara.
+  - **E13** (empresa real del padrón con un teléfono que no coincide): el sistema pidió la baja y el golden esperaba `revision_humana`.
+  - **Aprobación humana** (E10, el humano rechaza): el Gestor pidió aprobación, nada se escribió antes y, con el "no", no se registró el caso.
+- **El cambio** (uno solo, en `agentes/lector/agent.py`, el agente de Adolfo, como propuesta): `informacion_insuficiente` ya no se marca por falta de teléfono, solo si no dice qué trabajo es ni qué condiciones ofrece.
+  - La primera redacción rompía el caso unitario L5: el modelo tomó "💰💰" como lenguaje codificado. Se afinó la redacción y las evals del Lector quedaron 6/6.
+- **Corrida 2: 13/15** (525,443 tokens de entrada y 21,428 de salida; 45 s promedio por caso).
+  - **Mejoró:** E01 y E03 ahora piden la baja.
+  - **No mejoró:**
+    - E02 ("Buena paga semanal. Hospedaje y comida. Vacaciones. Equipo táctico. Calzado y ropa") sigue marcado como vago por el Lector. Además, el Analista le da riesgo **bajo** las dos veces. Es una falla del Analista que la regla ocultaba.
+    - E15 ("jálate a trabajar con la plebada de las 4") ya pasa la regla, pero el Juez pide revisión humana porque no hay ningún hecho verificado. Así está su instrucción. Decisión del equipo: ¿el reclutamiento explícito basta para pedir la baja sin hechos verificados?
+  - **Variación sin causa en el cambio:** E13 pasó en la corrida 2 sin que el cambio lo tocara, porque el modelo no es determinista aun con temperatura 0. Una corrida por caso no basta para afirmar que E13 está resuelto.
+
+| | Corrida 1 | Corrida 2 |
+|---|---|---|
+| Aciertos | 10/15 | 13/15 |
+| Tokens de entrada / salida (total) | 546,720 / 20,178 | 525,443 / 21,428 |
+| Latencia promedio por caso | 43.3 s | 45.5 s |
+| Costo estimado (0.50 / 3.00 USD por millón) | 0.33 USD | 0.33 USD |
+
+  Tokens promedio por caso y agente en la corrida 2:
+
+  | Agente | Entrada | Salida |
+  |---|---|---|
+  | Lector | 1,197 | 201 |
+  | Verificador | 5,531 | 188 |
+  | Analista | 13,529 | 444 |
+  | Abogado | 10,906 | 190 |
+  | Juez | 1,223 | 109 |
+  | Gestor | 2,644 | 296 |
+
+  El Analista y el Abogado son el 70% del costo por las vueltas de herramientas RAG. La latencia por agente del Verificador y del Analista es aproximada, porque corren en paralelo.
+  Resultados en `evals/e2e/resultados/`.
+
 ## 2026-12-03
 
 - **Datos de Medina (Fase 1).**
