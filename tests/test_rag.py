@@ -35,6 +35,9 @@ def base(tmp_path: Path, monkeypatch) -> Path:
         _anuncio("L1", "Guardia de seguridad con cartilla y examen toxicológico", "legitimo", "escala"),
         _anuncio("L2", "Guardia de seguridad, turno nocturno", "legitimo", "golden"),
         _anuncio("T1", "Guardia sin experiencia, cita en la central", "trampa", "referencia"),
+        # Copia golden de una vacante "del periódico": el original (L3) tampoco debe salir.
+        _anuncio("L3", "Chofer repartidor con licencia tipo B", "legitimo", "escala"),
+        _anuncio("G3", "CHOFER repartidor, con licencia tipo B.", "legitimo", "golden"),
     ]
     _escribir(raw / "anuncios" / "prueba.jsonl",
               "\n".join(json.dumps(a, ensure_ascii=False) for a in anuncios))
@@ -68,6 +71,7 @@ def test_buscar_anuncios_filtra_etiqueta_y_nunca_golden(base):
     ids = {a["id"] for a in rag.buscar_anuncios("guardia seguridad")}
     assert ids == {"L1"}  # L2 es golden (anti-fuga) y T1 es trampa
     assert {a["id"] for a in rag.buscar_anuncios("guardia", etiqueta="trampa")} == {"T1"}
+    assert rag.buscar_anuncios("chofer licencia") == []  # L3 es el original de un golden
 
 
 def test_listar_senales_e_ids_validos(base):

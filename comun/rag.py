@@ -107,14 +107,17 @@ def buscar_anuncios(
 ) -> list[dict]:
     """Anuncios de la base parecidos a la consulta, filtrados por etiqueta.
 
-    Regla anti-fuga: nunca devuelve anuncios con `uso = 'golden'`, para que un agente
-    no pueda "encontrar" la respuesta de un caso de evaluación.
+    Regla anti-fuga: nunca devuelve anuncios con `uso = 'golden'`, ni anuncios cuyo
+    texto coincide con el de uno golden (p. ej. la vacante del periódico de la que se
+    copió un caso golden), para que un agente no pueda "encontrar" la respuesta de un
+    caso de evaluación.
     """
     q = consulta_fts(consulta)
     if q is None:
         return []
     limite = max(1, min(int(limite), MAX_RESULTADOS))
     with closing(conectar()) as con:
+        golden = set(_textos_golden(con))
         filas = con.execute(
             """
             SELECT a.id, a.etiqueta, a.plataforma, a.fuente, a.texto
@@ -122,11 +125,17 @@ def buscar_anuncios(
             JOIN anuncios a ON a.rowid = anuncios_fts.rowid
             WHERE anuncios_fts MATCH ? AND a.etiqueta = ? AND a.uso != 'golden'
             ORDER BY bm25(anuncios_fts)
-            LIMIT ?
             """,
-            (q, etiqueta, limite),
-        ).fetchall()
-    return [dict(f) for f in filas]
+            (q, etiqueta),
+        )
+        resultados = []
+        for fila in filas:
+            if _compacto(fila["texto"]) in golden:
+                continue
+            resultados.append(dict(fila))
+            if len(resultados) == limite:
+                break
+    return resultados
 
 
 def listar_senales(categoria: str | None = None) -> list[dict]:
