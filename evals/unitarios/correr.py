@@ -31,6 +31,7 @@ import asyncio
 import importlib
 import json
 import os
+import shutil
 import sqlite3
 import tempfile
 import time
@@ -40,10 +41,11 @@ from pathlib import Path
 CARPETA = Path(__file__).resolve().parent
 RAIZ = CARPETA.parent.parent
 
-# La base temporal se define ANTES de importar los agentes: la conexión al servidor
-# MCP le pasa CASOS_DB al servidor cuando se crea el agente.
+BASE_REAL = RAIZ / "data" / "base.sqlite"
+# Base temporal de cada corrida. main() apunta CASOS_DB aquí ANTES de importar el agente
+# (la conexión al servidor MCP le pasa CASOS_DB al servidor cuando se crea el agente). No se
+# hace al importar este archivo, para no cambiarle la base a quien solo use cumple() o valor_en().
 BASE_EVALS = Path(tempfile.gettempdir()) / "eea_evals_casos.sqlite"
-os.environ["CASOS_DB"] = str(BASE_EVALS)
 
 from google.adk import Runner  # noqa: E402
 from google.adk.sessions import InMemorySessionService  # noqa: E402
@@ -56,11 +58,21 @@ CONFIRMACION = "adk_request_confirmation"
 
 
 def reiniciar_base() -> None:
-    """Deja la base temporal solo con los casos semilla."""
+    """Base temporal: copia de data/base.sqlite (empresas, SAT, RAG) con los casos de vuelta a
+    la semilla. Si no existe data/base.sqlite, solo el esquema y la semilla (alcanza para el
+    Juez y el Gestor, que no consultan datos)."""
     BASE_EVALS.unlink(missing_ok=True)
-    con = sqlite3.connect(BASE_EVALS)
-    con.executescript((RAIZ / "data" / "esquema.sql").read_text(encoding="utf-8"))
-    cargador_casos.cargar(con, RAIZ / "data" / "raw")
+    if BASE_REAL.exists():
+        shutil.copyfile(BASE_REAL, BASE_EVALS)
+        con = sqlite3.connect(BASE_EVALS)
+        con.execute(
+            "DELETE FROM telefonos WHERE caso_id IN (SELECT id FROM casos WHERE es_semilla = 0)"
+        )
+        con.execute("DELETE FROM casos WHERE es_semilla = 0")
+    else:
+        con = sqlite3.connect(BASE_EVALS)
+        con.executescript((RAIZ / "data" / "esquema.sql").read_text(encoding="utf-8"))
+        cargador_casos.cargar(con, RAIZ / "data" / "raw")
     con.commit()
     con.close()
 
@@ -187,6 +199,7 @@ async def correr_una_vez(agente, clave: str, caso: dict) -> dict:
 
 
 async def main(nombre: str, veces: int) -> None:
+    os.environ["CASOS_DB"] = str(BASE_EVALS)
     agente = importlib.import_module(f"agentes.{nombre}.agent").root_agent
     clave = getattr(CLAVES, nombre)
     casos = json.loads((CARPETA / nombre / "casos.json").read_text(encoding="utf-8"))

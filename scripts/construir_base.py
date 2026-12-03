@@ -30,6 +30,16 @@ CARGADORES = [
 ]
 
 
+# Índices FTS5 de contenido externo (ver data/esquema.sql).
+INDICES_FTS = ["fragmentos_fts", "anuncios_fts"]
+
+
+def reconstruir_indices(con: sqlite3.Connection) -> None:
+    """Llena los índices de texto completo con lo que ya se cargó."""
+    for indice in INDICES_FTS:
+        con.execute(f"INSERT INTO {indice}({indice}) VALUES ('rebuild')")
+
+
 def construir(ruta: Path = BASE, raw: Path = RAW) -> list[str]:
     """Crea la base y devuelve los avisos. Lanza ValueError si hay errores."""
     ruta.unlink(missing_ok=True)
@@ -40,6 +50,7 @@ def construir(ruta: Path = BASE, raw: Path = RAW) -> list[str]:
         with con:
             for _, cargar in CARGADORES:
                 cargar(con, raw)
+            reconstruir_indices(con)
         errores, avisos = validar(con)
         if errores:
             raise ValueError("Validación fallida:\n  " + "\n  ".join(errores))

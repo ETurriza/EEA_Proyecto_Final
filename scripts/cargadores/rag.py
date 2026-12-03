@@ -5,7 +5,7 @@ Archivos:
     data/raw/rag/textos/<archivo> texto plano (.txt o .md) de cada documento
 
 Cada documento se parte en fragmentos por párrafos de hasta ~TAM_FRAGMENTO caracteres.
-Los embeddings (índice vectorial) se calculan aparte sobre la tabla `fragmentos`.
+La búsqueda usa el índice FTS5 `fragmentos_fts` (BM25), que construir_base reconstruye al final.
 """
 
 import sqlite3

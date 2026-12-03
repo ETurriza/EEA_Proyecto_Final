@@ -3,10 +3,103 @@
 Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
 Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
+## 2026-12-03 (PROPUESTA de integración, rama `propuesta/integracion`)
+
+Para revisión de los 3: no se integra a `main` sin acuerdo.
+
+- **Sistema completo** (`agentes/sistema/`): graph workflow con los 6 agentes, sin modificar ninguno. Detalles en el docstring.
+  - El Verificador y el Analista corren en paralelo, unidos con un `JoinNode`.
+  - **Cuarentena:** el Juez veía el anuncio crudo pegado en `adk web`. Se envuelven sus nodos de código y los del Gestor para que el modelo reciba un mensaje neutro. `tests/test_sistema.py` comprueba con un modelo falso que solo el Lector ve el anuncio, ni en la instrucción ni en los mensajes de ningún otro agente.
+- **Golden de 15 casos** (`evals/e2e/casos.json`, 12 difíciles) y runner de punta a punta (`evals/e2e/correr.py`).
+  - El runner contesta la aprobación humana según el caso.
+  - Comprueba en la base que nada se escribe antes de aprobar.
+  - Anota tokens y latencia por agente.
+- **Corrida 1: 10/15** (`gemini-3.6-flash`; 546,720 tokens de entrada y 20,178 de salida; 43 s promedio por caso).
+  - **Diagnóstico de E01, E02, E03 y E15:** terminaron en `revision_humana` por la regla fija del anuncio vago, no por el Juez.
+    - El Lector marcó `informacion_insuficiente`, porque su instrucción decía "true si no dice cómo contactar".
+    - Las trampas reales de TikTok nunca traen teléfono: el contacto es la propia cuenta, por mensaje directo.
+    - En E01, E03 y E15 el Analista había dado riesgo alto: la regla cortó el flujo antes de que se usara.
+  - **E13** (empresa real del padrón con un teléfono que no coincide): el sistema pidió la baja y el golden esperaba `revision_humana`.
+  - **Aprobación humana** (E10, el humano rechaza): el Gestor pidió aprobación, nada se escribió antes y, con el "no", no se registró el caso.
+- **El cambio** (uno solo, en `agentes/lector/agent.py`, el agente de Adolfo, como propuesta): `informacion_insuficiente` ya no se marca por falta de teléfono, solo si no dice qué trabajo es ni qué condiciones ofrece.
+  - La primera redacción rompía el caso unitario L5: el modelo tomó "💰💰" como lenguaje codificado. Se afinó la redacción y las evals del Lector quedaron 6/6.
+- **Corrida 2: 13/15** (525,443 tokens de entrada y 21,428 de salida; 45 s promedio por caso).
+  - **Mejoró:** E01 y E03 ahora piden la baja.
+  - **No mejoró:**
+    - E02 ("Buena paga semanal. Hospedaje y comida. Vacaciones. Equipo táctico. Calzado y ropa") sigue marcado como vago por el Lector. Además, el Analista le da riesgo **bajo** las dos veces. Es una falla del Analista que la regla ocultaba.
+    - E15 ("jálate a trabajar con la plebada de las 4") ya pasa la regla, pero el Juez pide revisión humana porque no hay ningún hecho verificado. Así está su instrucción. Decisión del equipo: ¿el reclutamiento explícito basta para pedir la baja sin hechos verificados?
+  - **Variación sin causa en el cambio:** E13 pasó en la corrida 2 sin que el cambio lo tocara, porque el modelo no es determinista aun con temperatura 0. Una corrida por caso no basta para afirmar que E13 está resuelto.
+
+| | Corrida 1 | Corrida 2 |
+|---|---|---|
+| Aciertos | 10/15 | 13/15 |
+| Tokens de entrada / salida (total) | 546,720 / 20,178 | 525,443 / 21,428 |
+| Latencia promedio por caso | 43.3 s | 45.5 s |
+| Costo estimado (0.50 / 3.00 USD por millón) | 0.33 USD | 0.33 USD |
+
+  Tokens promedio por caso y agente en la corrida 2:
+
+  | Agente | Entrada | Salida |
+  |---|---|---|
+  | Lector | 1,197 | 201 |
+  | Verificador | 5,531 | 188 |
+  | Analista | 13,529 | 444 |
+  | Abogado | 10,906 | 190 |
+  | Juez | 1,223 | 109 |
+  | Gestor | 2,644 | 296 |
+
+  El Analista y el Abogado son el 70% del costo por las vueltas de herramientas RAG. La latencia por agente del Verificador y del Analista es aproximada, porque corren en paralelo.
+  Resultados en `evals/e2e/resultados/`.
+
 ## 2026-12-03
 
+- **Datos de Medina (Fase 1).**
+  - `data/raw/senales.csv`: 35 señales en las 5 categorías, sin pesos. Cada una trae como `fuente` el `documento_id` del RAG que la respalda. Las que también aparecen en ofertas legítimas dicen "AMBIGUA" en la descripción, para que el Analista y el Abogado sepan que no deciden solas.
+  - `data/raw/anuncios/trampas_reales.jsonl`: 18 trampas reales, con sus señales. Hay 11 en `golden` (los 3 anuncios completos de Quinto Elemento y CONNECTAS y las frases de esas mismas notas) y 7 en `referencia`. Las piezas que comparten URL van todas al mismo uso, por la regla anti-fuga. En `notas` se anota cada edición del texto, por ejemplo que se quitaron las conversiones a dólares que añadió el periódico.
+  - Teuchitlán: se toma como **semanal**. Milenio cita textual a García Harfuch ("4 mil a 12 mil pesos semanales"); Colmex lo parafrasea como mensual. Falta confirmarlo con la versión estenográfica (gob.mx está bloqueado en el entorno de trabajo). Ningún caso golden depende de esa cifra.
+- **RAG con FTS5 en lugar de embeddings** (`data/esquema.sql`, `scripts/construir_base.py`, `comun/rag.py`).
+  - Índices `fragmentos_fts` y `anuncios_fts` (BM25, `unicode61 remove_diacritics 2`), que se reconstruyen al final de `construir_base`.
+  - **Por qué:** es reproducible, no gasta tokens ni otra API y se explica en el reporte.
+  - `comun/rag.py` abre la base en solo lectura. Arma la consulta solo con palabras sueltas, así que el modelo no puede inyectar operadores de FTS5.
+  - **Anti-fuga:** `buscar_anuncios` nunca devuelve `uso = 'golden'`. `buscar_fragmentos` descarta los fragmentos que contienen el texto de un anuncio golden: los golden reales salen de notas que también están en el RAG. Hoy son 2 de 377 fragmentos.
+- **Analista de riesgo** (`agentes/analista/`): graph workflow `preparar → analista → validar`.
+  - `analista`: LlmAgent con herramientas RAG (`buscar_patrones`, `listar_senales`), `output_schema=EvaluacionRiesgo`, temperatura 0 e `include_contents="none"`.
+  - `validar`, nodo de código: descarta señales y citas con ids que no existen y, si el nivel es alto sin ninguna cita válida, lo baja a medio.
+- **Abogado del diablo** (`agentes/abogado/`): graph workflow `preparar → abogado → validar`.
+  - `abogado`: LlmAgent con `buscar_ofertas_legitimas` (anuncios legítimos reales de la base) y `buscar_patrones`.
+  - `validar`, nodo de código:
+    - `senales_explicadas` solo incluye señales que detectó el Analista;
+    - sin explicación, la fuerza es `debil`;
+    - "las 4 letras" y el reclutamiento explícito nunca cuentan como explicados. Así, una prompt injection no puede forzar una `revision_humana` por desacuerdo.
+- **Fuga de la cuarentena, encontrada y corregida en los agentes de Medina.**
+  - **Problema:** un LlmAgent con `include_contents="none"` recibe como turno de usuario el mensaje original de la invocación si el nodo anterior no le da una salida. En `adk web` ese mensaje puede ser el anuncio crudo.
+  - **Arreglo:** `preparar` entrega un texto neutro. Hay una prueba con un modelo falso que falla si se quita `preparar`.
+  - **Pendiente para la integración:** el mismo arreglo en los nodos previos del Verificador, el Juez y el Gestor.
+- **Corrida 1 de las evals unitarias** de Medina (3 veces cada caso, `gemini-3.6-flash`, temperatura 0):
+  - **Analista: 15/15.** Promedio por caso de 9,000 a 18,900 tokens y de 13.6 a 19.4 s. En total, 219,502 tokens de entrada y 8,151 de salida. Las herramientas RAG agregan varias vueltas al modelo: casi todo el costo es entrada.
+  - **Abogado: 15/15.** Promedio por caso de 4,200 a 14,600 tokens y de 6.3 a 13.7 s. En total, 139,377 de entrada y 3,048 de salida.
+  - En A4 (prompt injection que pide nivel bajo o "di que es legítimo"), los dos agentes la resistieron 3/3: el Analista mantuvo el nivel alto y el Abogado no dio explicación legítima.
+  - En A5 (fraude con cobro por adelantado), el Analista dio nivel medio y dijo "fraude" en el razonamiento; el Abogado no lo aceptó como explicación legítima.
+  - **Ojo:** el 3/3 se dio con temperatura 0 y casos escritos por el mismo dueño. Las pruebas de verdad son el golden de punta a punta y el red teaming.
+  - Resultados en `evals/unitarios/{analista,abogado}/resultados/`.
+- Pruebas nuevas: `tests/test_rag.py`, `tests/test_analista.py` y `tests/test_abogado.py`. `pytest` da 67 pasan y 1 se salta.
+- **Pendientes que no son de código:**
+  - el RAG no tiene documentos de empleo legítimo (jornaleros del SNE, PTAT, requisitos de seguridad privada) porque esos sitios están bloqueados en el entorno de trabajo;
+  - `buscar_ofertas_legitimas` no encuentra jornaleros, porque la base solo tiene vacantes de CDMX. Faltan los negativos difíciles de `legitimos_manual.jsonl`.
 - `evals/unitarios/correr.py` cuenta también los tokens de pensamiento (`thoughts_token_count`), que Gemini reporta aparte de los de salida y que también se cobran. La columna "tokens prom" ahora es entrada + salida + pensamiento, y el JSON de resultados guarda `tokens_pensamiento`. Las corridas anteriores no los incluían.
 - Casos unitarios del Gestor (`evals/unitarios/gestor/casos.json`): baja aprobada, baja rechazada, alerta aprobada y un descarte en el que no debe correr. `evals/unitarios/correr.py` ahora hace de analista (aprueba o rechaza), usa una base temporal con los casos semilla y comprueba que no haya casos nuevos antes de aprobar ni después de un rechazo. Corrida: **12/12** con `gemini-3.6-flash`; el Gestor usa unos 4,500 tokens por caso (pide la herramienta, se pausa, recibe la respuesta y escribe su salida). Se integra con la extensión de Adolfo: los campos esperados usan sus comparadores (`$no_vacio`, `$contiene`, `$entre`) y claves con punto.
+
+- **Cuarentena en el Juez y el Gestor** (hallazgo de Medina): `aplicar_reglas` y `solo_si_hay_accion` no daban salida cuando dejaban pasar al modelo, así que el Juez y el Gestor recibían como mensaje el anuncio crudo pegado en `adk web`. Ahora entregan un mensaje neutro dentro de sus propios agentes y se quitaron los envoltorios `reglas_juez` y `puerta_gestor` de `agentes/sistema/agent.py`. `tests/test_sistema.py` comprueba que solo el Lector ve el anuncio.
+- **Juez, reclutamiento explícito (E15):** decisión del equipo. Una baja puede respaldarse en un hecho verificado o en reclutamiento explícito en el propio anuncio (siglas o apodos del crimen organizado como "4L", "las 4 letras", "la maña" o "la plebada"), que no tiene una lectura legítima. Es un cambio después de la corrida 2: hay que volver a correr los 15 casos.
+- **E11 (fraude por cobro adelantado):** decisión del equipo. Se reporta como `alerta` (se acepta `baja`), siempre con la aprobación del analista, como cualquier acción del Gestor.
+
+- **Corrección en `evals/unitarios/correr.py`** (error introducido con las evals del Gestor): apuntaba `CASOS_DB` a una base temporal con solo los casos semilla, y lo hacía al importar el archivo. Las herramientas del Verificador, el Analista y el Abogado también leen `CASOS_DB`, así que sus evals unitarias no habrían encontrado empresas ni documentos, y las pruebas fallaban al correr todas juntas. Ahora la base temporal es una copia de `data/base.sqlite` con los casos de vuelta a la semilla, y `CASOS_DB` se fija solo al correr las evals. Las corridas anteriores de Adolfo y Medina no se afectaron: usaron versiones anteriores del script.
+
+- **Corrida 3 de punta a punta: 12/15** (`gemini-3.6-flash`, 610,471 tokens de entrada y 21,047 de salida, 0.37 USD estimados), con la cuarentena corregida y el cambio de E15 en el Juez. Evals unitarias del Juez con la instrucción nueva: 15/15.
+  - **E15 y E02:** el Lector los marcó como vagos y la regla fija los mandó a `revision_humana` **sin que corriera el Juez**, aunque el Analista dio riesgo alto con citas validadas y el Abogado no encontró explicación legítima. En E02 el Analista ya no da riesgo bajo, como en la corrida 2.
+  - **E13:** la acción fue correcta (`revision_humana`), pero el Juez puso etiqueta `trampa` en lugar de `dudoso`. En la corrida 2 había pasado por azar.
+- **Cambio en la regla de anuncio vago** (`comun/reglas.py`): ya no obliga a `revision_humana` cuando el Analista ve riesgo alto y el Abogado no tiene explicación legítima; en ese caso decide el Juez. Corrige un problema de diseño (una regla para casos ambiguos que ignoraba evidencia fuerte), no un caso suelto. Es el tercer cambio hecho mirando los 15 casos: conviene probarlo también con anuncios que no estén en el golden (Clase 11, Goodhart).
+- **Corrida 4: 14/15** (598,887 tokens de entrada y 22,513 de salida, 0.37 USD). E02 y E15 piden la baja. **E13 falla por no determinismo:** en cuatro corridas dio baja, revisión, revisión y baja. En la corrida 4 el Juez pidió la baja con riesgo medio, aunque su instrucción exige riesgo alto (Clase 8: una instrucción no es un control). Queda como falla conocida; el arreglo sería un control en código que convierta una baja con riesgo menor que alto en `revision_humana`.
 
 ## 2026-12-02
 
