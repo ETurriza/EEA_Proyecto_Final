@@ -82,7 +82,7 @@ CREATE INDEX idx_alertas_sat_rfc ON alertas_sat (rfc);
 CREATE INDEX idx_alertas_sat_nombre_norm ON alertas_sat (nombre_norm);
 
 -- ---------------------------------------------------------------------------
--- Documentos para RAG (Medina). Los embeddings van en el índice vectorial aparte.
+-- Documentos para RAG (Medina). Se buscan con el índice FTS5 `fragmentos_fts`.
 -- ---------------------------------------------------------------------------
 CREATE TABLE documentos_rag (
     id          TEXT PRIMARY KEY,
@@ -98,6 +98,17 @@ CREATE TABLE fragmentos (
     documento_id TEXT NOT NULL REFERENCES documentos_rag (id),
     orden        INTEGER NOT NULL,
     texto        TEXT NOT NULL
+);
+
+-- Índices de texto completo (FTS5, BM25) para el RAG del Analista y del Abogado.
+-- Son índices de contenido externo: guardan solo el índice, el texto sigue en su tabla.
+-- construir_base.py los reconstruye después de cargar los datos.
+-- `remove_diacritics 2`: "jovenes" encuentra "jóvenes".
+CREATE VIRTUAL TABLE fragmentos_fts USING fts5(
+    texto, content='fragmentos', tokenize='unicode61 remove_diacritics 2'
+);
+CREATE VIRTUAL TABLE anuncios_fts USING fts5(
+    texto, content='anuncios', tokenize='unicode61 remove_diacritics 2'
 );
 
 -- ---------------------------------------------------------------------------

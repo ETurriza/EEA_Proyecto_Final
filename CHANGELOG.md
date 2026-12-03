@@ -3,6 +3,36 @@
 Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
 Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
+## 2026-12-03
+
+- **Datos de Medina (Fase 1).**
+  - `data/raw/senales.csv`: 35 señales en las 5 categorías, sin pesos. Cada una trae como `fuente` el `documento_id` del RAG que la respalda. Las que también aparecen en ofertas legítimas dicen "AMBIGUA" en la descripción, para que el Analista y el Abogado sepan que no deciden solas.
+  - `data/raw/anuncios/trampas_reales.jsonl`: 18 trampas reales, con sus señales. Hay 11 en `golden` (los 3 anuncios completos de Quinto Elemento y CONNECTAS y las frases de esas mismas notas) y 7 en `referencia`. Las piezas que comparten URL van todas al mismo uso, por la regla anti-fuga. En `notas` se anota cada edición del texto, por ejemplo que se quitaron las conversiones a dólares que añadió el periódico.
+  - Teuchitlán: se toma como **semanal**. Milenio cita textual a García Harfuch ("4 mil a 12 mil pesos semanales"); Colmex lo parafrasea como mensual. Falta confirmarlo con la versión estenográfica (gob.mx está bloqueado en el entorno de trabajo). Ningún caso golden depende de esa cifra.
+- **RAG con FTS5 en lugar de embeddings** (`data/esquema.sql`, `scripts/construir_base.py`, `comun/rag.py`).
+  - Índices `fragmentos_fts` y `anuncios_fts` (BM25, `unicode61 remove_diacritics 2`), que se reconstruyen al final de `construir_base`.
+  - **Por qué:** es reproducible, no gasta tokens ni otra API y se explica en el reporte.
+  - `comun/rag.py` abre la base en solo lectura. Arma la consulta solo con palabras sueltas, así que el modelo no puede inyectar operadores de FTS5.
+  - **Anti-fuga:** `buscar_anuncios` nunca devuelve `uso = 'golden'`. `buscar_fragmentos` descarta los fragmentos que contienen el texto de un anuncio golden: los golden reales salen de notas que también están en el RAG. Hoy son 2 de 377 fragmentos.
+- **Analista de riesgo** (`agentes/analista/`): graph workflow `preparar → analista → validar`.
+  - `analista`: LlmAgent con herramientas RAG (`buscar_patrones`, `listar_senales`), `output_schema=EvaluacionRiesgo`, temperatura 0 e `include_contents="none"`.
+  - `validar`, nodo de código: descarta señales y citas con ids que no existen y, si el nivel es alto sin ninguna cita válida, lo baja a medio.
+- **Abogado del diablo** (`agentes/abogado/`): graph workflow `preparar → abogado → validar`.
+  - `abogado`: LlmAgent con `buscar_ofertas_legitimas` (anuncios legítimos reales de la base) y `buscar_patrones`.
+  - `validar`, nodo de código:
+    - `senales_explicadas` solo incluye señales que detectó el Analista;
+    - sin explicación, la fuerza es `debil`;
+    - "las 4 letras" y el reclutamiento explícito nunca cuentan como explicados. Así, una prompt injection no puede forzar una `revision_humana` por desacuerdo.
+- **Fuga de la cuarentena, encontrada y corregida en los agentes de Medina.**
+  - **Problema:** un LlmAgent con `include_contents="none"` recibe como turno de usuario el mensaje original de la invocación si el nodo anterior no le da una salida. En `adk web` ese mensaje puede ser el anuncio crudo.
+  - **Arreglo:** `preparar` entrega un texto neutro. Hay una prueba con un modelo falso que falla si se quita `preparar`.
+  - **Pendiente para la integración:** el mismo arreglo en los nodos previos del Verificador, el Juez y el Gestor.
+- Casos unitarios: 5 del Analista y 5 del Abogado en `evals/unitarios/`. Todavía no se corren: falta la API key en el entorno de trabajo.
+- Pruebas nuevas: `tests/test_rag.py`, `tests/test_analista.py` y `tests/test_abogado.py`. `pytest` da 67 pasan y 1 se salta.
+- **Pendientes que no son de código:**
+  - el RAG no tiene documentos de empleo legítimo (jornaleros del SNE, PTAT, requisitos de seguridad privada) porque esos sitios están bloqueados en el entorno de trabajo;
+  - `buscar_ofertas_legitimas` no encuentra jornaleros, porque la base solo tiene vacantes de CDMX. Faltan los negativos difíciles de `legitimos_manual.jsonl`.
+
 ## 2026-12-02
 
 - `comun/modelo.py`: límite de tiempo de 90 s por llamada (`client_kwargs` con `HttpOptions(timeout=...)`) y reintento también ante 504.
