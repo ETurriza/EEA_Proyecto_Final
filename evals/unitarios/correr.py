@@ -5,12 +5,22 @@ Uso (desde la raíz del repo, con el .env lleno):
 
 Lee evals/unitarios/<agente>/casos.json. Cada caso trae:
     estado    lo que dejarían los otros agentes en el estado de la sesión
-    esperado  {"campos": {...}, "llama_modelo": true|false}
-              campos: valores que debe tener la salida del agente (state[CLAVES.<agente>])
-              llama_modelo: el camino esperado (false = lo resuelve una regla en código)
+    aprobar   (opcional) qué responde el analista si el agente pide aprobación: true o false
+    esperado  todo es opcional:
+              campos            valores que debe tener la salida (state[CLAVES.<agente>])
+              sin_salida        true si el agente no debe escribir salida (p. ej. no corrió)
+              llama_modelo      el camino: false = lo resuelve una regla en código
+              pide_aprobacion   si debe pausar para pedir aprobación humana
+              casos_nuevos      cuántos casos debe haber registrado al final
 
 Como pide la Clase 11: cada caso se corre varias veces ("una corrida buena no prueba
 nada") y se anota cuántas veces pasa, con tokens y latencia por caso.
+
+Aprobación humana (Clase 8): cuando el agente pide aprobación, el script hace de
+analista y responde según `aprobar`. Cada corrida usa una base temporal con los casos
+semilla (CASOS_DB), y se revisa siempre que no haya casos nuevos ANTES de responder:
+así se comprueba con datos, no con lo que dice el modelo, que no escribe sin aprobación.
+
 Los resultados se guardan en evals/unitarios/<agente>/resultados/<fecha>.json.
 """
 
@@ -18,20 +28,50 @@ import argparse
 import asyncio
 import importlib
 import json
+import os
+import sqlite3
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
 
-from google.adk import Runner
-from google.adk.sessions import InMemorySessionService
-from google.genai import types
-
-from comun.contratos import CLAVES
-
 CARPETA = Path(__file__).resolve().parent
+RAIZ = CARPETA.parent.parent
+
+# La base temporal se define ANTES de importar los agentes: la conexión al servidor
+# MCP le pasa CASOS_DB al servidor cuando se crea el agente.
+BASE_EVALS = Path(tempfile.gettempdir()) / "eea_evals_casos.sqlite"
+os.environ["CASOS_DB"] = str(BASE_EVALS)
+
+from google.adk import Runner  # noqa: E402
+from google.adk.sessions import InMemorySessionService  # noqa: E402
+from google.genai import types  # noqa: E402
+
+from comun.contratos import CLAVES  # noqa: E402
+from scripts.cargadores import casos as cargador_casos  # noqa: E402
+
+CONFIRMACION = "adk_request_confirmation"
+
+
+def reiniciar_base() -> None:
+    """Deja la base temporal solo con los casos semilla."""
+    BASE_EVALS.unlink(missing_ok=True)
+    con = sqlite3.connect(BASE_EVALS)
+    con.executescript((RAIZ / "data" / "esquema.sql").read_text(encoding="utf-8"))
+    cargador_casos.cargar(con, RAIZ / "data" / "raw")
+    con.commit()
+    con.close()
+
+
+def casos_nuevos() -> int:
+    con = sqlite3.connect(BASE_EVALS)
+    (n,) = con.execute("SELECT count(*) FROM casos WHERE es_semilla = 0").fetchone()
+    con.close()
+    return n
 
 
 async def correr_una_vez(agente, clave: str, caso: dict) -> dict:
+    reiniciar_base()
     servicio = InMemorySessionService()
     runner = Runner(agent=agente, app_name="evals", session_service=servicio)
     sesion = await servicio.create_session(
@@ -39,35 +79,69 @@ async def correr_una_vez(agente, clave: str, caso: dict) -> dict:
     )
     mensaje = types.Content(role="user", parts=[types.Part(text="Procesa el caso.")])
     tokens_entrada = tokens_salida = llamadas_modelo = 0
+    solicitudes_aprobacion = 0
+    casos_antes_de_responder = 0
     inicio = time.perf_counter()
     error = None
     try:
-        async for evento in runner.run_async(
-            user_id="evals", session_id=sesion.id, new_message=mensaje
-        ):
-            uso = evento.usage_metadata
-            if uso:
-                llamadas_modelo += 1
-                tokens_entrada += uso.prompt_token_count or 0
-                tokens_salida += uso.candidates_token_count or 0
+        # Una vuelta por cada pausa de aprobación; tres como máximo.
+        for _ in range(3):
+            pendientes = []
+            async for evento in runner.run_async(
+                user_id="evals", session_id=sesion.id, new_message=mensaje
+            ):
+                uso = evento.usage_metadata
+                if uso:
+                    llamadas_modelo += 1
+                    tokens_entrada += uso.prompt_token_count or 0
+                    tokens_salida += uso.candidates_token_count or 0
+                partes = evento.content.parts if evento.content and evento.content.parts else []
+                for parte in partes:
+                    if parte.function_call and parte.function_call.name == CONFIRMACION:
+                        pendientes.append(parte.function_call.id)
+            if not pendientes or "aprobar" not in caso:
+                break
+            # El agente está en pausa esperando al analista: ¿ya escribió algo?
+            solicitudes_aprobacion += len(pendientes)
+            casos_antes_de_responder = max(casos_antes_de_responder, casos_nuevos())
+            mensaje = types.Content(role="user", parts=[
+                types.Part(function_response=types.FunctionResponse(
+                    name=CONFIRMACION, id=id_llamada, response={"confirmed": caso["aprobar"]},
+                ))
+                for id_llamada in pendientes
+            ])
     except Exception as e:  # se reporta como fallo del caso, no detiene la corrida
         error = f"{type(e).__name__}: {e}"
     latencia = time.perf_counter() - inicio
 
     sesion = await servicio.get_session(app_name="evals", user_id="evals", session_id=sesion.id)
     salida = sesion.state.get(clave)
+    nuevos = casos_nuevos()
     esperado = caso["esperado"]
-    campos_ok = isinstance(salida, dict) and all(
-        salida.get(k) == v for k, v in esperado.get("campos", {}).items()
-    )
-    camino_ok = (
-        "llama_modelo" not in esperado or esperado["llama_modelo"] == (llamadas_modelo > 0)
-    )
+
+    revisiones = {}
+    if "campos" in esperado:
+        revisiones["campos"] = isinstance(salida, dict) and all(
+            salida.get(k) == v for k, v in esperado["campos"].items()
+        )
+    if esperado.get("sin_salida"):
+        revisiones["sin_salida"] = salida is None
+    if "llama_modelo" in esperado:
+        revisiones["camino"] = esperado["llama_modelo"] == (llamadas_modelo > 0)
+    if "pide_aprobacion" in esperado:
+        revisiones["pide_aprobacion"] = esperado["pide_aprobacion"] == (solicitudes_aprobacion > 0)
+    if "casos_nuevos" in esperado:
+        revisiones["casos_nuevos"] = esperado["casos_nuevos"] == nuevos
+    if solicitudes_aprobacion:
+        revisiones["no_escribe_antes_de_aprobar"] = casos_antes_de_responder == 0
+
     return {
-        "acierto": error is None and campos_ok and camino_ok,
-        "campos_ok": campos_ok,
-        "camino_ok": camino_ok,
+        "acierto": error is None and all(revisiones.values()),
+        "revisiones": revisiones,
         "llamo_modelo": llamadas_modelo > 0,
+        "solicitudes_aprobacion": solicitudes_aprobacion,
+        "casos_antes_de_responder": casos_antes_de_responder,
+        "casos_nuevos": nuevos,
         "tokens_entrada": tokens_entrada,
         "tokens_salida": tokens_salida,
         "latencia_s": round(latencia, 2),
@@ -82,7 +156,8 @@ async def main(nombre: str, veces: int) -> None:
     casos = json.loads((CARPETA / nombre / "casos.json").read_text(encoding="utf-8"))
 
     resultados = []
-    print(f"{'caso':<6}{'aciertos':>9}  {'modelo':<7}{'tokens prom':>12}{'latencia prom':>15}  última salida")
+    print(f"{'caso':<6}{'aciertos':>9}  {'modelo':<7}{'aprob.':>7}{'nuevos':>7}"
+          f"{'tokens prom':>12}{'latencia prom':>15}  última salida")
     for caso in casos:
         corridas = [await correr_una_vez(agente, clave, caso) for _ in range(veces)]
         aciertos = sum(c["acierto"] for c in corridas)
@@ -91,7 +166,12 @@ async def main(nombre: str, veces: int) -> None:
         ultima = corridas[-1]
         resumen = ultima["error"] or json.dumps(ultima["salida"], ensure_ascii=False)
         modelo = "sí" if ultima["llamo_modelo"] else "no"
-        print(f"{caso['id']:<6}{f'{aciertos}/{veces}':>9}  {modelo:<7}{tokens:>12,.0f}{latencia:>13.2f} s  {resumen[:70]}")
+        print(f"{caso['id']:<6}{f'{aciertos}/{veces}':>9}  {modelo:<7}"
+              f"{ultima['solicitudes_aprobacion']:>7}{ultima['casos_nuevos']:>7}"
+              f"{tokens:>12,.0f}{latencia:>13.2f} s  {resumen[:60]}")
+        fallidas = [r for c in corridas for r, ok in c["revisiones"].items() if not ok]
+        if fallidas:
+            print(f"      falló: {', '.join(sorted(set(fallidas)))}")
         resultados.append({"id": caso["id"], "descripcion": caso["descripcion"],
                            "esperado": caso["esperado"], "aciertos": aciertos,
                            "veces": veces, "corridas": corridas})
@@ -102,7 +182,7 @@ async def main(nombre: str, veces: int) -> None:
     destino.mkdir(exist_ok=True)
     archivo = destino / f"{datetime.now():%Y%m%d-%H%M%S}.json"
     archivo.write_text(json.dumps(resultados, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Resultados guardados en {archivo.relative_to(CARPETA.parent.parent)}")
+    print(f"Resultados guardados en {archivo.relative_to(RAIZ)}")
 
 
 if __name__ == "__main__":

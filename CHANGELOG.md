@@ -3,6 +3,10 @@
 Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
 Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
+## 2026-12-01
+
+- Casos unitarios del Gestor (`evals/unitarios/gestor/casos.json`): baja aprobada, baja rechazada, alerta aprobada y un descarte en el que no debe correr. `evals/unitarios/correr.py` ahora hace de analista (aprueba o rechaza), usa una base temporal con los casos semilla y comprueba que no haya casos nuevos antes de aprobar ni después de un rechazo.
+
 ## 2026-11-29
 
 - **Gestor** (`agentes/gestor/agent.py`): un nodo de código lo deja correr solo si el Juez decidió `baja` o `alerta`; el `LlmAgent` redacta la solicitud con lo que el analista necesita para decidir (Clase 8) y llama a `registrar_caso`, que no se ejecuta sin aprobación humana. `Caso.caso_id` pasa a ser opcional porque un rechazo no registra caso.
