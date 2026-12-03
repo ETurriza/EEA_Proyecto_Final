@@ -5,6 +5,10 @@ Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
 ## 2026-12-03 (prueba en `adk web`)
 
+- **Tres correcciones de las pruebas en `adk web`** (autorizadas por Adolfo y Medina para sus agentes):
+  - **Resumen** (`agentes/sistema/agent.py`): separa la **recomendación** del Juez del **resultado** real. Antes, un rechazo se mostraba como "Decisión: baja" aunque no se pidiera ninguna baja. Ahora dice, por ejemplo, "Resultado: RECHAZADA por el analista. No se registró el caso ni se envió la solicitud."
+  - **Teléfonos del Lector** (`agentes/lector/agent.py`): el nodo `completar` solo acepta un teléfono del modelo si sus dígitos aparecen en el texto. En dos pruebas el modelo leyó "00 3310 0001" como `3310000100`, un número que no está en el anuncio y que llegaba al Gestor y a la base. Prueba nueva en `tests/test_lector.py`.
+  - **Salida fuera de formato** (`comun/modelo.py`): en una prueba, el Abogado escribió una frase antes de su JSON, la validación falló y todo el sistema se detuvo. Ahora el Lector, el Verificador, el Analista, el Abogado y el Juez se reintentan hasta 3 veces ante un `ValidationError` (`RetryConfig` de ADK). El Gestor no, porque repetirlo podría volver a pedir aprobación o registrar dos veces. Prueba nueva en `tests/test_sistema.py`: el Abogado falla una vez y el sistema termina. Si fallara las 3 veces, el sistema todavía se detiene.
 - **Primera prueba del sistema completo en `adk web`** con un anuncio nuevo (no está en el golden). Funcionó la pausa de aprobación y la salida neutra (el Gestor recibió "Procesa con la evidencia del estado."). Aparecieron dos errores:
   - **Gestor:** puso el canal ("patrullaje") como `anuncio_id`, porque un anuncio pegado en el chat no tiene ID. Al aprobar, `registrar_caso` falló (el anuncio no existe en la base) y **el Gestor reportó "rechazado" aunque el analista había aprobado**: un registro de auditoría falso. En las evals no apareció porque todos los casos traen un `anuncio_id` real.
     - `mcp_casos/operaciones.py`: un `anuncio_id` que no existe ya no tumba el registro; el caso se guarda sin él y la respuesta trae un aviso.
