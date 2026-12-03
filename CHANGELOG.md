@@ -3,6 +3,10 @@
 Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
 Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
+## 2026-12-03
+
+- Casos unitarios del Gestor (`evals/unitarios/gestor/casos.json`): baja aprobada, baja rechazada, alerta aprobada y un descarte en el que no debe correr. `evals/unitarios/correr.py` ahora hace de analista (aprueba o rechaza), usa una base temporal con los casos semilla y comprueba que no haya casos nuevos antes de aprobar ni después de un rechazo. Corrida: **12/12** con `gemini-3.6-flash`; el Gestor usa unos 4,500 tokens por caso (pide la herramienta, se pausa, recibe la respuesta y escribe su salida). Se integra con la extensión de Adolfo: los campos esperados usan sus comparadores (`$no_vacio`, `$contiene`, `$entre`) y claves con punto.
+
 ## 2026-12-02
 
 - `comun/modelo.py`: límite de tiempo de 90 s por llamada (`client_kwargs` con `HttpOptions(timeout=...)`) y reintento también ante 504.
