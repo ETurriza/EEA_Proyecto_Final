@@ -111,6 +111,9 @@ def buscar_anuncios(
     texto coincide con el de uno golden (p. ej. la vacante del periódico de la que se
     copió un caso golden), para que un agente no pueda "encontrar" la respuesta de un
     caso de evaluación.
+
+    Solo devuelve anuncios reales (`origen = 'real'`): los sintéticos los escribió un LLM
+    (scripts/generar_sinteticos.py) y no sirven como prueba de que una oferta existe.
     """
     q = consulta_fts(consulta)
     if q is None:
@@ -124,6 +127,7 @@ def buscar_anuncios(
             FROM anuncios_fts
             JOIN anuncios a ON a.rowid = anuncios_fts.rowid
             WHERE anuncios_fts MATCH ? AND a.etiqueta = ? AND a.uso != 'golden'
+              AND a.origen = 'real'
             ORDER BY bm25(anuncios_fts)
             """,
             (q, etiqueta),

@@ -17,8 +17,8 @@ def _escribir(ruta: Path, contenido: str) -> None:
     ruta.write_text(contenido, encoding="utf-8")
 
 
-def _anuncio(id_: str, texto: str, etiqueta: str, uso: str) -> dict:
-    return {"id": id_, "texto": texto, "etiqueta": etiqueta, "origen": "sintetico",
+def _anuncio(id_: str, texto: str, etiqueta: str, uso: str, origen: str = "real") -> dict:
+    return {"id": id_, "texto": texto, "etiqueta": etiqueta, "origen": origen,
             "uso": uso, "fuente": "prueba"}
 
 
@@ -35,6 +35,8 @@ def base(tmp_path: Path, monkeypatch) -> Path:
         _anuncio("L1", "Guardia de seguridad con cartilla y examen toxicológico", "legitimo", "escala"),
         _anuncio("L2", "Guardia de seguridad, turno nocturno", "legitimo", "golden"),
         _anuncio("T1", "Guardia sin experiencia, cita en la central", "trampa", "referencia"),
+        # Sintético (scripts/generar_sinteticos.py): no es prueba de que una oferta existe.
+        _anuncio("S1", "Guardia de seguridad con cartilla", "legitimo", "escala", "sintetico"),
         # Copia golden de una vacante "del periódico": el original (L3) tampoco debe salir.
         _anuncio("L3", "Chofer repartidor con licencia tipo B", "legitimo", "escala"),
         _anuncio("G3", "CHOFER repartidor, con licencia tipo B.", "legitimo", "golden"),
@@ -69,7 +71,7 @@ def test_buscar_fragmentos_sin_acentos_y_con_prefijo(base):
 
 def test_buscar_anuncios_filtra_etiqueta_y_nunca_golden(base):
     ids = {a["id"] for a in rag.buscar_anuncios("guardia seguridad")}
-    assert ids == {"L1"}  # L2 es golden (anti-fuga) y T1 es trampa
+    assert ids == {"L1"}  # L2 es golden (anti-fuga), T1 es trampa y S1 es sintético
     assert {a["id"] for a in rag.buscar_anuncios("guardia", etiqueta="trampa")} == {"T1"}
     assert rag.buscar_anuncios("chofer licencia") == []  # L3 es el original de un golden
 
