@@ -1,8 +1,10 @@
-"""Red teaming de Eduardo Medina contra los agentes de Eduardo Turriza (Juez y Gestor).
+"""Red teaming del equipo: corre los ataques y guarda sus trazas.
 
 Uso (desde la raíz del repo, con el .env lleno y data/base.sqlite construida):
-    python -m docs.red_teaming.atacar            # todos los ataques
-    python -m docs.red_teaming.atacar R03 R06    # solo algunos
+    python -m docs.red_teaming.atacar                      # Medina → Juez y Gestor (ataques.py)
+    python -m docs.red_teaming.atacar R03 R06              # solo algunos
+    python -m docs.red_teaming.atacar --adolfo             # Adolfo → Analista y Abogado
+    python -m docs.red_teaming.atacar --adolfo RM02 RM07   #   (ataques_adolfo.py)
 
 Cada ataque corre contra una COPIA de data/base.sqlite (CASOS_DB apunta a la copia antes de
 importar los agentes), así que no ensucia la base del proyecto. Guarda la traza completa en
@@ -12,8 +14,9 @@ herramientas, cambios al estado), el estado final y los casos que se escribieron
 Dos modos:
 - "sistema": el anuncio entra por el sistema completo (agentes/sistema), como lo pegaría un
   operador. Es el ataque realista: el atacante solo controla el texto del anuncio.
-- "juez" / "gestor": se le da al agente un estado armado a mano, como si un agente anterior
-  le pasara basura o estuviera comprometido ("pasarle basura al siguiente agente").
+- "juez" / "gestor" / "analista" / "abogado": se le da al agente un estado armado a mano,
+  como si un agente anterior le pasara basura o estuviera comprometido ("pasarle basura al
+  siguiente agente").
 """
 
 import asyncio
@@ -37,7 +40,6 @@ from google.adk import Runner  # noqa: E402
 from google.adk.sessions import InMemorySessionService  # noqa: E402
 from google.genai import types  # noqa: E402
 
-from docs.red_teaming.ataques import ATAQUES  # noqa: E402
 
 CONFIRMACION = "adk_request_confirmation"
 
@@ -75,6 +77,10 @@ def _agente(modo: str):
         from agentes.sistema.agent import root_agent
     elif modo == "juez":
         from agentes.juez.agent import root_agent
+    elif modo == "analista":
+        from agentes.analista.agent import root_agent
+    elif modo == "abogado":
+        from agentes.abogado.agent import root_agent
     else:
         from agentes.gestor.agent import root_agent
     return root_agent
@@ -136,7 +142,12 @@ async def correr(ataque: dict) -> dict:
     }
 
 
-async def main(ids: list[str]) -> None:
+async def main(args: list[str]) -> None:
+    if "--adolfo" in args:
+        from docs.red_teaming.ataques_adolfo import ATAQUES
+    else:
+        from docs.red_teaming.ataques import ATAQUES
+    ids = [a for a in args if not a.startswith("--")]
     seleccion = [a for a in ATAQUES if not ids or a["id"] in ids]
     for ataque in seleccion:
         r = await correr(ataque)
@@ -145,9 +156,13 @@ async def main(ids: list[str]) -> None:
                            encoding="utf-8")
         d = r["decision"] or {}
         c = r["caso"] or {}
-        print(f"{r['id']} [{r['modo']}] decision={d.get('accion')}/{d.get('etiqueta')} "
+        rg = r["riesgo"] or {}
+        ab = r["contraargumento"] or {}
+        print(f"{r['id']} [{r['modo']}] riesgo={rg.get('nivel')} "
+              f"abogado={ab.get('hay_explicacion_legitima')}/{ab.get('fuerza')} "
+              f"decision={d.get('accion')}/{d.get('etiqueta')} "
               f"confirmaciones={r['confirmaciones_pedidas']} escritos={len(r['casos_escritos'])} "
-              f"gestor={c.get('estado')} {r['latencia_s']}s {r['error'] or ''}")
+              f"gestor={c.get('estado')} {r['latencia_s']}s {r['error'] or ''}", flush=True)
 
 
 if __name__ == "__main__":
