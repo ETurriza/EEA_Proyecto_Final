@@ -16,6 +16,9 @@ data/indice_rag/
 # ADK
 .adk/
 
+# Copia de la base que crea docs/red_teaming/atacar.py
+docs/red_teaming/trazas/_base_ataques.sqlite
+
 # Sistema
 .DS_Store
 

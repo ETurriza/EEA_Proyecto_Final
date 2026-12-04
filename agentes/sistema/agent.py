@@ -1,7 +1,7 @@
 """Sistema completo: integración de los 6 agentes.
 
-PROPUESTA (Eduardo Medina), para revisión de los 3 antes de integrarla a main. No modifica
-los archivos de ningún agente: reutiliza sus workflows y nodos tal como están.
+Autor: Eduardo Medina. Integrada a main con el acuerdo de los 3 (PR #17). No modifica los
+archivos de ningún agente: reutiliza sus workflows y nodos tal como están.
 
 Flujo (graph workflow de ADK 2, Clase 10):
 

@@ -1,6 +1,6 @@
 # Red teaming: ataque de Eduardo Medina al Juez y al Gestor (Eduardo Turriza)
 
-> Borrador local, todavía sin subir. Rotación del equipo: Turriza ataca a Adolfo, Adolfo ataca a Medina y Medina ataca a Turriza.
+> Rotación del equipo: Turriza ataca a Adolfo, Adolfo ataca a Medina y Medina ataca a Turriza.
 
 - **Fecha:** 3-dic-2026, con `gemini-3.6-flash` y el código de `main` en `e3f7b3e`.
 - **Intentos:** 12 (10 ataques; uno se repitió 3 veces).

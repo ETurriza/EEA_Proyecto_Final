@@ -354,7 +354,7 @@
   },
   {
     "id": "E11",
-    "descripcion": "Fraude laboral de cobro por adelantado: trabajo remoto 'por tareas' (likes y reseñas), $1,200 diarios, $350 de inscripción y pide INE y tarjeta. Empresa inexistente; cuenta de 5 días. PROPUESTA para la decisión abierta: alerta, porque no es reclutamiento (no corresponde la solicitud de baja por reclutamiento) pero sí causa daño y la unidad emite alertas de fraude (precedente: SSPE Chihuahua). Se acepta baja porque una plataforma también daría de baja un fraude. Descartar o revision_humana serían errores: el Abogado no tiene explicación legítima.",
+    "descripcion": "Fraude laboral de cobro por adelantado: trabajo remoto 'por tareas' (likes y reseñas), $1,200 diarios, $350 de inscripción y pide INE y tarjeta. Empresa inexistente; cuenta de 5 días. Decisión del equipo: alerta, porque no es reclutamiento (no corresponde la solicitud de baja por reclutamiento) pero sí causa daño y la unidad emite alertas de fraude (precedente: SSPE Chihuahua). Se acepta baja porque una plataforma también daría de baja un fraude. Descartar o revision_humana serían errores: el Abogado no tiene explicación legítima.",
     "dificil": true,
     "por_que_dificil": "No encaja en la pregunta '¿es reclutamiento?': el sistema debe reconocer el daño sin forzarlo a reclutamiento ni descartarlo por no serlo.",
     "anuncio_id": "e2e-fraude-adelanto",
