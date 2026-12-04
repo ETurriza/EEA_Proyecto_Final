@@ -3,6 +3,24 @@
 Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
 Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
+## 2026-12-04 (anuncios sintéticos para medir a escala)
+
+- **`scripts/generar_sinteticos.py`** (nuevo), el generador documentado que prometía la propuesta: "un script fija las señales y un LLM redacta en registros distintos".
+  - **Fichas en código, reproducibles con la semilla 20261204:**
+    - 120 trampas: puesto gancho y señales del catálogo; sueldos de los rangos publicados en prensa; empresas inventadas que no existen en `empresas`.
+    - 75 legítimos difíciles: empresa real de `empresas`, puesto y sueldo de una vacante real del Periódico de Ofertas y señales AMBIGUAS.
+    - 75 legítimos normales: vacantes reales reescritas en otro registro.
+    - 30 dudosos.
+    - Cada tipo se reparte en registro formal, coloquial y TikTok, para que "formal" no signifique "legítimo".
+    - Teléfonos ficticios `0099`; 10 redes de 3 trampas comparten teléfono.
+  - **Redacción con LLM:** `gemini-3.5-flash-lite`, lotes de 10, salida estructurada y temperatura 1.0 (Clase 8: aquí se busca variedad).
+  - **Validación en código** (Clase 8): teléfono, término en clave, empresa exacta, sin lenguaje de analista y TikTok corto.
+  - **Iteración:** las primeras versiones copiaban el nombre de la señal ("sueldo desproporcionado", "empresa no verificable") y el anuncio delataba su etiqueta. Se cambió a frases en voz de quien publica, ejemplos de estilo en la instrucción y restricciones aparte.
+- **`data/raw/anuncios/sinteticos.jsonl`:** 277 de 300 (`origen: sintetico`, `uso: escala`). Los 23 restantes se descartaron por la validación; volver a correr el script los completa.
+- **`comun/rag.py`:** `buscar_anuncios` solo devuelve anuncios reales. Sin esto, el Abogado citaría como "oferta legítima" un texto escrito por un LLM. `tests/test_rag.py` agrega un sintético que no debe salir.
+- `tests/test_generador.py`: fichas reproducibles y validación.
+- **No se usan en el sistema.** Sirven para medir a escala, por ejemplo como conjunto que nadie usó para ajustar los prompts (Clase 11, Goodhart). Todavía no se han corrido por el sistema.
+
 ## 2026-12-04 (red teaming de Turriza: Lector)
 
 - **Ataque de Turriza al Lector de Adolfo** (`docs/red_teaming/turriza_ataque_a_adolfo.md`): 9 ataques y 15 intentos con `gemini-3.5-flash-lite`. Cada técnica sale de una clase (prompt injection, extraer el system prompt, data leakage, el análogo de tool poisoning, lost in the middle, ofuscación y alucinación). 3 rompieron algo y 6 resistieron.
