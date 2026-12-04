@@ -1,6 +1,6 @@
 """Corre los 15 casos de punta a punta con el sistema completo (agentes/sistema).
 
-PROPUESTA (Eduardo Medina), para revisión de los 3.
+Autor: Eduardo Medina.
 
 Uso (desde la raíz del repo, con el .env lleno):
     python -m evals.e2e.correr --etiqueta corrida1

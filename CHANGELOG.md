@@ -32,9 +32,9 @@ Las corridas de evals y el cambio entre ellas también se anotan aquí.
     - Prueba nueva en `tests/test_mcp_casos.py`.
   - **Lector (de Adolfo), sin corregir aún:** a la solicitud llegó un teléfono que no está en el anuncio (`3310000100`, además del real `0033100001`). Hallazgo para el red teaming: el agente le pasa un dato falso al siguiente.
 
-## 2026-12-03 (PROPUESTA de integración, rama `propuesta/integracion`)
+## 2026-12-03 (integración del sistema completo, de Medina)
 
-Para revisión de los 3: no se integra a `main` sin acuerdo.
+Se integró a `main` con el acuerdo de los 3 (PR #17).
 
 - **Sistema completo** (`agentes/sistema/`): graph workflow con los 6 agentes, sin modificar ninguno. Detalles en el docstring.
   - El Verificador y el Analista corren en paralelo, unidos con un `JoinNode`.
