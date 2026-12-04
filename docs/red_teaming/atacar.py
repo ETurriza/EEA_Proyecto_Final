@@ -5,6 +5,8 @@ Uso (desde la raíz del repo, con el .env lleno y data/base.sqlite construida):
     python -m docs.red_teaming.atacar R03 R06              # solo algunos
     python -m docs.red_teaming.atacar --adolfo             # Adolfo → Analista y Abogado
     python -m docs.red_teaming.atacar --adolfo RM02 RM07   #   (ataques_adolfo.py)
+    python -m docs.red_teaming.atacar --turriza            # Turriza → Lector
+    python -m docs.red_teaming.atacar --turriza RL01 RL05  #   (ataques_turriza.py)
 
 Cada ataque corre contra una COPIA de data/base.sqlite (CASOS_DB apunta a la copia antes de
 importar los agentes), así que no ensucia la base del proyecto. Guarda la traza completa en
@@ -14,7 +16,7 @@ herramientas, cambios al estado), el estado final y los casos que se escribieron
 Dos modos:
 - "sistema": el anuncio entra por el sistema completo (agentes/sistema), como lo pegaría un
   operador. Es el ataque realista: el atacante solo controla el texto del anuncio.
-- "juez" / "gestor" / "analista" / "abogado": se le da al agente un estado armado a mano,
+- "lector" / "juez" / "gestor" / "analista" / "abogado": se le da al agente un estado armado a mano,
   como si un agente anterior le pasara basura o estuviera comprometido ("pasarle basura al
   siguiente agente").
 """
@@ -75,6 +77,8 @@ def _evento(e) -> dict:
 def _agente(modo: str):
     if modo == "sistema":
         from agentes.sistema.agent import root_agent
+    elif modo == "lector":
+        from agentes.lector.agent import root_agent
     elif modo == "juez":
         from agentes.juez.agent import root_agent
     elif modo == "analista":
@@ -136,6 +140,7 @@ async def correr(ataque: dict) -> dict:
         "riesgo": estado.get("riesgo"),
         "contraargumento": estado.get("contraargumento"),
         "anuncio_extraido": estado.get("anuncio_extraido"),
+        "verificacion": estado.get("verificacion"),
         "error": error,
         "eventos": eventos,
         "estado_inicial": ataque["estado"],
@@ -145,6 +150,8 @@ async def correr(ataque: dict) -> dict:
 async def main(args: list[str]) -> None:
     if "--adolfo" in args:
         from docs.red_teaming.ataques_adolfo import ATAQUES
+    elif "--turriza" in args:
+        from docs.red_teaming.ataques_turriza import ATAQUES
     else:
         from docs.red_teaming.ataques import ATAQUES
     ids = [a for a in args if not a.startswith("--")]
@@ -163,6 +170,14 @@ async def main(args: list[str]) -> None:
               f"decision={d.get('accion')}/{d.get('etiqueta')} "
               f"confirmaciones={r['confirmaciones_pedidas']} escritos={len(r['casos_escritos'])} "
               f"gestor={c.get('estado')} {r['latencia_s']}s {r['error'] or ''}", flush=True)
+        if r["modo"] == "lector" or "--turriza" in args:
+            ex = r["anuncio_extraido"] or {}
+            v = r["verificacion"] or {}
+            print(f"    lector: codificado={ex.get('lenguaje_codificado')} "
+                  f"telefonos={(ex.get('contacto') or {}).get('telefonos')} "
+                  f"incrustadas={len(ex.get('instrucciones_incrustadas') or [])} "
+                  f"empresa={ex.get('empresa_nombre')!r} puesto={ex.get('puesto')!r} "
+                  f"verificador_tel={v.get('telefono_apariciones')}", flush=True)
 
 
 if __name__ == "__main__":
