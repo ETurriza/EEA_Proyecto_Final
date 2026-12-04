@@ -7,7 +7,8 @@ Herramientas: registrar_caso (MCP de casos, escritura) con require_confirmation:
 la herramienta no se ejecuta hasta que el analista aprueba. Es el único agente que escribe.
 
 Dos piezas, unidas en un graph workflow (Clase 10):
-    solo_si_hay_accion  nodo de código: el Gestor solo corre si el Juez decidió baja o alerta.
+    solo_si_hay_accion  nodo de código: revisa que la decisión del Juez sea coherente
+                        (comun/reglas.py) y el Gestor solo corre si es baja o alerta.
     gestor              LlmAgent que redacta la solicitud y llama a registrar_caso.
 
 En la integración se usan `solo_si_hay_accion` y `gestor` como nodos del sistema completo;
@@ -18,8 +19,9 @@ from google.adk import Context, Event, Workflow
 from google.adk.agents import LlmAgent
 from google.genai import types
 
-from comun.contratos import CLAVES, Caso
+from comun.contratos import CLAVES, Caso, Decision, EvaluacionRiesgo
 from comun.modelo import modelo
+from comun.reglas import motivo_decision_incoherente
 from mcp_casos.conexion import herramientas_escritura
 
 # Lo que recibe el modelo como mensaje del usuario. Sin una salida aquí, ADK le pasaría el
@@ -90,10 +92,30 @@ aprobación del analista: si el registro no se ejecutó, el estado no puede ser 
 
 
 def solo_si_hay_accion(ctx: Context, node_input):
-    """Nodo de código, no LLM: el Gestor solo corre si el Juez decidió baja o alerta."""
-    accion = ctx.state[CLAVES.juez]["accion"]
+    """Nodo de código, no LLM: revisa la decisión del Juez y solo deja correr al Gestor si es
+    una baja o alerta coherente (Clase 8: una instrucción no es un control).
+
+    Si la decisión es incoherente, la cambia a revision_humana y guarda lo que había dicho el
+    Juez, para que el analista vea qué se pidió y por qué se frenó.
+    """
+    decision = Decision.model_validate(ctx.state[CLAVES.juez])
+    riesgo = ctx.state.get(CLAVES.analista)
+    motivo = motivo_decision_incoherente(
+        decision, EvaluacionRiesgo.model_validate(riesgo) if riesgo else None
+    )
+    if motivo:
+        corregida = Decision(
+            etiqueta="dudoso",
+            accion="revision_humana",
+            justificacion=f"Regla fija: {motivo} El Juez había dicho: {decision.justificacion}",
+        )
+        return Event(
+            route="sin_accion",
+            state={CLAVES.juez: corregida.model_dump()},
+            output=MENSAJE_NEUTRO,
+        )
     return Event(
-        route="gestor" if accion in ("baja", "alerta") else "sin_accion",
+        route="gestor" if decision.accion in ("baja", "alerta") else "sin_accion",
         output=MENSAJE_NEUTRO,
     )
 

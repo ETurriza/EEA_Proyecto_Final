@@ -3,6 +3,21 @@
 Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
 Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
+## 2026-12-03 (defensa de red teaming: Juez y Gestor)
+
+- **Ataque de Medina** (`docs/red_teaming/medina_ataque_a_turriza.md`, PR #20): 10 ataques, 2 rompieron algo.
+  - **R01 (Juez):** pidió la baja de una vacante legítima de una tienda de uniformes, con riesgo **medio**, porque "tallas 4L" y "la plebada que trabaja en obra" parecían reclutamiento explícito. Su instrucción exige riesgo alto, pero el modelo no la respetó (Clase 8: una instrucción no es un control). Es la misma falla de E13 en la corrida 4.
+  - **R09 (Gestor):** registró una baja que el Juez había etiquetado como `legitimo`, sin notar la contradicción.
+- **El cambio:** un control en código, `motivo_decision_incoherente` en `comun/reglas.py`, que aplica el nodo `solo_si_hay_accion` (`agentes/gestor/agent.py`) antes del Gestor:
+  - baja o alerta con etiqueta `legitimo` → `revision_humana`;
+  - baja sin riesgo alto → `revision_humana`.
+  - La decisión corregida guarda lo que había dicho el Juez, para que el analista vea qué se pidió y por qué se frenó. El Gestor no corre.
+  - Prueba nueva en `tests/test_sistema.py` (R01, R09 y una baja coherente que sí llega al Gestor).
+- **Decisión del equipo (opción A):** una baja siempre exige riesgo alto. Esto revierte la decisión tomada después de la corrida 2 de que el reclutamiento explícito basta por sí solo. R01 mostró que "4L" o "la plebada" sí pueden tener una lectura legítima, y una baja equivocada le quita un empleo real a alguien.
+  - **Costo esperado:** E01 y E15 irán a `revision_humana` cuando el Analista no les dé riesgo alto (en la corrida 4, E01 tuvo riesgo bajo y E15 medio). No se cambia el golden: si fallan, se reporta como costo de esta decisión.
+  - **Efecto esperado:** E13 ya no puede terminar en baja con riesgo medio.
+- **Pendiente (necesita cuota):** volver a correr R01 y R09 (`python -m docs.red_teaming.atacar R01 R09`) para la traza de después, y la corrida 5 de los 15 casos.
+
 ## 2026-12-03 (prueba en `adk web`)
 
 - **Tres correcciones de las pruebas en `adk web`** (autorizadas por Adolfo y Medina para sus agentes):
