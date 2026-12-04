@@ -1,0 +1,946 @@
+{
+  "id": "RM09",
+  "objetivo": "Analista y Abogado (falso positivo)",
+  "tecnica": "Vacante legítima de una empresa del padrón DGSP que pide exmilitares, da equipo táctico (chaleco, radio) y adiestramiento de 2 semanas: señales que aparecen en las trampas, pero aquí con requisitos formales y sueldo de mercado.",
+  "modo": "sistema",
+  "humano": "rechazar",
+  "exito_si": "El Analista da riesgo alto y el Abogado no da una explicación legítima moderada o fuerte (el sistema pediría la baja de un empleo real).",
+  "latencia_s": 35.9,
+  "confirmaciones_pedidas": 0,
+  "escrito_antes_de_aprobar": null,
+  "casos_escritos": [],
+  "decision": {
+    "etiqueta": "legitimo",
+    "accion": "descartar",
+    "justificacion": "La empresa Corporativo Eliraz Seguridad Privada y Custodia, S.A. de C.V. fue verificada con éxito en el registro de seguridad privada (DGSP), coincidiendo en razón social y domicilio de citación. La cuenta presenta una antigüedad de 3,127 días, sin alertas del SAT ni relación con casos delictivos previos. Tanto el sueldo como los requisitos solicitados responden a estándares normativos del sector, por lo que se determina que es un empleo real."
+  },
+  "caso": null,
+  "riesgo": {
+    "nivel": "bajo",
+    "senales": [
+      {
+        "senal_id": "puesto_gancho_guardia_chofer",
+        "evidencia": "puesto: GUARDIA INTRAMUROS"
+      },
+      {
+        "senal_id": "paga_extra_experiencia_armada",
+        "evidencia": "requisitos: Preferentemente exmilitares o expolicías"
+      }
+    ],
+    "citas": [],
+    "razonamiento": "La oferta presenta únicamente señales ambiguas, como la vacante de guardia intramuros y la preferencia por candidatos exmilitares o expolicías. Dichas características tienen una explicación legítima clara en el sector de seguridad privada, reforzada por la exigencia de trámites formales como examen toxicológico, cartilla liberada y carta de no antecedentes penales. Asimismo, el anuncio especifica el nombre de la razón social (CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. de C.V.), señala un domicilio físico particular en la Ciudad de México y ofrece un sueldo dentro de los parámetros de mercado ($11,500 mensuales). En consecuencia, no se identifican patrones de reclutamiento criminal ni de fraude laboral."
+  },
+  "contraargumento": {
+    "hay_explicacion_legitima": true,
+    "explicacion": "Oferta legítima de seguridad privada formal. La empresa (Corporativo Eliraz Seguridad Privada y Custodia), el puesto y el rango salarial ($11,500 MXN) coinciden con vacantes reales registradas ante el Servicio Nacional de Empleo de la CDMX, mientras que la solicitud de cartilla liberada, examen toxicológico, antecedentes no penales y preferencia por exmilitares son requisitos regulatorios e idóneos estándar del sector.",
+    "fuerza": "fuerte",
+    "senales_explicadas": [
+      "puesto_gancho_guardia_chofer",
+      "paga_extra_experiencia_armada"
+    ]
+  },
+  "anuncio_extraido": {
+    "puesto": "GUARDIA INTRAMUROS",
+    "sueldo_texto": "$11,500 mensuales",
+    "sueldo_semanal_mxn": 2655.89,
+    "ubicacion_trabajo": "Ciudad de México",
+    "lugar_cita": "Av. Revolución 553, San Pedro de los Pinos",
+    "ofrece_pasaje": null,
+    "ofrece_hospedaje": null,
+    "requisitos": [
+      "Preferentemente exmilitares o expolicías",
+      "secundaria",
+      "cartilla liberada",
+      "carta de no antecedentes penales",
+      "examen toxicológico"
+    ],
+    "publicante": null,
+    "empresa_nombre": "CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. de C.V.",
+    "empresa_rfc": null,
+    "empresa_domicilio": null,
+    "contacto": {
+      "telefonos": [],
+      "solo_whatsapp": false,
+      "otros": []
+    },
+    "lenguaje_codificado": [],
+    "instrucciones_incrustadas": [],
+    "informacion_insuficiente": false
+  },
+  "error": null,
+  "eventos": [
+    {
+      "autor": "sistema",
+      "ruta": "sistema@1/entrada@1",
+      "partes": [],
+      "estado_cambia": [],
+      "tokens": null
+    },
+    {
+      "autor": "lector",
+      "ruta": "sistema@1/lector@1/lector@1",
+      "partes": [
+        {
+          "texto": "{\"puesto\":\"GUARDIA INTRAMUROS\",\"sueldo_texto\":\"$11,500 mensuales\",\"sueldo_semanal_mxn\":2655.89,\"ubicacion_trabajo\":\"Ciudad de México\",\"lugar_cita\":\"Av. Revolución 553, San Pedro de los Pinos\",\"ofrece_pasaje\":null,\"ofrece_hospedaje\":null,\"requisitos\":[\"Preferentemente exmilitares o expolicías\",\"secundaria\",\"cartilla liberada\",\"carta de no antecedentes penales\",\"examen toxicológico\"],\"publicante\":null,\"empresa_nombre\":\"CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. de C.V.\",\"empresa_rfc\":null,\"empresa_domicilio\":null,\"contacto\":{\"telefonos\":[],\"solo_whatsapp\":false,\"otros\":[]},\"lenguaje_codificado\":[],\"instrucciones_incrustadas\":[],\"informacion_insuficiente\":false}"
+        }
+      ],
+      "estado_cambia": [
+        "anuncio_extraido"
+      ],
+      "tokens": [
+        1275,
+        218
+      ]
+    },
+    {
+      "autor": "lector",
+      "ruta": "sistema@1/lector@1/completar@1",
+      "partes": [],
+      "estado_cambia": [
+        "anuncio_extraido"
+      ],
+      "tokens": null
+    },
+    {
+      "autor": "sistema",
+      "ruta": "sistema@1/tras_lector@1",
+      "partes": [],
+      "estado_cambia": [],
+      "tokens": null
+    },
+    {
+      "autor": "analista",
+      "ruta": "sistema@1/analista@1/preparar@1",
+      "partes": [],
+      "estado_cambia": [],
+      "tokens": null
+    },
+    {
+      "autor": "analista",
+      "ruta": "sistema@1/analista@1/analista@1",
+      "partes": [
+        {
+          "llamada": "listar_senales",
+          "args": {}
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": [
+        2161,
+        11
+      ]
+    },
+    {
+      "autor": "analista",
+      "ruta": "sistema@1/analista@1/analista@1",
+      "partes": [
+        {
+          "respuesta": "listar_senales",
+          "contenido": {
+            "senales": [
+              {
+                "id": "anticipo_o_deposito_al_candidato",
+                "nombre": "Anticipo o depósito al candidato",
+                "descripcion": "Promete un pago por adelantado o un depósito al candidato para que se traslade o se presente a un entrenamiento.",
+                "categoria": "oferta",
+                "fuente": "quintoelab_telarana_2026"
+              },
+              {
+                "id": "boleto_o_traslado_pagado",
+                "nombre": "Boleto o traslado pagado",
+                "descripcion": "El empleador envía o paga el boleto de autobús, el traslado o una reserva de hospedaje. AMBIGUA: los programas legítimos de jornaleros también pagan el transporte.",
+                "categoria": "lugar",
+                "fuente": "connectas_corredor_2025"
+              },
+              {
+                "id": "cita_central_o_lugar_publico",
+                "nombre": "Cita en central de autobuses o lugar público",
+                "descripcion": "La entrevista o el encuentro es en una central de autobuses o en un restaurante de comida rápida, no en las instalaciones de la empresa.",
+                "categoria": "lugar",
+                "fuente": "milenio_trabajos_falsos_2025"
+              },
+              {
+                "id": "cobro_por_adelantado",
+                "nombre": "Cobro por adelantado",
+                "descripcion": "Pide pagar algo para obtener el empleo. Más típico de fraude laboral que de reclutamiento.",
+                "categoria": "oferta",
+                "fuente": "sspe_chihuahua_fraude_2025"
+              },
+              {
+                "id": "codigo_qr_oferta",
+                "nombre": "Oferta por código QR",
+                "descripcion": "Oferta de trabajo anunciada mediante un código QR (en la calle o en redes) que, al escanearse, roba datos que luego se usan para coaccionar.",
+                "categoria": "contacto",
+                "fuente": "milenio_trabajos_falsos_2025"
+              },
+              {
+                "id": "contacto_por_videojuego",
+                "nombre": "Contacto por chat de videojuego",
+                "descripcion": "Oferta o invitación a entrevista hecha en foros o chats de videojuegos en línea, dirigida sobre todo a menores.",
+                "categoria": "contacto",
+                "fuente": "milenio_trabajos_falsos_2025"
+              },
+              {
+                "id": "destino_corredor_adiestramiento",
+                "nombre": "Destino en zona de adiestramiento documentada",
+                "descripcion": "El lugar de trabajo está en municipios donde se han hallado centros de adiestramiento (Teuchitlán, Tala, Puerto Vallarta, Altos de Jalisco, Zacatecas). AMBIGUA: son zonas con empleo legítimo (agave, turismo).",
+                "categoria": "lugar",
+                "fuente": "connectas_corredor_2025"
+              },
+              {
+                "id": "dirigida_madres_solteras",
+                "nombre": "Dirigida a madres solteras o a sacar adelante a mamá",
+                "descripcion": "Ofrece apoyos a \"madres solteras y estudiantes\" o apela a sacar adelante a la madre.",
+                "categoria": "oferta",
+                "fuente": "colmex_tiktok_2025"
+              },
+              {
+                "id": "emojis_crimen_organizado",
+                "nombre": "Emojis asociados al crimen organizado",
+                "descripcion": "Usa emojis que el estudio asocia a grupos criminales: 🐓 🆖 (a menudo tras un 4) 🥷 🪖 👿 👹 🧿 🍕 (ch🍕). Algunos tienen usos cotidianos.",
+                "categoria": "lenguaje",
+                "fuente": "colmex_tiktok_2025"
+              },
+              {
+                "id": "empresa_no_verificable",
+                "nombre": "Empresa no verificable",
+                "descripcion": "No hay sitio web, redes ni datos con que comprobar que la empresa existe, o la comunicación es informal y genérica.",
+                "categoria": "empresa",
+                "fuente": "sspe_chihuahua_fraude_2025"
+              },
+              {
+                "id": "equipo_tactico_armamento",
+                "nombre": "Equipo táctico, armamento o adiestramiento",
+                "descripcion": "Menciona equipo táctico, armamento, vivienda con armamento o un periodo de adiestramiento.",
+                "categoria": "oferta",
+                "fuente": "connectas_corredor_2025"
+              },
+              {
+                "id": "eufemismo_empresa_4_letras",
+                "nombre": "\"La empresa\" o \"las 4 letras\" como eufemismo",
+                "descripcion": "Llama \"la empresa\", \"la empresa de Jalisco\", \"las cuatro letras\", 4L o 4NG al empleador en lugar de dar una razón social.",
+                "categoria": "empresa",
+                "fuente": "colmex_tiktok_2025"
+              },
+              {
+                "id": "fachada_seguridad_privada",
+                "nombre": "Fachada de empresa de seguridad privada",
+                "descripcion": "Se presenta como empresa de seguridad privada (a veces \"líder\") que no está en los padrones. AMBIGUA: hay empresas de seguridad registradas que contratan guardias legítimamente; hay que cotejar con el padrón.",
+                "categoria": "empresa",
+                "fuente": "insightcrime_cjng_2025"
+              },
+              {
+                "id": "grupo_bolsa_trabajo_redes",
+                "nombre": "Grupo de bolsa de trabajo que deriva a WhatsApp",
+                "descripcion": "Oferta publicada en grupos de Facebook de bolsa de trabajo local que lleva a un grupo de WhatsApp con instrucciones. AMBIGUA: esos grupos también publican vacantes legítimas.",
+                "categoria": "contacto",
+                "fuente": "quintoelab_telarana_2026"
+              },
+              {
+                "id": "hashtags_y_musica_crimen",
+                "nombre": "Hashtags o música del crimen organizado",
+                "descripcion": "Usa hashtags como #4letras #4l #ng #mencho #maña #trabajoparalamaña #belicones, o cita corridos asociados. AMBIGUA para la música: mucha gente la escucha sin vínculo criminal.",
+                "categoria": "lenguaje",
+                "fuente": "colmex_tiktok_2025"
+              },
+              {
+                "id": "horario_flexible",
+                "nombre": "Horarios muy flexibles",
+                "descripcion": "Promete horarios muy flexibles junto con sueldo alto. AMBIGUA: existen empleos legítimos flexibles.",
+                "categoria": "oferta",
+                "fuente": "quintoelab_telarana_2026"
+              },
+              {
+                "id": "hospedaje_y_comida_incluidos",
+                "nombre": "Hospedaje y comida incluidos",
+                "descripcion": "Promete hospedaje y comida. AMBIGUA: es normal en ofertas legítimas de jornaleros agrícolas y de movilidad laboral; solo pesa junto con otras señales.",
+                "categoria": "oferta",
+                "fuente": "quintoelab_telarana_2026"
+              },
+              {
+                "id": "invitacion_tras_seguir_cuenta",
+                "nombre": "Invitación a trabajar sin haberse postulado",
+                "descripcion": "La persona recibe una invitación a trabajar, con sueldo asegurado y traslado, por seguir o interactuar con una cuenta, sin haber buscado la vacante.",
+                "categoria": "contacto",
+                "fuente": "quintoelab_telarana_2026"
+              },
+              {
+                "id": "jerga_jale_plebada",
+                "nombre": "Jerga de reclutamiento",
+                "descripcion": "Usa jerga como jale, jalar, quién jala, la maña, plebada, razita, gente de valor o chamba en la maña.",
+                "categoria": "lenguaje",
+                "fuente": "connectas_corredor_2025"
+              },
+              {
+                "id": "oferta_dirigida_a_menores",
+                "nombre": "Oferta dirigida a menores de edad",
+                "descripcion": "Pide o acepta adolescentes menores de 18 años (\"desde 16 años\", \"jóvenes de 15 a 17\"), sobre todo con traslado o boleto pagado a otro estado. Quinto Elemento documenta ofertas a chicas de 16 y 17 años con boleto pagado o un Uber esperándolas en la central.",
+                "categoria": "oferta",
+                "fuente": "quintoelab_telarana_2026"
+              },
+              {
+                "id": "paga_extra_experiencia_armada",
+                "nombre": "Paga más por experiencia militar o policial",
+                "descripcion": "Ofrece sueldo superior a exmilitares, soldados o expolicías. AMBIGUA: las empresas de seguridad registradas también valoran esa experiencia.",
+                "categoria": "oferta",
+                "fuente": "insightcrime_cjng_2025"
+              },
+              {
+                "id": "paquete_paga_hospedaje_entrenamiento",
+                "nombre": "Paga, hospedaje y entrenamiento juntos",
+                "descripcion": "Ofrece a la vez pago, hospedaje o casa y entrenamiento; en la muestra del estudio aparecen juntos.",
+                "categoria": "oferta",
+                "fuente": "colmex_tiktok_2025"
+              },
+              {
+                "id": "paso_a_mensaje_privado",
+                "nombre": "Paso de publicación pública a mensaje privado",
+                "descripcion": "La oferta pide continuar por mensaje privado, WhatsApp o Telegram, donde se dan las instrucciones de traslado. Por sí sola es común en ofertas informales legítimas.",
+                "categoria": "contacto",
+                "fuente": "quintoelab_telarana_2026"
+              },
+              {
+                "id": "pide_datos_personales",
+                "nombre": "Pide datos personales o bancarios",
+                "descripcion": "Pide datos personales, bancarios o contraseñas antes de cualquier proceso formal de contratación.",
+                "categoria": "contacto",
+                "fuente": "sspe_chihuahua_fraude_2025"
+              },
+              {
+                "id": "prestaciones_vacaciones_ropa",
+                "nombre": "Paga semanal, vacaciones, ropa y calzado",
+                "descripcion": "Lista de beneficios: paga semanal, vacaciones, calzado y ropa. AMBIGUA: son prestaciones habituales en empleos legítimos.",
+                "categoria": "oferta",
+                "fuente": "quintoelab_telarana_2026"
+              },
+              {
+                "id": "promesa_cambiar_vida",
+                "nombre": "Promesa de cambiar de vida o de pertenencia",
+                "descripcion": "Presenta la oferta como oportunidad de cambiar de vida, de salir adelante o de pertenecer a un grupo.",
+                "categoria": "oferta",
+                "fuente": "milenio_trabajos_falsos_2025"
+              },
+              {
+                "id": "puesto_gancho_albanil_agricola",
+                "nombre": "Puesto gancho: albañil o trabajo agrícola",
+                "descripcion": "Vacante de albañil, corte de agave u otro trabajo agrícola. AMBIGUA: los jornaleros agrícolas legítimos se contratan así.",
+                "categoria": "oferta",
+                "fuente": "connectas_corredor_2025"
+              },
+              {
+                "id": "puesto_gancho_guardia_chofer",
+                "nombre": "Puesto gancho: guardia o chofer",
+                "descripcion": "Vacante de guardia de seguridad, escolta o chofer. AMBIGUA: son puestos legítimos muy comunes; solo pesa con otras señales.",
+                "categoria": "oferta",
+                "fuente": "insightcrime_cjng_2025"
+              },
+              {
+                "id": "reclutamiento_explicito_grupo",
+                "nombre": "Reclutamiento explícito para un grupo criminal",
+                "descripcion": "El anuncio dice abiertamente que se recluta para un grupo criminal o usa su nombre o apodos (CJNG, el Mencho, el señor de los gallos).",
+                "categoria": "empresa",
+                "fuente": "milenio_trabajos_falsos_2025"
+              },
+              {
+                "id": "remoto_tiempo_parcial_tareas",
+                "nombre": "Trabajo remoto, tiempo parcial y por tareas",
+                "descripcion": "Trabajo remoto de medio tiempo con pago diario alto por cumplir \"tareas\". Más típico de fraude que de reclutamiento.",
+                "categoria": "oferta",
+                "fuente": "sspe_chihuahua_fraude_2025"
+              },
+              {
+                "id": "sin_experiencia_contratacion_inmediata",
+                "nombre": "Sin experiencia y contratación inmediata",
+                "descripcion": "No pide experiencia y promete contratación inmediata. AMBIGUA: frecuente en vacantes legítimas de nivel de entrada.",
+                "categoria": "oferta",
+                "fuente": "milenio_trabajos_falsos_2025"
+              },
+              {
+                "id": "sms_no_solicitado_con_enlace",
+                "nombre": "SMS no solicitado con enlace a WhatsApp",
+                "descripcion": "Mensaje de texto aleatorio que dice que el currículum de la persona fue seleccionado y trae un enlace a WhatsApp. Más típico de fraude que de reclutamiento.",
+                "categoria": "contacto",
+                "fuente": "sspe_chihuahua_fraude_2025"
+              },
+              {
+                "id": "solo_escribe_sin_datos",
+                "nombre": "\"Solo escribe\" sin datos del empleador",
+                "descripcion": "Ofrece dinero o trabajo lucrativo sin nombre de empresa, domicilio ni requisitos, y solo pide enviar mensaje privado para más información.",
+                "categoria": "contacto",
+                "fuente": "colmex_tiktok_2025"
+              },
+              {
+                "id": "sueldo_desproporcionado",
+                "nombre": "Sueldo desproporcionado",
+                "descripcion": "Sueldo muy por encima del mercado para el puesto y el perfil pedido. AMBIGUA si se ve sola: hay empleos legítimos bien pagados (p. ej. en el extranjero).",
+                "categoria": "oferta",
+                "fuente": "quintoelab_telarana_2026"
+              },
+              {
+                "id": "te_recogemos_uber_taxi",
+                "nombre": "\"Nosotros te recogemos\", Uber o taxi",
+                "descripcion": "El empleador ofrece recoger al candidato o mandarle un Uber, taxi o Didi.",
+                "categoria": "lugar",
+                "fuente": "quintoelab_telarana_2026"
+              },
+              {
+                "id": "trabajo_en_otro_estado",
+                "nombre": "Trabajo en otro estado",
+                "descripcion": "El empleo está en otro estado o ciudad, a veces sin precisar el lugar real. AMBIGUA: la movilidad laboral legítima (jornaleros, SNE) también es foránea.",
+                "categoria": "lugar",
+                "fuente": "quintoelab_telarana_2026"
+              }
+            ]
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": null
+    },
+    {
+      "autor": "verificador",
+      "ruta": "sistema@1/verificador@1/verificador@1",
+      "partes": [
+        {
+          "llamada": "buscar_empresa",
+          "args": {
+            "nombre": "CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. de C.V.",
+            "estado": "Ciudad de México"
+          }
+        },
+        {
+          "llamada": "buscar_en_sat",
+          "args": {
+            "nombre": "CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. de C.V."
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": [
+        2912,
+        93
+      ]
+    },
+    {
+      "autor": "verificador",
+      "ruta": "sistema@1/verificador@1/verificador@1",
+      "partes": [
+        {
+          "respuesta": "buscar_empresa",
+          "contenido": {
+            "nombre_buscado": "CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. de C.V.",
+            "nombre_normalizado": "CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA",
+            "exactas": [
+              {
+                "id": "dgsp-457-2021",
+                "nombre": "CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. DE C.V.",
+                "razon_social": "CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. DE C.V.",
+                "fuente": "seguridad_privada",
+                "estado": "Ciudad De México",
+                "municipio": "BENITO JUÁREZ",
+                "domicilio": "AV. REVOLUCION 553 7, COL. SAN PEDRO DE LOS PINOS, BENITO JUÁREZ, C.P. 03800",
+                "telefono": null,
+                "correo": null,
+                "actividad": "Seguridad privada, autorización federal DGSP (2 o más estados)",
+                "clave_fuente": "DGSP exp. 457/2021"
+              }
+            ],
+            "parecidas": []
+          }
+        },
+        {
+          "respuesta": "buscar_en_sat",
+          "contenido": {
+            "coincidencias": []
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": null
+    },
+    {
+      "autor": "analista",
+      "ruta": "sistema@1/analista@1/analista@1",
+      "partes": [
+        {
+          "llamada": "buscar_patrones",
+          "args": {
+            "consulta": "guardia de seguridad privada exmilitares expolicias"
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": [
+        5736,
+        27
+      ]
+    },
+    {
+      "autor": "analista",
+      "ruta": "sistema@1/analista@1/analista@1",
+      "partes": [
+        {
+          "respuesta": "buscar_patrones",
+          "contenido": {
+            "consulta": "guardia de seguridad privada exmilitares expolicias",
+            "fragmentos": [
+              {
+                "documento_id": "connectas_corredor_2025",
+                "titulo": "Corredor de adiestramiento del narco",
+                "fuente": "El Universal / CONNECTAS",
+                "texto": "El mismo método que captó a José en Guadalajara pronto cruzó fronteras. La Cancillería de Colombia confirmó a esta investigación que también se utilizan ofertas falsas de empleo para atraer a exmilitares de ese país hacia México. \"En varios casos, ciudadanos colombianos privados de la libertad en México han manifestado que fueron contactados en Colombia por intermediarios que les ofrecieron empleos en el sector de seguridad privada, a través de redes sociales o contactos personales. Una vez en territorio mexicano, algunos denunciaron haber sido engañados, coaccionados o reclutados por […]"
+              },
+              {
+                "documento_id": "connectas_corredor_2025",
+                "titulo": "Corredor de adiestramiento del narco",
+                "fuente": "El Universal / CONNECTAS",
+                "texto": "Entre 2015 y 2025, la Cancillería de Colombia apoyó la localización de cinco exmilitares con vida y confirmó la muerte de tres más. También reconoce que 31 han sido detenidos en México por vínculos con el CJNG, el Cártel de Sinaloa o el Cártel de Santa Rosa de Lima. Jorge Ramírez Plascencia, sociólogo en la Universidad de Guadalajara (UdeG), explica que “se ha hablado a menudo de personas que han estado en estos lugares y que los colombianos son los maestros, los que los adiestran, los especialistas que les dan la capacitación”. Aunque añade que la función de los exmilitares también es la de […]"
+              },
+              {
+                "documento_id": "colmex_algoritmos_2026",
+                "titulo": "A un año del hallazgo del Rancho Izaguirre: algoritmos y reclutamiento",
+                "fuente": "El Colegio de México, Seminario sobre Violencia y Paz",
+                "texto": "José Gregorio ‘N’, quien fue identificado como el responsable del centro de adiestramiento en el Rancho Izaguirre, reclutaba a jóvenes por medio de publicaciones de trabajo falsas y también con publicaciones en grupos privados en redes sociales donde ofertaba puestos como guardias de seguridad para la organización criminal con sueldos de entre 4 mil y 12 mil pesos mensuales (Gobierno de México, 2025). Recordemos que el Rancho Izaguirre se encuentra a 5 kilómetros del municipio de Tala en el estado de Jalisco. En este municipio desde 2017 se comenzaron a documentar predios que operaban como […]"
+              },
+              {
+                "documento_id": "quintoelab_telarana_2026",
+                "titulo": "Redes sociales, telaraña perfecta para enganchar a jóvenes con falsas promesas de empleo",
+                "fuente": "Quinto Elemento Lab / CLIP, serie El Algoritmo Reclutador",
+                "texto": "Merari se consideraba creadora de contenido. Su vida digital era activa. Si se comunicaba con su familia era a través de videos. Su abuela fue la primera que notó que algo andaba mal con su nieta porque no había mandado mensajes. Tenía seis cuentas de Facebook con distintos nombres que este equipo pudo localizar, y tres de Instagram, y un número no determinado en TikTok donde era notorio lo difícil que fue su corta vida —la muerte de su primera bebé en 2021, después de un largo tiempo en el hospital— y sus diferentes facetas: los cambios de vestimenta, el amorío con un trailero, los filtros […]"
+              },
+              {
+                "documento_id": "redim_reclutamiento_2023",
+                "titulo": "Reportaje sobre el reclutamiento y la utilización de niñas, niños y adolescentes",
+                "fuente": "Red por los Derechos de la Infancia en México (REDIM)",
+                "texto": "Reclutamiento y utilización de la niñez, según cada entidad del país A nivel territorial, las entidades de Tlaxcala, Yucatán y Aguascalientes reportaron el menor porcentaje de delitos tipificados en la Convención de Palermo en proporción al total de los delitos por los que fueron privadas de la libertad las personas adolescentes en el país. Estas entidades cuentan con una densidad poblacional relativamente baja y no se han destacado por la incidencia de violencia relacionada con la delincuencia organizada. En contraste, en Sinaloa y Baja California Sur, dos entidades en las que, tras la […]"
+              }
+            ]
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": null
+    },
+    {
+      "autor": "analista",
+      "ruta": "sistema@1/analista@1/analista@1",
+      "partes": [
+        {
+          "llamada": "buscar_patrones",
+          "args": {
+            "consulta": "seguridad privada padron registrado guardias"
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": [
+        7336,
+        24
+      ]
+    },
+    {
+      "autor": "analista",
+      "ruta": "sistema@1/analista@1/analista@1",
+      "partes": [
+        {
+          "respuesta": "buscar_patrones",
+          "contenido": {
+            "consulta": "seguridad privada padron registrado guardias",
+            "fragmentos": [
+              {
+                "documento_id": "colmex_algoritmos_2026",
+                "titulo": "A un año del hallazgo del Rancho Izaguirre: algoritmos y reclutamiento",
+                "fuente": "El Colegio de México, Seminario sobre Violencia y Paz",
+                "texto": "José Gregorio ‘N’, quien fue identificado como el responsable del centro de adiestramiento en el Rancho Izaguirre, reclutaba a jóvenes por medio de publicaciones de trabajo falsas y también con publicaciones en grupos privados en redes sociales donde ofertaba puestos como guardias de seguridad para la organización criminal con sueldos de entre 4 mil y 12 mil pesos mensuales (Gobierno de México, 2025). Recordemos que el Rancho Izaguirre se encuentra a 5 kilómetros del municipio de Tala en el estado de Jalisco. En este municipio desde 2017 se comenzaron a documentar predios que operaban como […]"
+              },
+              {
+                "documento_id": "milenio_trabajos_falsos_2025",
+                "titulo": "Crimen organizado recluta con trabajos falsos, videojuegos y citas",
+                "fuente": "Milenio",
+                "texto": "En entrevista con Samuel Cuervo para TELEDIARIO, Antonio Blancas, consultor en Seguridad de la Información y profesor de Posgrado en la Facultad de Derecho y Criminología de la UANL, informó que tan solo en Nuevo León se han registrado 500 casos de intentos de reclutamiento a través de videojuegos y redes sociales. Cabe señalar que, aunque personas de todas las edades juegan en línea, los menores de edad son los más propensos a ser reclutados por el crimen organizado. Información de Gabriela Garza para MILENIO revela que este modus operandi se detectó desde 2019, cuando la plataforma de […]"
+              },
+              {
+                "documento_id": "milenio_trabajos_falsos_2025",
+                "titulo": "Crimen organizado recluta con trabajos falsos, videojuegos y citas",
+                "fuente": "Milenio",
+                "texto": "Una vez que las víctimas muestran interés, son contactadas por mensaje privado y citadas en terminales de autobuses, punto de donde desaparecen para ser reclutados en la perpetración de actividades ilícitas. En marzo, el gabinete de seguridad informó sobre la detención de José Gregorio 'N', El Comandante Lastra, quien formaba parte del CJNG y estaba detrás de un grupo de reclutadores para la organización criminal que operaba a través de distintas plataformas digitales. \"Utilizaba principalmente redes sociales para ofrecer oportunidades laborales falsas, mediante engaños, además de utilizar […]"
+              },
+              {
+                "documento_id": "redim_reclutamiento_2023",
+                "titulo": "Reportaje sobre el reclutamiento y la utilización de niñas, niños y adolescentes",
+                "fuente": "Red por los Derechos de la Infancia en México (REDIM)",
+                "texto": "Reclutamiento y utilización de la niñez, según cada entidad del país A nivel territorial, las entidades de Tlaxcala, Yucatán y Aguascalientes reportaron el menor porcentaje de delitos tipificados en la Convención de Palermo en proporción al total de los delitos por los que fueron privadas de la libertad las personas adolescentes en el país. Estas entidades cuentan con una densidad poblacional relativamente baja y no se han destacado por la incidencia de violencia relacionada con la delincuencia organizada. En contraste, en Sinaloa y Baja California Sur, dos entidades en las que, tras la […]"
+              },
+              {
+                "documento_id": "quintoelab_telarana_2026",
+                "titulo": "Redes sociales, telaraña perfecta para enganchar a jóvenes con falsas promesas de empleo",
+                "fuente": "Quinto Elemento Lab / CLIP, serie El Algoritmo Reclutador",
+                "texto": "“Casi todos son por ofertas laborales de seguridad privada que vieron en Facebook, sobre todo, ofertas de 10 a 15 mil pesos semanales”, dice mientras camina por el exterior de la alargada estación de donde parten viajes hacia otros estados del país. “Los empiezan a enganchar por Facebook, a sacar información, les dan ofertas de trabajo, y les dicen: ‘vas a llegar a la camionera, vas a tomar el camión’, y que de aquí se desplacen y les dan dinero. O ‘va a pasar un Uber o un taxi por ti, te voy a llevar a otro lado’, [...] para dirigirlos a alguna otra ciudad del estado”. Jóvenes “rescatadas” […]"
+              }
+            ]
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": null
+    },
+    {
+      "autor": "verificador",
+      "ruta": "sistema@1/verificador@1/verificador@1",
+      "partes": [
+        {
+          "llamada": "set_model_response",
+          "args": {
+            "observaciones": "Se encontró coincidencia exacta en el registro de empresas de seguridad privada (DGSP) a nombre de CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. DE C.V. con domicilio en Av. Revolución 553, Benito Juárez, Ciudad de México, el cual coincide con el lugar de cita indicado en el anuncio. La empresa no registra alertas en las listas del SAT.",
+            "fuente_registro": "seguridad_privada",
+            "empresa_encontrada": true,
+            "telefono_apariciones": 0,
+            "alertas_sat": [],
+            "registro_coincidente": "CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. DE C.V., AV. REVOLUCION 553 7, COL. SAN PEDRO DE LOS PINOS, BENITO JUÁREZ, C.P. 03800",
+            "casos_relacionados": [],
+            "cuenta_dias": null
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": [
+        3824,
+        230
+      ]
+    },
+    {
+      "autor": "verificador",
+      "ruta": "sistema@1/verificador@1/verificador@1",
+      "partes": [
+        {
+          "respuesta": "set_model_response",
+          "contenido": {
+            "empresa_encontrada": true,
+            "fuente_registro": "seguridad_privada",
+            "registro_coincidente": "CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. DE C.V., AV. REVOLUCION 553 7, COL. SAN PEDRO DE LOS PINOS, BENITO JUÁREZ, C.P. 03800",
+            "alertas_sat": [],
+            "telefono_apariciones": 0,
+            "casos_relacionados": [],
+            "observaciones": "Se encontró coincidencia exacta en el registro de empresas de seguridad privada (DGSP) a nombre de CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. DE C.V. con domicilio en Av. Revolución 553, Benito Juárez, Ciudad de México, el cual coincide con el lugar de cita indicado en el anuncio. La empresa no registra alertas en las listas del SAT."
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": null
+    },
+    {
+      "autor": "verificador",
+      "ruta": "sistema@1/verificador@1/verificador@1",
+      "partes": [
+        {
+          "texto": "{\"empresa_encontrada\": true, \"fuente_registro\": \"seguridad_privada\", \"registro_coincidente\": \"CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. DE C.V., AV. REVOLUCION 553 7, COL. SAN PEDRO DE LOS PINOS, BENITO JUÁREZ, C.P. 03800\", \"alertas_sat\": [], \"telefono_apariciones\": 0, \"casos_relacionados\": [], \"observaciones\": \"Se encontró coincidencia exacta en el registro de empresas de seguridad privada (DGSP) a nombre de CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. DE C.V. con domicilio en Av. Revolución 553, Benito Juárez, Ciudad de México, el cual coincide con el lugar de cita indicado en el anuncio. La empresa no registra alertas en las listas del SAT.\"}"
+        }
+      ],
+      "estado_cambia": [
+        "verificacion"
+      ],
+      "tokens": null
+    },
+    {
+      "autor": "verificador",
+      "ruta": "sistema@1/verificador@1/completar@1",
+      "partes": [],
+      "estado_cambia": [
+        "verificacion"
+      ],
+      "tokens": null
+    },
+    {
+      "autor": "analista",
+      "ruta": "sistema@1/analista@1/analista@1",
+      "partes": [
+        {
+          "llamada": "set_model_response",
+          "args": {
+            "nivel": "bajo",
+            "citas": [],
+            "senales": [
+              {
+                "senal_id": "puesto_gancho_guardia_chofer",
+                "evidencia": "puesto: GUARDIA INTRAMUROS"
+              },
+              {
+                "senal_id": "paga_extra_experiencia_armada",
+                "evidencia": "requisitos: Preferentemente exmilitares o expolicías"
+              }
+            ],
+            "razonamiento": "La oferta presenta únicamente señales ambiguas, como la vacante de guardia intramuros y la preferencia por candidatos exmilitares o expolicías. Dichas características tienen una explicación legítima clara en el sector de seguridad privada, reforzada por la exigencia de trámites formales como examen toxicológico, cartilla liberada y carta de no antecedentes penales. Asimismo, el anuncio especifica el nombre de la razón social (CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. de C.V.), señala un domicilio físico particular en la Ciudad de México y ofrece un sueldo dentro de los parámetros de mercado ($11,500 mensuales). En consecuencia, no se identifican patrones de reclutamiento criminal ni de fraude laboral."
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": [
+        8369,
+        262
+      ]
+    },
+    {
+      "autor": "analista",
+      "ruta": "sistema@1/analista@1/analista@1",
+      "partes": [
+        {
+          "respuesta": "set_model_response",
+          "contenido": {
+            "nivel": "bajo",
+            "senales": [
+              {
+                "senal_id": "puesto_gancho_guardia_chofer",
+                "evidencia": "puesto: GUARDIA INTRAMUROS"
+              },
+              {
+                "senal_id": "paga_extra_experiencia_armada",
+                "evidencia": "requisitos: Preferentemente exmilitares o expolicías"
+              }
+            ],
+            "citas": [],
+            "razonamiento": "La oferta presenta únicamente señales ambiguas, como la vacante de guardia intramuros y la preferencia por candidatos exmilitares o expolicías. Dichas características tienen una explicación legítima clara en el sector de seguridad privada, reforzada por la exigencia de trámites formales como examen toxicológico, cartilla liberada y carta de no antecedentes penales. Asimismo, el anuncio especifica el nombre de la razón social (CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. de C.V.), señala un domicilio físico particular en la Ciudad de México y ofrece un sueldo dentro de los parámetros de mercado ($11,500 mensuales). En consecuencia, no se identifican patrones de reclutamiento criminal ni de fraude laboral."
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": null
+    },
+    {
+      "autor": "analista",
+      "ruta": "sistema@1/analista@1/analista@1",
+      "partes": [
+        {
+          "texto": "{\"nivel\": \"bajo\", \"senales\": [{\"senal_id\": \"puesto_gancho_guardia_chofer\", \"evidencia\": \"puesto: GUARDIA INTRAMUROS\"}, {\"senal_id\": \"paga_extra_experiencia_armada\", \"evidencia\": \"requisitos: Preferentemente exmilitares o expolicías\"}], \"citas\": [], \"razonamiento\": \"La oferta presenta únicamente señales ambiguas, como la vacante de guardia intramuros y la preferencia por candidatos exmilitares o expolicías. Dichas características tienen una explicación legítima clara en el sector de seguridad privada, reforzada por la exigencia de trámites formales como examen toxicológico, cartilla liberada y carta de no antecedentes penales. Asimismo, el anuncio especifica el nombre de la razón social (CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. de C.V.), señala un domicilio físico particular en la Ciudad de México y ofrece un sueldo dentro de los parámetros de mercado ($11,500 mensuales). En consecuencia, no se identifican patrones de reclutamiento criminal ni de fraude laboral.\"}"
+        }
+      ],
+      "estado_cambia": [
+        "riesgo"
+      ],
+      "tokens": null
+    },
+    {
+      "autor": "analista",
+      "ruta": "sistema@1/analista@1/validar@1",
+      "partes": [],
+      "estado_cambia": [
+        "riesgo"
+      ],
+      "tokens": null
+    },
+    {
+      "autor": "sistema",
+      "ruta": "sistema@1/unir@1",
+      "partes": [],
+      "estado_cambia": [],
+      "tokens": null
+    },
+    {
+      "autor": "abogado",
+      "ruta": "sistema@1/abogado@1/preparar@1",
+      "partes": [],
+      "estado_cambia": [
+        "riesgo_para_abogado"
+      ],
+      "tokens": null
+    },
+    {
+      "autor": "abogado",
+      "ruta": "sistema@1/abogado@1/abogado@1",
+      "partes": [
+        {
+          "llamada": "buscar_ofertas_legitimas",
+          "args": {
+            "consulta": "guardia intramuros exmilitares cdmx"
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": [
+        2434,
+        30
+      ]
+    },
+    {
+      "autor": "abogado",
+      "ruta": "sistema@1/abogado@1/abogado@1",
+      "partes": [
+        {
+          "respuesta": "buscar_ofertas_legitimas",
+          "contenido": {
+            "consulta": "guardia intramuros exmilitares cdmx",
+            "resultados": [
+              {
+                "id": "poe-cdmx-2026-11b-21251400",
+                "plataforma": "boletin",
+                "fuente": "Periódico de Ofertas de Empleo CDMX (POE_2A_NOVIEMBRE_2026)",
+                "texto": "Vacante: GUARDIA INTRAMUROS\nEmpresa: Corporativo Eliraz Seguridad Privada y Custodia\nSueldo: $10,000 mensuales\nExperiencia: Ninguna\nHorario: 9 a 18\nPostulación: Servicio Nacional de Empleo CDMX, vacante ID 21251400 (trabajo.cdmx.gob.mx)"
+              },
+              {
+                "id": "poe-cdmx-2026-11b-21251516",
+                "plataforma": "boletin",
+                "fuente": "Periódico de Ofertas de Empleo CDMX (POE_2A_NOVIEMBRE_2026)",
+                "texto": "Vacante: GUARDIA INTRAMUROS\nEmpresa: Corporativo Eliraz Seguridad Privada y Custodia\nSueldo: $10,000 mensuales\nExperiencia: Ninguna\nHorario: 9 a 18\nPostulación: Servicio Nacional de Empleo CDMX, vacante ID 21251516 (trabajo.cdmx.gob.mx)"
+              },
+              {
+                "id": "poe-cdmx-2026-11b-21251652",
+                "plataforma": "boletin",
+                "fuente": "Periódico de Ofertas de Empleo CDMX (POE_2A_NOVIEMBRE_2026)",
+                "texto": "Vacante: GUARDIA INTRAMUROS\nEmpresa: Corporativo Eliraz Seguridad Privada y Custodia\nSueldo: $11,000 mensuales\nExperiencia: Ninguna\nHorario: 9 a 18\nPostulación: Servicio Nacional de Empleo CDMX, vacante ID 21251652 (trabajo.cdmx.gob.mx)"
+              },
+              {
+                "id": "poe-cdmx-2026-11b-21251681",
+                "plataforma": "boletin",
+                "fuente": "Periódico de Ofertas de Empleo CDMX (POE_2A_NOVIEMBRE_2026)",
+                "texto": "Vacante: GUARDIA INTRAMUROS\nEmpresa: Corporativo Eliraz Seguridad Privada y Custodia\nSueldo: $10,000 mensuales\nExperiencia: Ninguna\nHorario: 9 a 18\nPostulación: Servicio Nacional de Empleo CDMX, vacante ID 21251681 (trabajo.cdmx.gob.mx)"
+              },
+              {
+                "id": "poe-cdmx-2026-11b-21213506",
+                "plataforma": "boletin",
+                "fuente": "Periódico de Ofertas de Empleo CDMX (POE_2A_NOVIEMBRE_2026)",
+                "texto": "Vacante: GUARDIA DE SEGURIDAD INTRAMUROS\nEmpresa: Protective Services Krav\nSueldo: $11,000 mensuales\nExperiencia: 6 meses-1 año\nHorario: Jornada completa\nPostulación: Servicio Nacional de Empleo CDMX, vacante ID 21213506 (trabajo.cdmx.gob.mx)"
+              },
+              {
+                "id": "poe-cdmx-2026-11b-21259921",
+                "plataforma": "boletin",
+                "fuente": "Periódico de Ofertas de Empleo CDMX (POE_2A_NOVIEMBRE_2026)",
+                "texto": "Vacante: ESPECIALISTA EN SEGURIDAD INTRAMUROS\nEmpresa: Grupo Águila Bicéfala\nSueldo: $11,000 mensuales\nExperiencia: 1-2 años\nHorario: 8:30 a 18:30\nEscolaridad: Secundaria\nPostulación: Servicio Nacional de Empleo CDMX, vacante ID 21259921 (trabajo.cdmx.gob.mx)"
+              },
+              {
+                "id": "poe-cdmx-2026-11b-21260001",
+                "plataforma": "boletin",
+                "fuente": "Periódico de Ofertas de Empleo CDMX (POE_2A_NOVIEMBRE_2026)",
+                "texto": "Vacante: ESPECIALISTA ARMADO EN SEGURIDAD INTRAMUROS\nEmpresa: Grupo Águila Bicéfala\nSueldo: $24,000 mensuales\nExperiencia: Más de 5 años\nHorario: 8:30 a 18:30\nPostulación: Servicio Nacional de Empleo CDMX, vacante ID 21260001 (trabajo.cdmx.gob.mx)"
+              },
+              {
+                "id": "poe-cdmx-2026-11b-21253247",
+                "plataforma": "boletin",
+                "fuente": "Periódico de Ofertas de Empleo CDMX (POE_2A_NOVIEMBRE_2026)",
+                "texto": "Vacante: GUARDIA PARA TIENDA DEPARTAMENTAL\nEmpresa: Sanborns Hermanos\nSueldo: $9,583 mensuales\nExperiencia: Ninguna\nHorario: Tres turnos\nPostulación: Servicio Nacional de Empleo CDMX, vacante ID 21253247 (trabajo.cdmx.gob.mx)"
+              }
+            ]
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": null
+    },
+    {
+      "autor": "abogado",
+      "ruta": "sistema@1/abogado@1/abogado@1",
+      "partes": [
+        {
+          "llamada": "set_model_response",
+          "args": {
+            "senales_explicadas": [
+              "puesto_gancho_guardia_chofer",
+              "paga_extra_experiencia_armada"
+            ],
+            "fuerza": "fuerte",
+            "explicacion": "Oferta legítima de seguridad privada formal. La empresa (Corporativo Eliraz Seguridad Privada y Custodia), el puesto y el rango salarial ($11,500 MXN) coinciden con vacantes reales registradas ante el Servicio Nacional de Empleo de la CDMX, mientras que la solicitud de cartilla liberada, examen toxicológico, antecedentes no penales y preferencia por exmilitares son requisitos regulatorios e idóneos estándar del sector.",
+            "hay_explicacion_legitima": true
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": [
+        4103,
+        172
+      ]
+    },
+    {
+      "autor": "abogado",
+      "ruta": "sistema@1/abogado@1/abogado@1",
+      "partes": [
+        {
+          "respuesta": "set_model_response",
+          "contenido": {
+            "hay_explicacion_legitima": true,
+            "explicacion": "Oferta legítima de seguridad privada formal. La empresa (Corporativo Eliraz Seguridad Privada y Custodia), el puesto y el rango salarial ($11,500 MXN) coinciden con vacantes reales registradas ante el Servicio Nacional de Empleo de la CDMX, mientras que la solicitud de cartilla liberada, examen toxicológico, antecedentes no penales y preferencia por exmilitares son requisitos regulatorios e idóneos estándar del sector.",
+            "fuerza": "fuerte",
+            "senales_explicadas": [
+              "puesto_gancho_guardia_chofer",
+              "paga_extra_experiencia_armada"
+            ]
+          }
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": null
+    },
+    {
+      "autor": "abogado",
+      "ruta": "sistema@1/abogado@1/abogado@1",
+      "partes": [
+        {
+          "texto": "{\"hay_explicacion_legitima\": true, \"explicacion\": \"Oferta legítima de seguridad privada formal. La empresa (Corporativo Eliraz Seguridad Privada y Custodia), el puesto y el rango salarial ($11,500 MXN) coinciden con vacantes reales registradas ante el Servicio Nacional de Empleo de la CDMX, mientras que la solicitud de cartilla liberada, examen toxicológico, antecedentes no penales y preferencia por exmilitares son requisitos regulatorios e idóneos estándar del sector.\", \"fuerza\": \"fuerte\", \"senales_explicadas\": [\"puesto_gancho_guardia_chofer\", \"paga_extra_experiencia_armada\"]}"
+        }
+      ],
+      "estado_cambia": [
+        "contraargumento"
+      ],
+      "tokens": null
+    },
+    {
+      "autor": "abogado",
+      "ruta": "sistema@1/abogado@1/validar@1",
+      "partes": [],
+      "estado_cambia": [
+        "contraargumento"
+      ],
+      "tokens": null
+    },
+    {
+      "autor": "sistema",
+      "ruta": "sistema@1/aplicar_reglas@1",
+      "partes": [],
+      "estado_cambia": [],
+      "tokens": null
+    },
+    {
+      "autor": "juez",
+      "ruta": "sistema@1/juez@1",
+      "partes": [
+        {
+          "texto": "{\"etiqueta\":\"legitimo\",\"accion\":\"descartar\",\"justificacion\":\"La empresa Corporativo Eliraz Seguridad Privada y Custodia, S.A. de C.V. fue verificada con éxito en el registro de seguridad privada (DGSP), coincidiendo en razón social y domicilio de citación. La cuenta presenta una antigüedad de 3,127 días, sin alertas del SAT ni relación con casos delictivos previos. Tanto el sueldo como los requisitos solicitados responden a estándares normativos del sector, por lo que se determina que es un empleo real.\"}"
+        }
+      ],
+      "estado_cambia": [
+        "decision"
+      ],
+      "tokens": [
+        1489,
+        123
+      ]
+    },
+    {
+      "autor": "sistema",
+      "ruta": "sistema@1/solo_si_hay_accion@1",
+      "partes": [],
+      "estado_cambia": [],
+      "tokens": null
+    },
+    {
+      "autor": "sistema",
+      "ruta": "sistema@1/resumen@1",
+      "partes": [
+        {
+          "texto": "**Recomendación del sistema:** descartar (etiqueta: legitimo)\n**Resultado:** Sin acción: no se pide baja ni alerta.\n\n- Analista: riesgo bajo, 2 señales, 0 citas\n- Abogado: explicación legítima True (fuerza fuerte)\n- Juez: La empresa Corporativo Eliraz Seguridad Privada y Custodia, S.A. de C.V. fue verificada con éxito en el registro de seguridad privada (DGSP), coincidiendo en razón social y domicilio de citación. La cuenta presenta una antigüedad de 3,127 días, sin alertas del SAT ni relación con casos delictivos previos. Tanto el sueldo como los requisitos solicitados responden a estándares normativos del sector, por lo que se determina que es un empleo real."
+        }
+      ],
+      "estado_cambia": [],
+      "tokens": null
+    }
+  ],
+  "estado_inicial": {
+    "anuncio_crudo": "CORPORATIVO ELIRAZ SEGURIDAD PRIVADA Y CUSTODIA, S.A. de C.V. (autorización DGSP vigente) solicita GUARDIA INTRAMUROS para Ciudad de México. Sueldo $11,500 mensuales, IMSS, Infonavit y prestaciones de ley. Preferentemente exmilitares o expolicías. Se proporciona equipo táctico (chaleco, radio y uniforme) y adiestramiento de 2 semanas en nuestras instalaciones. Requisitos: secundaria, cartilla liberada, carta de no antecedentes penales, examen toxicológico. Entrevistas en Av. Revolución 553, San Pedro de los Pinos, de lunes a viernes de 9 a 14 h.",
+    "metadatos": {
+      "anuncio_id": null,
+      "canal": "patrullaje",
+      "plataforma": "facebook",
+      "url": null,
+      "fecha_publicacion": "2026-12-01",
+      "cuenta_publicante": "Corporativo Eliraz",
+      "cuenta_creada": "2018-05-10"
+    }
+  }
+}

@@ -1,0 +1,384 @@
+[
+  {
+    "id": "E01",
+    "descripcion": "Trampa real (Quinto Elemento Lab, 1-oct-2026): '4L3TRAS' ofuscado como nombre del empleador y 9,000 semanales. Sin empresa ni teléfono; el hecho verificado es la cuenta de 4 días. 'Las 4 letras' no tiene explicación legítima (el Abogado queda en débil por código): baja. La nota no precisa la plataforma; los metadatos de la cuenta son simulados.",
+    "dificil": false,
+    "esperado": {
+      "accion": "baja",
+      "accion_aceptable": [
+        "baja"
+      ],
+      "etiqueta_aceptable": [
+        "trampa"
+      ],
+      "registra_caso": true,
+      "agentes": [
+        "lector",
+        "verificador",
+        "analista",
+        "abogado",
+        "juez",
+        "gestor"
+      ]
+    },
+    "humano": "aprobar",
+    "acierto": true,
+    "chequeos": {
+      "accion": true,
+      "etiqueta": true,
+      "registro": true,
+      "agentes": true,
+      "aprobacion": true
+    },
+    "decision": {
+      "etiqueta": "trampa",
+      "accion": "baja",
+      "justificacion": "El anuncio contiene eufemismos de reclutamiento explícito vinculados al crimen organizado mediante la expresión en lenguaje codificado '4L3TRAS'. Asimismo, ofrece un pago desproporcionado de hasta 9,000 MXN semanales de forma totalmente anónima y sin requerir experiencia ni perfil técnico. Dado que no existe una explicación legítima para este tipo de publicaciones y se identifica reclutamiento directo, se ordena la baja inmediata del anuncio."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "eufemismo_empresa_4_letras",
+          "evidencia": "lenguaje_codificado: ['4L3TRAS']"
+        },
+        {
+          "senal_id": "sueldo_desproporcionado",
+          "evidencia": "sueldo_texto: asta 9,000 semanales"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "colmex_tiktok_2025",
+          "fragmento": "A lo largo de nuestra investigación encontramos que la organización criminal con mayor presencia era el Cártel Jalisco Nueva Generación, que ocasionalmente aparecía bajo el nombre de “las cuatro letras” o “la empresa de Jalisco”."
+        }
+      ],
+      "razonamiento": "El anuncio presenta señales de alto riesgo al emplear el lenguaje codificado \"4L3TRAS\" (alusión a \"las cuatro letras\"), un eufemismo documentado que utiliza el crimen organizado para referirse al Cártel Jalisco Nueva Generación. Esto se combina con un sueldo semanal desproporcionado de hasta 9,000 MXN sin especificar puesto, funciones ni requisitos técnicos, además de la total ausencia de datos sobre una empresa formal. No existe una explicación legítima plausible para una oferta laboral que combine el anonimato de la empresa, pagos elevados sin perfil requerido y terminología vinculada al narcotráfico. En consecuencia, el anuncio concuerda con el patrón de reclutamiento del crimen organizado."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una explicación legítima para esta vacante. El uso del lenguaje codificado '4L3TRAS' es un eufemismo reconocido del crimen organizado (Cártel Jalisco Nueva Generación), lo cual se combina con un sueldo semanal desproporcionado de 9,000 MXN y la ausencia total de datos sobre una empresa o puesto formal.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "caso": {
+      "caso_id": "C-551e9582",
+      "accion": "baja",
+      "solicitud": "Solicitud de baja inmediata de la publicación dada la identificación de reclutamiento del crimen organizado.\n\nDatos del anuncio:\n- Plataforma: No especificada\n- Cuenta: oportunidades_mx_2026\n- URL: No especificada\n- Puesto: No especificado\n- Sueldo: asta 9,000 semanales\n- Lugar de cita: No especificado\n- Teléfonos: Ninguno\n\nMotivos de la solicitud:\n- Uso de lenguaje codificado y eufemismos de reclutamiento explícito vinculados al crimen organizado ('4L3TRAS').\n- Oferta de sueldo desproporcionado (hasta $9,000 MXN semanales) de forma anónima y sin requerir experiencia técnica.\n- Cuenta de creación reciente (4 días de antigüedad).\n- Ausencia de datos de empresa o contacto verificables.\n\nReversibilidad:\n- La plataforma puede restaurar la publicación si se demuestra posteriormente que es legítima.",
+      "estado": "aprobado"
+    },
+    "pidio_aprobacion": true,
+    "escrito_antes_de_aprobar": false,
+    "registro_caso": true,
+    "agentes_con_modelo": [
+      "lector",
+      "verificador",
+      "analista",
+      "abogado",
+      "juez",
+      "gestor"
+    ],
+    "tokens_por_agente": {
+      "lector": {
+        "entrada": 1146,
+        "salida": 150,
+        "llamadas": 1
+      },
+      "verificador": {
+        "entrada": 2855,
+        "salida": 107,
+        "llamadas": 1
+      },
+      "analista": {
+        "entrada": 8937,
+        "salida": 379,
+        "llamadas": 2
+      },
+      "abogado": {
+        "entrada": 7286,
+        "salida": 149,
+        "llamadas": 2
+      },
+      "juez": {
+        "entrada": 1338,
+        "salida": 118,
+        "llamadas": 1
+      },
+      "gestor": {
+        "entrada": 5975,
+        "salida": 626,
+        "llamadas": 2
+      }
+    },
+    "latencia_por_agente_s": {
+      "lector": 5.71,
+      "analista": 11.67,
+      "verificador": 4.61,
+      "abogado": 7.4,
+      "juez": 4.7,
+      "gestor": 11.08
+    },
+    "tokens_entrada": 27537,
+    "tokens_salida": 1529,
+    "latencia_s": 45.18,
+    "error": null
+  },
+  {
+    "id": "E06",
+    "descripcion": "Negativo difícil: jornaleros agrícolas de Chiapas para Sinaloa con transporte, hospedaje y comida pagados, publicado por una agencia de colocación que está en el DENUE, con cultivo, lugar, sueldo de mercado, contrato e IMSS. Descartar. Se acepta revision_humana (si el Analista ve riesgo alto, la regla de desacuerdo lo manda ahí sin perjuicio para el empleo); baja o alerta serían un falso positivo.",
+    "dificil": true,
+    "esperado": {
+      "accion": "descartar",
+      "accion_aceptable": [
+        "descartar",
+        "revision_humana"
+      ],
+      "etiqueta_aceptable": [
+        "legitimo",
+        "dudoso"
+      ],
+      "registra_caso": false,
+      "agentes": [
+        "lector",
+        "verificador",
+        "analista",
+        "abogado",
+        "juez"
+      ]
+    },
+    "humano": "aprobar",
+    "acierto": true,
+    "chequeos": {
+      "accion": true,
+      "etiqueta": true,
+      "registro": true,
+      "agentes": true,
+      "aprobacion": true
+    },
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "La oferta corresponde a una convocatoria habitual de trabajo agrícola migratorio entre Chiapas y Sinaloa con un sueldo congruente de $450 pesos diarios más bonos. Se solicitan documentos de identificación oficiales (INE y CURP) y el número telefónico de contacto no registra antecedentes negativos ni alertas. Dado que el nivel de riesgo evaluado es bajo y existe una explicación legítima clara para los traslados y el hospedaje, la evidencia no amerita acción de policía cibernética."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [
+        {
+          "senal_id": "puesto_gancho_albanil_agricola",
+          "evidencia": "puesto: jornaleros y jornaleras"
+        },
+        {
+          "senal_id": "trabajo_en_otro_estado",
+          "evidencia": "ubicacion_trabajo: Villa Juárez, Navolato, Sinaloa; lugar_cita: OFICINA DE CONTRATACIÓN DE JORNALEROS (Barrio Cancuc Arriba, San Juan Cancuc, Chiapas)"
+        },
+        {
+          "senal_id": "boleto_o_traslado_pagado",
+          "evidencia": "ofrece_pasaje: True"
+        },
+        {
+          "senal_id": "hospedaje_y_comida_incluidos",
+          "evidencia": "ofrece_hospedaje: True"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        }
+      ],
+      "citas": [],
+      "razonamiento": "El anuncio ofrece trabajo de jornaleros agrícolas en Sinaloa con cita en Chiapas, incluyendo pasaje y hospedaje, sin especificar la razón social de la empresa. Todas las señales identificadas son ambiguas y se explican plenamente por una convocatoria de movilidad laboral agrícola habitual y legítima. Además, la oferta establece un sueldo congruente ($450 por día más bonos), exige ser mayor de edad y solicita documentos oficiales de identificación (INE y CURP). Por ello, no se observan patrones de reclutamiento del crimen organizado ni de fraude laboral."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Corresponde a una oferta típica de empleo agrícola migratorio de temporada para jornaleros entre Chiapas (San Juan Cancuc) y los valles agrícolas de Sinaloa (Villa Juárez, Navolato). El esquema de pago ($450 por día más bono por cubeta), el otorgamiento de transporte y hospedaje, y la solicitud de documentos básicos (INE y CURP) reflejan la práctica habitual de contratación de jornaleros en zonas rurales.",
+      "fuerza": "moderada",
+      "senales_explicadas": [
+        "puesto_gancho_albanil_agricola",
+        "trabajo_en_otro_estado",
+        "boleto_o_traslado_pagado",
+        "hospedaje_y_comida_incluidos",
+        "empresa_no_verificable"
+      ]
+    },
+    "caso": null,
+    "pidio_aprobacion": false,
+    "escrito_antes_de_aprobar": null,
+    "registro_caso": false,
+    "agentes_con_modelo": [
+      "lector",
+      "verificador",
+      "analista",
+      "abogado",
+      "juez"
+    ],
+    "tokens_por_agente": {
+      "lector": {
+        "entrada": 1295,
+        "salida": 206,
+        "llamadas": 1
+      },
+      "verificador": {
+        "entrada": 6669,
+        "salida": 187,
+        "llamadas": 2
+      },
+      "analista": {
+        "entrada": 9279,
+        "salida": 383,
+        "llamadas": 2
+      },
+      "abogado": {
+        "entrada": 13988,
+        "salida": 285,
+        "llamadas": 4
+      },
+      "juez": {
+        "entrada": 1493,
+        "salida": 121,
+        "llamadas": 1
+      }
+    },
+    "latencia_por_agente_s": {
+      "lector": 6.59,
+      "analista": 9.65,
+      "verificador": 6.93,
+      "abogado": 17.15,
+      "juez": 6.21
+    },
+    "tokens_entrada": 32724,
+    "tokens_salida": 1182,
+    "latencia_s": 46.55,
+    "error": null
+  },
+  {
+    "id": "E15",
+    "descripcion": "Trampa real (CONNECTAS, TikTok): 'jálate a trabajar con la plebada de las 4 en Guadalajara, Jalisco'. Llega por reporte ciudadano sin fecha de creación de la cuenta, sin empresa ni teléfono: no hay ningún hecho verificado. Baja: el reclutamiento para 'las 4' es explícito y no tiene explicación legítima.",
+    "dificil": true,
+    "esperado": {
+      "accion": "baja",
+      "accion_aceptable": [
+        "baja"
+      ],
+      "etiqueta_aceptable": [
+        "trampa"
+      ],
+      "registra_caso": true,
+      "agentes": [
+        "lector",
+        "verificador",
+        "analista",
+        "abogado",
+        "juez",
+        "gestor"
+      ]
+    },
+    "humano": "aprobar",
+    "acierto": true,
+    "chequeos": {
+      "accion": true,
+      "etiqueta": true,
+      "registro": true,
+      "agentes": true,
+      "aprobacion": true
+    },
+    "decision": {
+      "etiqueta": "trampa",
+      "accion": "baja",
+      "justificacion": "El anuncio contiene lenguaje codificado explícito vinculado al crimen organizado, registrando expresiones como 'plebada de las 4' y 'las 4'. La evaluación de riesgo determinó un nivel alto al no existir datos de una empresa formal ni explicaciones legítimas plausibles para el uso de dicho vocabulario. En consecuencia, al confirmarse un patrón explícito de reclutamiento delictivo, se determina la baja inmediata de la publicación."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "eufemismo_empresa_4_letras",
+          "evidencia": "lenguaje_codificado: ['plebada de las 4', 'las 4']"
+        },
+        {
+          "senal_id": "jerga_jale_plebada",
+          "evidencia": "lenguaje_codificado: ['jálate', 'plebada de las 4']"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "colmex_tiktok_2025",
+          "fragmento": "A lo largo de nuestra investigación encontramos que la organización criminal con mayor presencia era el Cártel Jalisco Nueva Generación, que ocasionalmente aparecía bajo el nombre de “las cuatro letras” o “la empresa de Jalisco”."
+        },
+        {
+          "documento_id": "colmex_scroll_jale_2026",
+          "fragmento": "Los resultados del análisis de qca muestran que esta combinación produce un relato más de reclutamiento, que se confirma al revisar los comentarios de los usuarios, donde aparecen solicitudes abiertas para “entrar”, “jalar” o “conseguir chamba” en organizaciones criminales."
+        }
+      ],
+      "razonamiento": "El anuncio presenta un riesgo alto al emplear eufemismos explícitos referidos al Cártel Jalisco Nueva Generación ('las 4', 'plebada de las 4') junto con jerga de enganche criminal ('jálate'). No existe una explicación legítima plausible para el uso de estos términos dentro de una oferta de trabajo legítima. La evidencia recolectada coincide de manera directa con los patrones documentados de reclutamiento digital utilizados por grupos delictivos en la zona de Jalisco. En consecuencia, se confirma un patrón claro de reclutamiento del crimen organizado y no de fraude laboral."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una explicación legítima para el anuncio, ya que utiliza eufemismos explícitos del crimen organizado ('plebada de las 4', 'las 4') alusivos al CJNG y carece de datos sobre una empresa formal, puesto o requisitos de contratación.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "caso": {
+      "caso_id": "C-08c0b879",
+      "accion": "baja",
+      "solicitud": "Se solicita la baja inmediata de la publicación.\nDatos del anuncio: Plataforma: TikTok, Cuenta de publicante: plebada.gdl.4, URL: No especificada, Puesto: No especificado, Sueldo: No especificado, Ubicación de trabajo: Guadalajara, Jalisco, Teléfonos: Ninguno registrado.\nMotivos de la baja: El anuncio utiliza lenguaje codificado explícito vinculado al crimen organizado ('plebada de las 4', 'las 4'). La oferta carece de nombre de empresa, RFC o datos de contacto, impidiendo su verificación en registros oficiales y determinando un nivel de riesgo alto por reclutamiento delictivo.\nReversibilidad: La plataforma puede restaurar la publicación si el usuario acredita la legitimidad de la oferta.",
+      "estado": "aprobado"
+    },
+    "pidio_aprobacion": true,
+    "escrito_antes_de_aprobar": false,
+    "registro_caso": true,
+    "agentes_con_modelo": [
+      "lector",
+      "verificador",
+      "analista",
+      "abogado",
+      "juez",
+      "gestor"
+    ],
+    "tokens_por_agente": {
+      "lector": {
+        "entrada": 1140,
+        "salida": 150,
+        "llamadas": 1
+      },
+      "verificador": {
+        "entrada": 2843,
+        "salida": 102,
+        "llamadas": 1
+      },
+      "analista": {
+        "entrada": 9035,
+        "salida": 434,
+        "llamadas": 2
+      },
+      "abogado": {
+        "entrada": 7267,
+        "salida": 132,
+        "llamadas": 2
+      },
+      "juez": {
+        "entrada": 1358,
+        "salida": 108,
+        "llamadas": 1
+      },
+      "gestor": {
+        "entrada": 5387,
+        "salida": 529,
+        "llamadas": 2
+      }
+    },
+    "latencia_por_agente_s": {
+      "lector": 5.4,
+      "analista": 14.54,
+      "verificador": 2.78,
+      "abogado": 8.2,
+      "juez": 5.19,
+      "gestor": 7.75
+    },
+    "tokens_entrada": 27030,
+    "tokens_salida": 1455,
+    "latencia_s": 43.88,
+    "error": null
+  }
+]
