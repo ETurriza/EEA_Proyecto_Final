@@ -3,6 +3,23 @@
 Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
 Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
+## 2026-12-05 (sintéticos v2: sin atajos; Medina, a petición de Turriza)
+
+- **Problema en la v1:** una sola palabra adivinaba la etiqueta. "semanales" estaba en el 100% de las trampas y en ningún otro anuncio: la regla "dice semanal → trampa" acertaba 113/113 sin falsos positivos. También "IMSS", "CURP", "contrato" y "horario" solo salían en legítimos, y "vacaciones, ropa y calzado" solo en trampas, aunque el catálogo marca esa señal como AMBIGUA. Un sistema podía "acertar" a escala por esas palabras sin entender el anuncio.
+- **`scripts/auditar_sinteticos.py`** (nuevo): busca *cualquier* palabra que delate la etiqueta (cobertura ≥ 30% de una etiqueta y pureza ≥ 95%), sin una lista fija de palabras. `tests/test_generador.py` comprueba que detecta un atajo plantado y que `sinteticos.jsonl` no tiene ninguno.
+- **Cambios al generador** (`generador_sinteticos v2`), por realismo y no por palabra:
+  - el periodo del sueldo depende del sector del puesto (campo y obra, seguridad y transporte, oficina), igual para todas las etiquetas;
+  - los legítimos difíciles usan sueldos reales de la mitad alta de su grupo;
+  - la formalidad ya no es exclusiva: el 70% de los legítimos difíciles pide documentos e IMSS, y las trampas con empresa fachada a veces piden INE y CURP y prometen contrato e IMSS (Segmex);
+  - algunas trampas dicen turnos u horario;
+  - el 30% de las trampas son discretas: gancho, sueldo y 1 o 2 señales, como E02;
+  - en trampas entran las señales de menores de edad, anticipo para el viaje y destino en el corredor;
+  - la mitad de los dudosos trae teléfono;
+  - se descarta un texto si el LLM cambia el periodo del sueldo.
+- **Resultado:** 293 de 300 (antes 277); los 7 descartados son TikTok demasiado largos. La auditoría pasó de 8 palabras delatoras a 0. "dice semanal → trampa" ya solo atrapa 47 de 116 trampas, con 33 falsos positivos. Las señales del catálogo sin ningún anuncio bajaron de 8 a 5.
+- **Lo que no se cambió, porque son señales reales:** los montos de las trampas siguen siendo más altos (mediana de unos 7,200 pesos semanales contra 2,500), aunque ahora se traslapan con los legítimos bien pagados; "cambiar de vida", "jóvenes desde 16 años" y "te adelantamos para tu viaje" solo salen en trampas. Tampoco hay legítimos de campo, porque el Periódico casi no trae vacantes de campo: es una limitación de los datos.
+- Mismo modelo que la v1 (`gemini-3.5-flash-lite`, temperatura 1.0). La v1 se reemplazó completa. Las fichas siguen siendo reproducibles con la semilla 20261204.
+
 ## 2026-12-04 (anuncios sintéticos para medir a escala)
 
 - **`scripts/generar_sinteticos.py`** (nuevo), el generador documentado que prometía la propuesta: "un script fija las señales y un LLM redacta en registros distintos".
