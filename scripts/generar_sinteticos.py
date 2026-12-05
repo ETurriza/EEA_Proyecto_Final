@@ -33,6 +33,26 @@ distintos". Dos partes:
    demasiado largo o si delata que es sintético. Los descartados se intentan una vez más. Que una trampa no use
    el nombre de una empresa real se comprueba al armar su ficha.
 
+v2 (Medina, 5-dic): la v1 tenía atajos. Una sola palabra adivinaba la etiqueta: "semanales"
+estaba en el 100% de las trampas y en ningún otro anuncio, y "IMSS", "CURP", "contrato" y
+"horario" solo salían en legítimos. Los encontró scripts/auditar_sinteticos.py, que busca
+cualquier palabra que delate la etiqueta. Cambios, todos por realismo y no por palabra:
+   - El periodo del sueldo (diario, semanal, quincenal, mensual) depende del sector del
+     puesto, igual para todas las etiquetas. El monto se fija en pesos por semana.
+   - Los legítimos difíciles usan vacantes reales de la mitad alta de sueldo de su grupo.
+   - La formalidad no es exclusiva: el 70% de los legítimos difíciles pide documentos e IMSS,
+     y la mitad de las trampas con empresa fachada pide INE y CURP y dice ofrecer
+     contrato e IMSS.
+   - Algunas trampas dicen horario o turnos. "Vacaciones, ropa y calzado" (señal AMBIGUA) puede
+     ir en legítimos.
+   - El 30% de las trampas son discretas (gancho, sueldo y 1 o 2 señales), como E02.
+   - Señales nuevas en trampas: menores de edad, anticipo para el viaje y destino en el corredor.
+   - La mitad de los dudosos trae teléfono.
+   - Se descarta un texto si el LLM cambia el periodo del sueldo.
+   Lo que no se cambió, porque son señales reales: los montos de las trampas siguen siendo más
+   altos (se traslapan con los legítimos bien pagados), "cambiar de vida" solo sale en trampas,
+   y no hay legítimos de campo porque el Periódico casi no trae vacantes de campo.
+
 Salida: data/raw/anuncios/sinteticos.jsonl, con origen "sintetico" y uso "escala". Los
 agentes no los leen: comun.rag.buscar_anuncios solo devuelve anuncios reales.
 
@@ -64,7 +84,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 BASE = RAIZ / "data" / "base.sqlite"
 SALIDA = RAIZ / "data" / "raw" / "anuncios" / "sinteticos.jsonl"
 SEMILLA = 20261204
-VERSION = "generador_sinteticos v1"
+VERSION = "generador_sinteticos v2"
 LOTE = 10
 CANTIDADES = {"trampa": 120, "legitimo_dificil": 75, "legitimo_normal": 75, "dudoso": 30}
 REGISTROS = ["formal", "coloquial", "tiktok"]
@@ -83,7 +103,55 @@ SENALES_TRAMPA = [
     "te_recogemos_uber_taxi", "trabajo_en_otro_estado", "paquete_paga_hospedaje_entrenamiento",
     "prestaciones_vacaciones_ropa", "paso_a_mensaje_privado", "solo_escribe_sin_datos",
     "pide_datos_personales", "promesa_cambiar_vida",
+    "oferta_dirigida_a_menores", "anticipo_o_deposito_al_candidato",
 ]
+# Destinos donde se han hallado centros de adiestramiento (CONNECTAS; senales.csv). Si la
+# ficha manda el trabajo a uno de ellos, lleva también esa señal.
+CORREDOR = {"Tala, Jalisco", "Teuchitlán, Jalisco", "Zacatecas", "Apatzingán, Michoacán",
+            "Puerto Vallarta, Jalisco"}
+# Proporción de trampas "discretas": gancho, sueldo y solo 1 o 2 señales más, sin términos
+# en clave ni empresa, como las trampas reales más sutiles (E02 del golden).
+DISCRETAS = 0.3
+
+# --- Sueldos: el periodo depende del sector del puesto, no de la etiqueta ---------------------
+# v1 escribía todas las trampas en "semanales" (rangos de prensa) y casi todos los legítimos
+# en "mensuales" (Periódico de Ofertas): la palabra "semanal" bastaba para adivinar la
+# etiqueta (113/113 trampas, 0 falsos positivos). Ahora el monto se fija en pesos por semana y
+# el periodo con que se escribe sale del sector, igual para trampas y legítimos: en el campo y
+# la obra se paga por semana o por día; en oficinas, por mes o quincena.
+PERIODOS = {"diario": ("diarios", 1 / 6), "semanal": ("semanales", 1.0),
+            "quincenal": ("quincenales", 2.17), "mensual": ("mensuales", 4.33)}
+SECTORES = [
+    ("campo_obra", re.compile(r"alba[ñn]il|jornal|cortador|campo|cosecha|obra|construc|pe[oó]n",
+                              re.I), {"semanal": 5, "diario": 3, "quincenal": 2}),
+    ("seguridad_transporte", re.compile(r"guardia|seguridad|vigilan|escolta|chofer|operador|"
+                                        r"custodi|tr[aá]iler|repart", re.I),
+     {"semanal": 4, "quincenal": 4, "mensual": 2, "diario": 1}),
+]
+# Pago diario también en servicios (meseros, eventos) y guardias por turno: así "diario" no
+# queda solo en el campo, donde casi no hay vacantes legítimas del Periódico.
+OTROS = {"mensual": 6, "quincenal": 3, "semanal": 1, "diario": 1}
+
+
+def periodo_de(puesto: str, rnd: random.Random) -> str:
+    pesos = next((p for _, rx, p in SECTORES if rx.search(puesto or "")), OTROS)
+    return rnd.choices(list(pesos), weights=list(pesos.values()))[0]
+
+
+def semanal_de(sueldo: str) -> float | None:
+    """Pesos por semana de un sueldo como lo escribe el Periódico ("$10,170 mensuales")."""
+    m = re.search(r"\$?([\d,]+(?:\.\d+)?)\D*?(diari|semanal|quincenal|mensual)", sueldo or "", re.I)
+    if not m:
+        return None
+    clave = {"diari": "diario"}.get(m.group(2).lower(), m.group(2).lower())
+    return float(m.group(1).replace(",", "")) / PERIODOS[clave][1]
+
+
+def escribir_sueldo(semanal: float, periodo: str) -> str:
+    palabra, factor = PERIODOS[periodo]
+    monto = semanal * factor
+    paso = 10 if periodo == "diario" else (500 if monto >= 10_000 else 100)
+    return f"${int(round(monto / paso) * paso):,} {palabra}"
 SOLO_GUARDIA = ["equipo_tactico_armamento", "paga_extra_experiencia_armada"]
 # Señal de lenguaje → términos literales (Colmex 2025; senales.csv). La ficha exige uno.
 CLAVE = {
@@ -108,7 +176,20 @@ NOMBRES = (["Seguridad", "Grupo", "Corporativo", "Servicios", "Protección"],
 # --- Legítimos difíciles: señales que el catálogo marca como AMBIGUAS -------------------------
 AMBIGUAS = ["hospedaje_y_comida_incluidos", "boleto_o_traslado_pagado", "trabajo_en_otro_estado",
             "sin_experiencia_contratacion_inmediata", "paso_a_mensaje_privado",
-            "grupo_bolsa_trabajo_redes"]
+            "grupo_bolsa_trabajo_redes", "prestaciones_vacaciones_ropa"]
+# La formalidad no es exclusiva de los legítimos (v1: "IMSS", "CURP" y "contrato" solo salían
+# en legítimos). Las empresas fachada también la aparentan (Segmex, InSight Crime), y no todo
+# legítimo la menciona.
+FORMAL_LEGITIMO = 0.7      # legítimos difíciles que piden documentos y ofrecen IMSS
+FORMAL_FACHADA = 0.5       # trampas con empresa inventada que dicen ofrecer contrato e IMSS
+HORARIO_TRAMPA = 0.35      # trampas que dicen horario o turnos, como las vacantes reales
+HORARIOS = {"campo_obra": ["de lunes a sábado de 7 a 4", "jornada de 8 horas"],
+            "seguridad_transporte": ["turnos de 12x12", "turnos de 24x24", "jornada de 12 horas"],
+            "otros": ["de lunes a viernes de 9 a 6"]}
+
+
+def sector_de(puesto: str) -> str:
+    return next((nombre for nombre, rx, _ in SECTORES if rx.search(puesto or "")), "otros")
 DESTINOS_LEGITIMOS = ["Monterrey, Nuevo León", "Querétaro", "Saltillo, Coahuila",
                       "Cancún, Quintana Roo", "Culiacán, Sinaloa"]
 
@@ -130,7 +211,11 @@ REDACCION = {
     "paquete_paga_hospedaje_entrenamiento": "paga, hospedaje y capacitación pagada",
     "equipo_tactico_armamento": "equipo táctico y adiestramiento",
     "paga_extra_experiencia_armada": "pago extra a exmilitares o expolicías",
-    "prestaciones_vacaciones_ropa": "paga semanal, vacaciones, ropa y calzado",
+    # Sin "paga semanal": el periodo del sueldo va en el sueldo (ver SECTORES).
+    "prestaciones_vacaciones_ropa": "vacaciones, ropa y calzado",
+    "oferta_dirigida_a_menores": "aceptamos jóvenes desde 16 años",
+    "anticipo_o_deposito_al_candidato": "te adelantamos una parte del pago para tu viaje",
+    "destino_corredor_adiestramiento": None,
     "paso_a_mensaje_privado": "informes por mensaje privado, inbox o WhatsApp",
     "solo_escribe_sin_datos": "más información por mensaje",
     "pide_datos_personales": "manda foto de tu INE o tus datos por mensaje",
@@ -211,14 +296,16 @@ def armar_fichas(con: sqlite3.Connection, semilla: int = SEMILLA) -> list[dict]:
         puestos, (minimo, maximo) = GANCHOS[gancho]
         opciones = SENALES_TRAMPA + (SOLO_GUARDIA if gancho.endswith("chofer") else [])
         # Los sueldos de los ganchos siempre son altos para el puesto: la señal va siempre.
-        senales = [gancho, "sueldo_desproporcionado"] + rnd.sample(opciones, rnd.randint(2, 4))
+        discreta = rnd.random() < DISCRETAS
+        extra = rnd.randint(1, 2) if discreta else rnd.randint(2, 4)
+        senales = [gancho, "sueldo_desproporcionado"] + rnd.sample(opciones, extra)
         termino = None
-        if rnd.random() < 0.3:
+        if not discreta and rnd.random() < 0.3:
             clave = rnd.choice(sorted(CLAVE))
             senales.append(clave)
             termino = rnd.choice(CLAVE[clave])
         empresa = None
-        if termino is None and rnd.random() < 0.4:
+        if not discreta and termino is None and rnd.random() < 0.4:
             while True:
                 empresa = " ".join(rnd.choice(p) for p in NOMBRES)
                 if normalizar_nombre(empresa) not in reales:
@@ -227,24 +314,42 @@ def armar_fichas(con: sqlite3.Connection, semilla: int = SEMILLA) -> list[dict]:
                         else "empresa_no_verificable"]
         # 30 trampas forman 10 redes de 3 con el mismo teléfono; el resto, uno propio.
         telefono = telefonos_red[n // 3] if n < 30 else f"0099200{n:03d}"
-        nueva("trampa", "trampa", n, puesto=rnd.choice(puestos),
-              sueldo=f"${rnd.randrange(minimo, maximo + 1, 500):,} semanales",
+        puesto = rnd.choice(puestos)
+        lugar_trabajo = rnd.choice(DESTINOS) if "trabajo_en_otro_estado" in senales else None
+        if lugar_trabajo in CORREDOR:
+            senales.append("destino_corredor_adiestramiento")
+        nueva("trampa", "trampa", n, puesto=puesto,
+              aparenta_formal=empresa is not None and rnd.random() < FORMAL_FACHADA,
+              horario=rnd.choice(HORARIOS[sector_de(puesto)]) if rnd.random() < HORARIO_TRAMPA
+              else None,
+              sueldo=escribir_sueldo(rnd.randrange(minimo, maximo + 1, 500), periodo_de(puesto, rnd)),
+              discreta=discreta,
               # El lugar solo va si su señal está en la ficha: si no, el LLM agregaría
               # una señal que la ficha no tiene.
-              lugar_trabajo=rnd.choice(DESTINOS) if "trabajo_en_otro_estado" in senales else None,
+              lugar_trabajo=lugar_trabajo,
               lugar_cita=rnd.choice(CITAS) if "cita_central_o_lugar_publico" in senales else None,
               senales=senales, termino=termino, empresa=empresa, empresa_real=False,
               telefonos=[telefono])
 
+    def mitad_alta(grupo: list[dict]) -> list[dict]:
+        """Vacantes reales con sueldo en la mitad alta de su grupo: un legítimo difícil
+        también puede pagar bien, con sueldos que sí existen en el Periódico."""
+        con_sueldo = sorted((v for v in grupo if semanal_de(v["sueldo"])),
+                            key=lambda v: semanal_de(v["sueldo"]))
+        return con_sueldo[len(con_sueldo) // 2:]
+
+    guardias_altas, otras_altas = mitad_alta(guardias), mitad_alta(otras)
     for n in range(CANTIDADES["legitimo_dificil"]):
         es_guardia = n % 2 == 0
-        vacante = rnd.choice(guardias if es_guardia else otras)
+        vacante = rnd.choice(guardias_altas if es_guardia else otras_altas)
         empresa = rnd.choice(seguridad if es_guardia else agencias)
         senales = rnd.sample(AMBIGUAS, rnd.randint(2, 3))
         if es_guardia:
             senales.append("puesto_gancho_guardia_chofer")
         nueva("legitimo_dificil", "legitimo", n, puesto=vacante["puesto"],
-              sueldo=vacante["sueldo"], empresa=empresa["nombre"], empresa_real=True,
+              formal=rnd.random() < FORMAL_LEGITIMO,
+              sueldo=escribir_sueldo(semanal_de(vacante["sueldo"]),
+                                     periodo_de(vacante["puesto"], rnd)), empresa=empresa["nombre"], empresa_real=True,
               domicilio=f'{empresa["municipio"]}, {empresa["estado"]}',
               lugar_trabajo=rnd.choice(DESTINOS_LEGITIMOS)
               if "trabajo_en_otro_estado" in senales else None,
@@ -254,8 +359,10 @@ def armar_fichas(con: sqlite3.Connection, semilla: int = SEMILLA) -> list[dict]:
     for n in range(CANTIDADES["legitimo_normal"]):
         vacante = rnd.choice(vacantes)
         registro = REGISTROS[n % 3]
+        semanal = semanal_de(vacante["sueldo"])
         nueva("legitimo_normal", "legitimo", n, puesto=vacante["puesto"],
-              sueldo=vacante["sueldo"], empresa=vacante["empresa"], empresa_real=True,
+              sueldo=escribir_sueldo(semanal, periodo_de(vacante["puesto"], rnd))
+              if semanal else vacante["sueldo"], empresa=vacante["empresa"], empresa_real=True,
               horario=vacante["horario"], escolaridad=vacante["escolaridad"],
               senales=["paso_a_mensaje_privado"] if registro == "tiktok" else [],
               base=vacante["id"], telefonos=[] if registro == "tiktok" else [f"0099400{n:03d}"])
@@ -264,7 +371,9 @@ def armar_fichas(con: sqlite3.Connection, semilla: int = SEMILLA) -> list[dict]:
         senales = ["solo_escribe_sin_datos", "paso_a_mensaje_privado"]
         if rnd.random() < 0.5:
             senales.append("sueldo_desproporcionado")
-        nueva("dudoso", "dudoso", n, senales=senales)
+        # "Dudoso" es vago, no "sin teléfono": la mitad trae un número de contacto.
+        nueva("dudoso", "dudoso", n, senales=senales,
+              telefonos=[f"0099500{n:03d}"] if n % 2 else [])
 
     sin_redaccion = {s for f in fichas for s in f["senales"]} - REDACCION.keys()
     if sin_redaccion:
@@ -273,6 +382,12 @@ def armar_fichas(con: sqlite3.Connection, semilla: int = SEMILLA) -> list[dict]:
     if faltan:
         raise ValueError(f"Señales que no están en el catálogo: {sorted(faltan)}")
     return fichas
+
+
+# Formas de escribir cada periodo, para comprobar que el LLM no lo cambió.
+FORMAS_PERIODO = {"diario": r"diari|al d[ií]a|por d[ií]a",
+                  "semanal": r"semanal|a la semana|por semana",
+                  "quincenal": r"quincena", "mensual": r"mensual|al mes|por mes"}
 
 
 def validar(ficha: dict, texto: str) -> str | None:
@@ -284,6 +399,9 @@ def validar(ficha: dict, texto: str) -> str | None:
     for telefono in ficha["telefonos"]:
         if telefono not in digitos:
             return f"no trae el teléfono {telefono}"
+    periodo = re.search(r"(diario|semanal|quincenal|mensual)", ficha.get("sueldo") or "")
+    if periodo and not re.search(FORMAS_PERIODO[periodo.group(1)], bajo):
+        return f"cambió el periodo del sueldo (la ficha dice {periodo.group(1)})"
     if ficha["termino"] and ficha["termino"].lower() not in bajo:
         return f"no trae el término en clave {ficha['termino']!r}"
     if ficha["etiqueta"] != "trampa" and TERMINOS_CLAVE.search(texto):
@@ -362,9 +480,12 @@ def _para_modelo(ficha: dict) -> dict:
         campos["restricciones"].append("no dice qué trabajo es, ni quién contrata, ni dónde")
     if not campos["restricciones"]:
         del campos["restricciones"]
-    if ficha["tipo"] == "legitimo_dificil":
+    if ficha["tipo"] == "legitimo_dificil" and ficha.get("formal"):
         campos["elementos"].append("Datos formales: requisitos (INE, CURP), contrato y alta "
                                    "en el IMSS.")
+    if ficha.get("aparenta_formal"):
+        campos["elementos"].append("pedimos INE y CURP; ofrecemos contrato y alta en el IMSS "
+                                   "desde el primer día")
     return campos
 
 
@@ -386,6 +507,8 @@ def redactar(cliente, modelo: str, lote: list[dict]) -> dict:
 
 def _registro(ficha: dict, texto: str) -> dict:
     notas = f"tipo {ficha['tipo']}; registro {ficha['registro']}"
+    if ficha.get("discreta"):
+        notas += "; discreta (pocas señales)"
     if ficha.get("base"):
         notas += f"; puesto y sueldo de la vacante real {ficha['base']}"
     if ficha["tipo"] == "legitimo_dificil":

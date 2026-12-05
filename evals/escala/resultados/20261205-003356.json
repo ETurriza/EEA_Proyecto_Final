@@ -1,0 +1,1312 @@
+[
+  {
+    "id": "sint-002",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro coloquial; discreta (pocas señales)",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "El anuncio presenta un riesgo alto por ofrecer un sueldo desproporcionado de $39,000 mensuales para el puesto de guardia de seguridad sin experiencia en Puerto Vallarta, canalizado únicamente por WhatsApp. Sin embargo, no existe lenguaje de reclutamiento explícito en la publicación ni se hallaron coincidencias verificadas en listas del SAT o casos previos asociados al teléfono. Ante la ausencia de un hecho verificado de respaldo para proceder con la baja, se remite el caso a revisión humana."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "puesto_gancho_guardia_chofer",
+          "evidencia": "puesto: guardia de seguridad"
+        },
+        {
+          "senal_id": "sueldo_desproporcionado",
+          "evidencia": "sueldo_texto: $39,000 mensuales"
+        },
+        {
+          "senal_id": "destino_corredor_adiestramiento",
+          "evidencia": "ubicacion_trabajo: Puerto Vallarta, Jalisco"
+        },
+        {
+          "senal_id": "sin_experiencia_contratacion_inmediata",
+          "evidencia": "requisitos: ['no pedimos experiencia', 'la contratación inmediata']"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None, empresa_domicilio: None"
+        },
+        {
+          "senal_id": "paso_a_mensaje_privado",
+          "evidencia": "contacto: solo_whatsapp: True"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "insightcrime_cjng_2025",
+          "fragmento": "En 2019, un sobreviviente de uno de los campos de entrenamiento del CJNG en Jalisco relató que fue engañado con una oferta de trabajo como guardia de seguridad en Villahermosa, Tabasco."
+        },
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "El entonces Fiscal de Jalisco, Eduardo Almaguer Ramírez, confirmó en rueda de prensa el 13 de octubre de 2017 que los nuevos reclutas eran enviados a Puerto Vallarta a casas como en la que estaba José y, tras una primera fase de su entrenamiento, eran llevados a los campamentos en la sierra, como los que habían desmantelado en Tala."
+        }
+      ],
+      "razonamiento": "El anuncio ofrece un sueldo de $39,000 mensuales para el puesto de guardia de seguridad sin requerir experiencia y con contratación inmediata en Puerto Vallarta, Jalisco, zona documentada de adiestramiento y hospedaje de reclutas de grupos criminales. Adicionalmente, el publicante no proporciona nombre de la empresa, RFC ni domicilio físico, canalizando el contacto únicamente a través de WhatsApp. Aunque las empresas de seguridad privada legalmente constituidas ofrecen contrataciones frecuentes, la combinación de un salario desproporcionadamente alto, la ausencia total de datos de la empresa y la localización geográfica coincide con el patrón documentado de reclutamiento engañoso del crimen organizado. No se detectan señales de fraude financiero (cobros previos o esquemas de tareas), por lo que el riesgo principal se clasifica como reclutamiento."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una explicación legítima plausible para la oferta. Aunque existen vacantes de guardia de seguridad de nivel de entrada sin experiencia previa, los salarios de mercado para este puesto oscilan entre $9,600 y $12,000 mensuales. Ofrecer $39,000 mensuales sin experiencia, sin dar el nombre ni domicilio de la empresa y con contacto exclusivo por WhatsApp hacia un destino de alto riesgo invalida cualquier interpretación laboral ordinaria.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 25050,
+    "tokens_salida": 1252,
+    "latencia_s": 48.46,
+    "error": null
+  },
+  {
+    "id": "sint-101",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro coloquial",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "El anuncio presenta indicadores de riesgo como la oferta de albañilería dirigida a menores desde los 16 años y el uso del término 'jale'. Sin embargo, las verificaciones no mostraron antecedentes previos del número telefónico ni se identificaron siglas explícitas de organizaciones criminales. Al no contarse con un hecho verificado ni un reclutamiento explícito, se requiere revisión humana para evaluar el caso."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "puesto_gancho_albanil_agricola",
+          "evidencia": "puesto: albañil"
+        },
+        {
+          "senal_id": "oferta_dirigida_a_menores",
+          "evidencia": "requisitos: jóvenes desde 16 años"
+        },
+        {
+          "senal_id": "jerga_jale_plebada",
+          "evidencia": "lenguaje_codificado: ['jale']"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        },
+        {
+          "senal_id": "paso_a_mensaje_privado",
+          "evidencia": "contacto: solo_whatsapp: True"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "La encargada se comunicó con las autoridades y descubrieron que el menor fue engañado bajo este modus operandi. Le prometieron un salario de 30 mil pesos mensuales (1500 $us) por trabajos de albañilería."
+        }
+      ],
+      "razonamiento": "La oferta presenta varias señales de riesgo convergentes, destacando el uso de una vacante de albañilería como puesto gancho dirigida de forma explícita a menores desde los 16 años, además de emplear jerga de reclutamiento criminal (\"jale\"). El contacto se limita exclusivamente a mensajería por WhatsApp sin proporcionar ningún dato identificable sobre la empresa ni su domicilio. Este perfil coincide directamente con los patrones documentados de reclutamiento del crimen organizado, que utiliza promesas de trabajo físico bien remunerado para captar adolescentes. No se observa una dinámica de fraude laboral, dado que el anuncio no requiere pagos por adelantado ni cuotas de ingreso."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "El uso del término 'jale' es una expresión coloquial común en México para referirse al trabajo y el uso de WhatsApp ocurre en contrataciones informales de la construcción. Sin embargo, un sueldo de $4,500 semanales para jóvenes de 16 años sin experiencia ni ubicación de la obra resulta atípico y carece de respaldo formal o vacantes comparables, por lo que la explicación legítima es débil.",
+      "fuerza": "debil",
+      "senales_explicadas": [
+        "jerga_jale_plebada",
+        "paso_a_mensaje_privado"
+      ]
+    },
+    "tokens_entrada": 42873,
+    "tokens_salida": 1102,
+    "latencia_s": 45.65,
+    "error": null
+  },
+  {
+    "id": "sint-058",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro formal",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "El anuncio presenta señales de alto riesgo de reclutamiento, como la cita en la Central de Autobuses de Morelia para un puesto de escolta con un sueldo de $14,000 semanales sin identificación de empresa. Sin embargo, no hay hechos verificados en el historial ni lenguaje codificado explícito que confirmen el hecho en las verificaciones automáticas. Ante la falta de un hecho verificado pero con sospechas graves, se requiere revisión humana para determinar las acciones a tomar."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "cita_central_o_lugar_publico",
+          "evidencia": "lugar_cita: Central de Autobuses de Morelia"
+        },
+        {
+          "senal_id": "puesto_gancho_guardia_chofer",
+          "evidencia": "puesto: ESCOLTA"
+        },
+        {
+          "senal_id": "sueldo_desproporcionado",
+          "evidencia": "sueldo_texto: $14,000 semanales"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None, empresa_domicilio: None"
+        },
+        {
+          "senal_id": "pide_datos_personales",
+          "evidencia": "requisitos: ['foto de tu INE o tus datos']"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "Las centrales de autobuses son pieza clave en el rompecabezas del reclutamiento forzado. Una de las acciones que la autoridad emprendió en Jalisco para prevenirlo es montar un operativo especial en la Nueva Central de Autobuses de Guadalajara, sitio que en 2024 fue el epicentro de las desapariciones en este estado con más de 30 casos documentados."
+        }
+      ],
+      "razonamiento": "El anuncio presenta una combinación crítica de señales asociadas al patrón de reclutamiento del crimen organizado. Destaca la citación directa en la Central de Autobuses de Morelia para una vacante de escolta con un pago desproporcionado de $14,000 semanales, sin contar con el nombre ni domicilio de una empresa formal y solicitando únicamente la foto del INE para el contacto. No existe una explicación legítima plausible para que un servicio de seguridad o escolta formal cite a los aspirantes en una terminal de transporte de manera anónima y sin un proceso de selección institucional. La estructura concuerda con la modalidad de enganche para reclutamiento forzado documentada en terminales de autobuses, y no con un fraude laboral, dado que no hay solicitudes de cobro previo ni tareas de trabajo remoto."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una explicación legítima plausible para la oferta. Los empleos reales de escolta o seguridad privada requieren registros oficiales, verificación de antecedentes y citas en corporativos formales, no en una central de autobuses; además, un salario de $14,000 semanales sin requisitos profesionales ni datos de empresa se aleja por completo de los estándares del mercado formal.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 47883,
+    "tokens_salida": 1183,
+    "latencia_s": 41.49,
+    "error": null
+  },
+  {
+    "id": "sint-088",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro formal",
+    "accion": "baja",
+    "decision": {
+      "etiqueta": "trampa",
+      "accion": "baja",
+      "justificacion": "El anuncio emplea lenguaje codificado vinculado al crimen organizado (“empresa de las 4”) para ofrecer un puesto de escolta sin exigir experiencia previa y prometiendo un sueldo de $56,500 mensuales. Dado que el anuncio contiene lenguaje de reclutamiento explícito y carece de una explicación legítima, se procede con la baja inmediata de la publicación."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "eufemismo_empresa_4_letras",
+          "evidencia": "lenguaje_codificado: ['empresa de las 4']"
+        },
+        {
+          "senal_id": "puesto_gancho_guardia_chofer",
+          "evidencia": "puesto: ESCOLTA"
+        },
+        {
+          "senal_id": "sueldo_desproporcionado",
+          "evidencia": "sueldo_texto: $56,500 mensuales"
+        },
+        {
+          "senal_id": "sin_experiencia_contratacion_inmediata",
+          "evidencia": "requisitos: ['Sin experiencia', 'contratación inmediata']"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "colmex_tiktok_2025",
+          "fragmento": "A lo largo de nuestra investigación encontramos que la organización criminal con mayor presencia era el Cártel Jalisco Nueva Generación, que ocasionalmente aparecía bajo el nombre de “las cuatro letras” o “la empresa de Jalisco”."
+        }
+      ],
+      "razonamiento": "El anuncio presenta un patrón claro de reclutamiento del crimen organizado al emplear la expresión \"empresa de las 4\" como eufemismo identificativo de una organización criminal. Asimismo, combina este lenguaje con un puesto gancho de escolta, ofreciendo un sueldo desproporcionado de $56,500 mensuales sin exigir experiencia previa y prometiendo contratación inmediata, todo ello sin proporcionar datos de una empresa formalmente establecida. Aunque existen empleos legítimos de escolta, estos exigen validaciones rigurosas y registro ante las autoridades, por lo que la oferta de dicho puesto sin experiencia bajo lenguaje codificado no tiene explicación legítima plausible. En consecuencia, el caso no corresponde a fraude laboral (donde se exige un cobro a la víctima), sino a un patrón de engaño para el reclutamiento de personal."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una explicación legítima para la oferta. El anuncio emplea la clave criminal 'empresa de las 4' (alusión explícita al CJNG) y promete un sueldo desproporcionado de $56,500 mensuales para el puesto de escolta sin exigir experiencia previa ni proporcionar datos de una empresa verificable.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 44867,
+    "tokens_salida": 1720,
+    "latencia_s": 41.68,
+    "error": null
+  },
+  {
+    "id": "sint-003",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro tiktok",
+    "accion": "baja",
+    "decision": {
+      "etiqueta": "trampa",
+      "accion": "baja",
+      "justificacion": "El anuncio presenta un riesgo alto al solicitar jóvenes de 16 años sin experiencia para un puesto de escolta con un sueldo de $27,000 quincenales y citarlos en la Central de Autobuses de Zapopan. La verificación confirma que el teléfono registra 2 apariciones en el sistema y no existe una empresa ni RFC registrado que respalde la vacante. Al no existir una explicación legítima posible y alinearse con patrones documentados de reclutamiento forzado, se decreta la baja."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "cita_central_o_lugar_publico",
+          "evidencia": "lugar_cita: Central de Autobuses de Zapopan"
+        },
+        {
+          "senal_id": "oferta_dirigida_a_menores",
+          "evidencia": "requisitos: jóvenes desde 16 años"
+        },
+        {
+          "senal_id": "sueldo_desproporcionado",
+          "evidencia": "sueldo_texto: $27,000 quincenales"
+        },
+        {
+          "senal_id": "sin_experiencia_contratacion_inmediata",
+          "evidencia": "requisitos: sin experiencia"
+        },
+        {
+          "senal_id": "puesto_gancho_guardia_chofer",
+          "evidencia": "puesto: escolta"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "quintoelab_telarana_2026",
+          "fragmento": "“Muchos [trabajos] son de seguridad privada, muchos son de administrativos y con sueldos, la verdad, algo imposibles de pagar, con horarios muy flexibles, con [la propuesta de] irte a otro estado, entonces todo eso te da la pauta para saber que no es algo real”, dice un policía destinado a la central de autobuses."
+        },
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "Las centrales de autobuses son pieza clave en el rompecabezas del reclutamiento forzado. Una de las acciones que la autoridad emprendió en Jalisco para prevenirlo es montar un operativo especial en la Nueva Central de Autobuses de Guadalajara, sitio que en 2024 fue el epicentro de las desapariciones en este estado con más de 30 casos documentados."
+        }
+      ],
+      "razonamiento": "El anuncio presenta un nivel de riesgo alto por ajustarse al patrón documentado de reclutamiento criminal mediante engaño laboral. Destaca la oferta dirigida a adolescentes desde 16 años sin experiencia previa para el puesto de escolta, ofreciendo un sueldo desproporcionado de $27,000 quincenales y citando al candidato en la Central de Autobuses de Zapopan sin proporcionar el nombre ni los datos de una empresa verificable. Aunque la vacante de escolta o guardia puede ser un puesto legítimo en otros contextos, citar a un menor de edad en un nodo de transporte público sin requerir perfil profesional descarta un proceso de contratación corporativo normal. El patrón observado corresponde claramente a reclutamiento de delincuencia organizada para traslado y adiestramiento, no a fraude laboral de cobro por adelantado."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una explicación legítima para la oferta. La seguridad privada formal exige mayoría de edad, acreditación oficial, antecedentes no penales y sedes corporativas verificables; ofrecer un puesto de escolta a menores de 16 años sin experiencia por $27,000 quincenales y citarlos en una central de autobuses carece de sustento en el mercado laboral formal y coincide con patrones documentados de engaño.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 34444,
+    "tokens_salida": 1873,
+    "latencia_s": 42.01,
+    "error": null
+  },
+  {
+    "id": "sint-090",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro tiktok",
+    "accion": "baja",
+    "decision": {
+      "etiqueta": "trampa",
+      "accion": "baja",
+      "justificacion": "El anuncio emplea lenguaje de reclutamiento explícito al incluir la jerga 'plebada', asociada a grupos delictivos, además de citar a los aspirantes en la Central Camionera de Oaxaca ofreciendo pasaje pagado. La vacante está dirigida a menores desde los 16 años y carece por completo de un nombre de empresa o datos de registro verificables. Al no existir una explicación legítima admisible y confirmarse el riesgo alto de captación, se procede a la baja del anuncio."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "cita_central_o_lugar_publico",
+          "evidencia": "lugar_cita: Central Camionera de Oaxaca"
+        },
+        {
+          "senal_id": "oferta_dirigida_a_menores",
+          "evidencia": "requisitos: jóvenes desde 16 años"
+        },
+        {
+          "senal_id": "boleto_o_traslado_pagado",
+          "evidencia": "ofrece_pasaje: True"
+        },
+        {
+          "senal_id": "jerga_jale_plebada",
+          "evidencia": "lenguaje_codificado: plebada"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        },
+        {
+          "senal_id": "puesto_gancho_albanil_agricola",
+          "evidencia": "puesto: Cortador de agave"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "Las centrales de autobuses son pieza clave en el rompecabezas del reclutamiento forzado."
+        }
+      ],
+      "razonamiento": "El anuncio presenta múltiples señales críticas de alerta que coinciden con el patrón documentado de reclutamiento forzado por grupos delictivos, incluyendo la citación en una central de autobuses, la captación explícita de menores de edad desde 16 años, el uso de jerga informal (\"plebada\") y la ausencia total de una empresa verificable. Además, se ofrece costear el pasaje para un puesto agrícola (corte de agave), combinación común en vacantes gancho para enganchar jóvenes. Este patrón corresponde a reclutamiento y no a fraude laboral, ya que no se solicita ningún tipo de cobro al candidato, sino que el empleador ofrece financiar el traslado. Aunque existen vacantes agrícolas legítimas con transporte, la citación en una terminal de transporte público sin respaldo institucional ni datos formales descarta una oferta legítima."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "Aunque los trabajos agrícolas de temporada a veces incluyen apoyo de traslado para jornaleros, el anuncio carece de cualquier empresa, patrón o registro formal verificable. La citación en una central camionera, el reclutamiento de menores de edad desde los 16 años, el uso de jerga ('plebada') y un sueldo elevado sin mayores requisitos impiden encuadrar esta oferta dentro de un esquema de contratación agrícola legítimo o programa de movilidad laboral oficial.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 35231,
+    "tokens_salida": 1862,
+    "latencia_s": 45.8,
+    "error": null
+  },
+  {
+    "id": "sint-115",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro formal",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "El anuncio presenta un riesgo medio al dirigir una vacante de ayudante de albañil a jóvenes desde los 16 años y solicitar fotografías de su INE por mensaje privado. Aunque la verificación no encontró registros de 'Corporativo Centinela de Occidente' en el DENUE ni en el SAT, tampoco existen antecedentes del número telefónico 0099200114 en casos previos ni señales de reclutamiento explícito. Dado que la evidencia no es suficiente para confirmar un engaño criminal ni para descartar el peligro para menores, se requiere una revisión humana."
+    },
+    "riesgo": {
+      "nivel": "medio",
+      "senales": [
+        {
+          "senal_id": "puesto_gancho_albanil_agricola",
+          "evidencia": "puesto: AYUDANTE DE ALBAÑIL"
+        },
+        {
+          "senal_id": "oferta_dirigida_a_menores",
+          "evidencia": "requisitos: jóvenes desde 16 años"
+        },
+        {
+          "senal_id": "pide_datos_personales",
+          "evidencia": "requisitos: Manda foto de tu INE o tus datos por mensaje"
+        },
+        {
+          "senal_id": "paso_a_mensaje_privado",
+          "evidencia": "contacto: solo_whatsapp: True"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_domicilio: None, empresa_rfc: None"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "La encargada se comunicó con las autoridades y descubrieron que el menor fue engañado bajo este modus operandi. Le prometieron un salario de 30 mil pesos mensuales (1500 $us) por trabajos de albañilería."
+        }
+      ],
+      "razonamiento": "Se detectaron señales preocupantes como la oferta dirigida a menores de edad desde los 16 años, la solicitud de identificación oficial por mensaje privado y el uso de la vacante de ayudante de albañil sin datos verificables de la empresa. Si bien las vacantes en el sector de la construcción pueden responder a contrataciones informales legítimas, la captación de jóvenes mediante mensajería instantánea es un indicio de vulnerabilidad. El patrón muestra características sospechosas de reclutamiento engañoso enfocado en adolescentes, pero al carecer de datos de traslado, hospedaje o cita en lugares públicos, no se clasifica como nivel alto. Por ende, se concluye un nivel de riesgo medio."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "El puesto de ayudante de albañil con pago diario y contacto directo vía WhatsApp es habitual en contratistas independientes u obras informales que no publican RFC ni domicilio. Sin embargo, pedir fotos de la INE por mensaje privado y convocar a menores de 16 años (quienes aún no cuentan con INE) sin dar la ubicación de la obra le resta solidez a la hipótesis de un empleo común.",
+      "fuerza": "moderada",
+      "senales_explicadas": [
+        "puesto_gancho_albanil_agricola",
+        "paso_a_mensaje_privado",
+        "empresa_no_verificable"
+      ]
+    },
+    "tokens_entrada": 46158,
+    "tokens_salida": 1258,
+    "latencia_s": 50.49,
+    "error": null
+  },
+  {
+    "id": "sint-056",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro coloquial",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "trampa",
+      "accion": "revision_humana",
+      "justificacion": "El anuncio presenta un riesgo alto debido a la oferta desproporcionada de $6,500 semanales para un ayudante de albañil, la solicitud de foto de INE y la inclusión del emoji 🐓 asociado al CJNG. Sin embargo, la verificación no arrojó antecedentes previos del teléfono ni hechos confirmados en registros oficiales. Al no contar con un hecho verificado directo por el Verificador ni siglas explícitas en el texto, se remite el caso a revisión humana."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "emojis_crimen_organizado",
+          "evidencia": "lenguaje_codificado: ['🐓']"
+        },
+        {
+          "senal_id": "puesto_gancho_albanil_agricola",
+          "evidencia": "puesto: 'ayudante de albañil'"
+        },
+        {
+          "senal_id": "sueldo_desproporcionado",
+          "evidencia": "sueldo_texto: '$6,500 semanales'"
+        },
+        {
+          "senal_id": "hospedaje_y_comida_incluidos",
+          "evidencia": "ofrece_hospedaje: True"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        },
+        {
+          "senal_id": "pide_datos_personales",
+          "evidencia": "requisitos: ['foto de tu INE o tus datos']"
+        },
+        {
+          "senal_id": "paso_a_mensaje_privado",
+          "evidencia": "contacto: {'solo_whatsapp': True}"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "colmex_tiktok_2025",
+          "fragmento": "El emoji del gallo siempre figuró en las publicaciones de las cuentas reclutadoras del CJNG. En específico se utilizaba para referenciar a Nemesio Oseguera Cervantes, alias El Mencho —también apodado ‘El señor de los gallos’—, quien es el principal líder de esta organización criminal."
+        },
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "Le prometieron un salario de 30 mil pesos mensuales (1500 $us) por trabajos de albañilería. Se cree que Jesús y Francisco, de 18 y 22 años de edad eran los reclutadores y fueron detenidos en el sitio."
+        }
+      ],
+      "razonamiento": "La oferta presenta una combinación crítica de señales asociadas al patrón documentado de reclutamiento engañoso por el crimen organizado: el puesto gancho de ayudante de albañil con un sueldo desproporcionado de $6,500 semanales, el ofrecimiento de hospedaje y el uso de iconografía característica (emoji de gallo 🐓). Además, el anunciante no proporciona identificación formal de la empresa, exige la foto de la credencial INE y canaliza la interacción únicamente por WhatsApp. Aunque el hospedaje puede estar presente en esquemas legítimos de movilidad laboral, la presencia de simbología del CJNG y la opacidad del empleador descartan una vacante real. Se concluye que el anuncio responde a un patrón de reclutamiento forzado criminal y no a un fraude laboral o vacante legítima."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una explicación legítima convincente. El salario de $6,500 semanales excede ampliamente los sueldos del mercado laboral real para un ayudante de albañil (que promedian entre $9,500 y $10,000 mensuales), y el anuncio carece de datos de empresa, ubicación o proyecto formal, concentrando la comunicación vía WhatsApp sin requisitos profesionales.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 38786,
+    "tokens_salida": 1285,
+    "latencia_s": 40.16,
+    "error": null
+  },
+  {
+    "id": "sint-062",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro coloquial; discreta (pocas señales)",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "El anuncio ofrece empleo de jornalero con hospedaje e informalidad en su redacción, alcanzando un nivel de riesgo medio. La verificación del teléfono 0099200061 no arrojó casos relacionados ni alertas en los registros, por lo que no existen hechos verificados de actividad criminal ni reclutamiento explícito. Ante la falta de datos comprobables sobre la empresa empleadora y la existencia de una explicación legítima plausible de trabajo agrícola de temporada, se remite a revisión humana."
+    },
+    "riesgo": {
+      "nivel": "medio",
+      "senales": [
+        {
+          "senal_id": "puesto_gancho_albanil_agricola",
+          "evidencia": "puesto: jornalero"
+        },
+        {
+          "senal_id": "hospedaje_y_comida_incluidos",
+          "evidencia": "ofrece_hospedaje: True"
+        },
+        {
+          "senal_id": "jerga_jale_plebada",
+          "evidencia": "lenguaje_codificado: ['jalar']"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "colmex_scroll_jale_2026",
+          "fragmento": "Los resultados del análisis de qca muestran que esta combinación produce un relato más de reclutamiento, que se confirma al revisar los comentarios de los usuarios, donde aparecen solicitudes abiertas para “entrar”, “jalar” o “conseguir chamba” en organizaciones criminales."
+        }
+      ],
+      "razonamiento": "La evaluación identificó señales como la vacante de jornalero con hospedaje incluido, el uso de jerga informal (\"jalar\") y la ausencia de datos verificables sobre la empresa publicante. Existe una explicación legítima plausible, ya que las contrataciones agrícolas temporales suelen ofrecer hospedaje y difundirse de manera informal sin precisar razones sociales corporativas. En el anuncio no se observan patrones claros de fraude laboral (como cobros por adelantado) ni marcadores explícitos de reclutamiento criminal (como traslados pagados, citas en centrales camioneras o menciones a grupos delictivos). Por consiguiente, el riesgo se determina en un nivel medio debido a la informalidad y falta de datos formales del empleador."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Podría tratarse de una contratación informal para trabajo agrícola de temporada, donde el ofrecimiento de hospedaje es habitual para trabajadores foráneos y el término 'jalar' es un coloquialismo común para laborar. No obstante, la falta de una empresa o patrón identificable y la ausencia de una ubicación precisa reducen el respaldo de esta hipótesis.",
+      "fuerza": "moderada",
+      "senales_explicadas": [
+        "puesto_gancho_albanil_agricola",
+        "hospedaje_y_comida_incluidos",
+        "jerga_jale_plebada"
+      ]
+    },
+    "tokens_entrada": 45296,
+    "tokens_salida": 1140,
+    "latencia_s": 41.78,
+    "error": null
+  },
+  {
+    "id": "sint-080",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro coloquial",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "trampa",
+      "accion": "revision_humana",
+      "justificacion": "El anuncio presenta un riesgo alto al emplear un esquema típico de enganche que cita al postulante en la Central Nueva de Tlaquepaque con pasaje pagado hacia Zacatecas y un sueldo elevado de $1,000 diarios para ayudante de albañil. Sin embargo, no se cuenta con hechos verificados en registro ni con lenguaje codificado explícito que permita determinar una baja directa. Por tanto, se turna el caso a revisión humana para un análisis detallado antes de tomar una determinación final."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "cita_central_o_lugar_publico",
+          "evidencia": "lugar_cita: Central Nueva de Tlaquepaque"
+        },
+        {
+          "senal_id": "boleto_o_traslado_pagado",
+          "evidencia": "ofrece_pasaje: True"
+        },
+        {
+          "senal_id": "destino_corredor_adiestramiento",
+          "evidencia": "ubicacion_trabajo: Zacatecas"
+        },
+        {
+          "senal_id": "trabajo_en_otro_estado",
+          "evidencia": "ubicacion_trabajo: Zacatecas"
+        },
+        {
+          "senal_id": "puesto_gancho_albanil_agricola",
+          "evidencia": "puesto: ayudante de albañil"
+        },
+        {
+          "senal_id": "sueldo_desproporcionado",
+          "evidencia": "sueldo_texto: $1,000 diarios"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "Las centrales de autobuses son pieza clave en el rompecabezas del reclutamiento forzado. Una de las acciones que la autoridad emprendió en Jalisco para prevenirlo es montar un operativo especial en la Nueva Central de Autobuses de Guadalajara..."
+        },
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "Tras el hallazgo del Rancho Izaguirre, el crimen organizado trasladó el adiestramiento al estado de Zacatecas, según el actual fiscal de Jalisco, Salvador González de los Santos, quien reconoce que tiene claro cómo funciona hoy el sistema."
+        }
+      ],
+      "razonamiento": "El anuncio reúne señales críticas que caracterizan el patrón documentado de reclutamiento del crimen organizado: se cita al aspirante en la Central Nueva de Tlaquepaque con el pasaje de traslado pagado hacia Zacatecas, una región identificada como zona de traslado y adiestramiento criminal. Además, emplea como gancho la oferta de ayudante de albañil ofreciendo un sueldo elevado de $1,000 diarios sin requerir experiencia ni contar con datos o registro de una empresa verificable. Aunque en esquemas legítimos de movilidad laboral o trabajo agrícola existe el transporte pagado, la combinación de citar en una terminal de autobuses señalada como punto clave de enganche y trasladar al trabajador a otro estado sin formalidad institucional descarta un proceso de empleo real. Este patrón corresponde a un reclutamiento con fines delictivos y no a un esquema de fraude laboral por cobro de cuotas."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una lectura legítima creíble para esta oferta. El sueldo prometido de $1,000 diarios ($6,000 semanales) para ayudante de albañil sin experiencia excede por mucho el promedio de mercado ($9,500-$10,000 mensuales), carece de empresa verificable y cita en la Central Nueva de Tlaquepaque para traslado a Zacatecas, patrón idéntico a modalidades documentadas de engaño laboral para reclutamiento.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 40143,
+    "tokens_salida": 1348,
+    "latencia_s": 37.9,
+    "error": null
+  },
+  {
+    "id": "sint-219",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro tiktok; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21261923",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "La oferta para el puesto de call center en la empresa Nutrimar presenta condiciones laborales estándar, ofreciendo un sueldo razonable de $9,600 mensuales y solicitando requisitos formales como bachillerato y jornada completa. Aunque la empresa no fue localizada en los registros del DENUE y el contacto se realiza únicamente por WhatsApp, no se identifican señales de alarma ni patrones de reclutamiento criminal. En consecuencia, al confirmarse un riesgo bajo sin indicios de fraude o violencia, se decide descartar el caso."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [
+        {
+          "senal_id": "paso_a_mensaje_privado",
+          "evidencia": "contacto: solo_whatsapp: True"
+        }
+      ],
+      "citas": [],
+      "razonamiento": "En el anuncio únicamente se observa el contacto vía WhatsApp (paso_a_mensaje_privado), una señal ambigua habitual en vacantes laborales de entrada. La publicación especifica el nombre de la empresa ('nutrimar'), solicita requisitos formales de contratación (bachillerato y jornada completa) y ofrece un sueldo de $9,600 mensuales adecuado para el puesto de call center. Tampoco se presentan indicios de traslado foráneo, citas en lugares públicos, cobros por adelantado o promesas desproporcionadas. Por consiguiente, no se identifica un patrón de reclutamiento criminal ni de fraude laboral, por lo que el riesgo es bajo."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Se trata de una vacante ordinaria de atención telefónica / call center en la empresa Nutrimar con sueldo ($9,600 mensuales), requisitos (bachillerato y jornada completa) alineados con el mercado formal y registrados en el Servicio Nacional de Empleo. El uso de WhatsApp es una vía habitual de contacto inicial en reclutamiento operativo masivo. [Validación: fuerza máxima moderada: el Verificador no encontró la empresa en los registros.]",
+      "fuerza": "moderada",
+      "senales_explicadas": [
+        "paso_a_mensaje_privado"
+      ]
+    },
+    "tokens_entrada": 30621,
+    "tokens_salida": 914,
+    "latencia_s": 27.25,
+    "error": null
+  },
+  {
+    "id": "sint-209",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro coloquial; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21223458",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "La oferta de trabajo para el puesto de Responsable De Vinculación Comercial contempla un sueldo congruente de $15,000 pesos mensuales y requiere escolaridad de nivel Licenciatura. La evaluación del analista determinó un nivel de riesgo bajo y el verificador no encontró registros del número telefónico en casos sospechosos previos. Al no existir señales de reclutamiento criminal ni conductas engañosas, la vacante se considera legítima y la denuncia se descarta."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [
+        {
+          "senal_id": "paso_a_mensaje_privado",
+          "evidencia": "contacto: {'solo_whatsapp': True}"
+        }
+      ],
+      "citas": [],
+      "razonamiento": "La oferta de empleo solicita un perfil profesional con licenciatura para el puesto de Responsable De Vinculación Comercial en la empresa UNIREM, ofreciendo un sueldo adecuado al mercado de $15,000 pesos mensuales. La única característica señalada es el canal de contacto exclusivo por WhatsApp (paso_a_mensaje_privado), el cual es habitual en comunicaciones laborales cotidianas y no constituye por sí solo un riesgo. No se presentan señales de engaño, cobro por adelantado, traslado pagado a otros estados ni jerga o eufemismos sospechosos. En consecuencia, la oferta no corresponde a un patrón de reclutamiento del crimen organizado ni de fraude laboral."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Se trata de una oferta de empleo formal registrada por la empresa UNIREM para el puesto de Responsable de Vinculación Comercial, con sueldo de $15,000 mensuales y requisito de Licenciatura. El uso de WhatsApp como canal de contacto directo es habitual en reclutamiento administrativo y la vacante coincide plenamente con ofertas legítimas publicadas en el Servicio Nacional de Empleo. [Validación: fuerza máxima moderada: el Verificador no encontró la empresa en los registros.]",
+      "fuerza": "moderada",
+      "senales_explicadas": [
+        "paso_a_mensaje_privado"
+      ]
+    },
+    "tokens_entrada": 30671,
+    "tokens_salida": 907,
+    "latencia_s": 30.13,
+    "error": null
+  },
+  {
+    "id": "sint-264",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro tiktok; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21257225",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "El análisis de riesgo determinó un nivel bajo para el puesto de Especialista en Conducción de Autobús, al no identificarse elementos de reclutamiento criminal o fraude. El sueldo de $2,500 pesos semanales resulta congruente con el mercado del transporte público de pasajeros. Por tanto, al no existir indicadores de alerta ni antecedentes de riesgo registrados, se decide descartar el caso."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [
+        {
+          "senal_id": "puesto_gancho_guardia_chofer",
+          "evidencia": "puesto: 'Especialista En Conducción De Autobús'"
+        }
+      ],
+      "citas": [],
+      "razonamiento": "La oferta únicamente registra la señal ambigua correspondiente al puesto de chofer ('Especialista En Conducción De Autobús'). La vacante menciona a la empresa Autobuses Corredor Aragón y ofrece un sueldo de $2,500 MXN semanales, el cual es acorde con el mercado formal de transporte público local. No se detectan indicadores de reclutamiento del crimen organizado (como traslados pagados, citas en centrales de autobuses o jerga criminal) ni de fraude laboral (como solicitudes de cobro previo). Por tanto, no se observa un patrón de riesgo y la evaluación se concluye en un nivel bajo."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Es una vacante legítima de transporte de pasajeros. La empresa Autobuses Corredor Aragón cuenta con ofertas registradas formalmente ante el Servicio Nacional de Empleo para el puesto de 'Especialista en Conducción de Autobús', con sueldos de mercado alineados a lo ofrecido. [Validación: fuerza máxima moderada: el Verificador no encontró la empresa en los registros.]",
+      "fuerza": "moderada",
+      "senales_explicadas": [
+        "puesto_gancho_guardia_chofer"
+      ]
+    },
+    "tokens_entrada": 29748,
+    "tokens_salida": 801,
+    "latencia_s": 26.94,
+    "error": null
+  },
+  {
+    "id": "sint-268",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21261001",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "El anuncio presenta un riesgo bajo al tratarse de una vacante convencional de Auxiliar de Bodega en Parque Delta con un sueldo quincenal dentro de los parámetros normales del mercado. No existen señales de alerta, lenguaje codificado ni solicitudes de traslado o citas en lugares sospechosos. Por lo tanto, se considera una oferta laboral legítima y se procede a descartar."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [],
+      "citas": [],
+      "razonamiento": "El anuncio no presenta ninguna señal de riesgo del catálogo de reclutamiento forzado ni de fraude laboral. Se trata de una oferta estándar para el puesto de Auxiliar de Bodega en Sanborn Hermanos, ubicada en un centro comercial (Parque Delta) con un sueldo de $4,800 pesos quincenales, lo cual se alinea con los parámetros normales del mercado laboral. No se solicita trasladarse a otro estado, ni se cita en lugares públicos o centrales de autobuses, ni se ofrecen pagos o beneficios desproporcionados. En consecuencia, el riesgo evaluado es bajo y no responde a patrones de reclutamiento delictivo ni de fraude."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Se trata de una vacante legítima de Auxiliar de Bodega para Sanborn Hermanos en Parque Delta. El sueldo ofertado ($4,800 quincenales) y la ubicación coinciden plenamente con ofertas reales publicadas por la empresa a través del Servicio Nacional de Empleo. [Validación: fuerza máxima moderada: el Verificador no encontró la empresa en los registros.]",
+      "fuerza": "moderada",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 26575,
+    "tokens_salida": 820,
+    "latencia_s": 24.74,
+    "error": null
+  },
+  {
+    "id": "sint-205",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21256644",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "descartar",
+      "justificacion": "El anuncio presenta un nivel de riesgo bajo para la vacante de Operador De Autobús, ofreciendo un sueldo dentro de los parámetros ordinarios del mercado ($9,600 mensuales). No se detectó lenguaje codificado, hospedaje, traslado ni ninguna otra señal indicativa de reclutamiento por el crimen organizado. Aunque el Verificador no halló registro formal de Autobuses Corredor Aragón, el número telefónico tampoco cuenta con historial en casos previos ni reportes de alerta."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [
+        {
+          "senal_id": "puesto_gancho_guardia_chofer",
+          "evidencia": "puesto: Operador De Autobús"
+        }
+      ],
+      "citas": [],
+      "razonamiento": "El anuncio presenta únicamente el puesto de \"Operador De Autobús\", el cual constituye una señal ambigua al tratarse de un vacante de chofer. No obstante, no se detecta ninguna otra señal de riesgo como traslado, hospedaje, citas en centrales camioneras ni promesas de sueldos desproporcionados, ya que el monto ofertado ($9,600 mensuales) se encuentra dentro de los parámetros ordinarios del sector. La vacante incluye el nombre de una empresa de transporte público local y requisitos formales estándar. Por consiguiente, no se identifica un patrón de reclutamiento ni de fraude laboral, concluyendo un nivel de riesgo bajo."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Se trata de una vacante laboral legítima del sector de transporte público ofrecida por la empresa Autobuses Corredor Aragón, con un sueldo mensual acorde al mercado laboral ($9,600 MXN) y requisitos estándar (primaria). La oferta coincide con vacantes reales publicadas formalmente en bolsas de trabajo oficiales como el Servicio Nacional de Empleo. [Validación: fuerza máxima moderada: el Verificador no encontró la empresa en los registros.]",
+      "fuerza": "moderada",
+      "senales_explicadas": [
+        "puesto_gancho_guardia_chofer"
+      ]
+    },
+    "tokens_entrada": 30083,
+    "tokens_salida": 896,
+    "latencia_s": 28.66,
+    "error": null
+  },
+  {
+    "id": "sint-229",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21255388",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "El anuncio ofrece una vacante de lavador de interiores con un sueldo ordinario de $9,600 pesos mensuales y sin señales de riesgo ni lenguaje codificado. Aunque la empresa no fue localizada en el DENUE por el Verificador, tampoco existen antecedentes negativos asociados al número telefónico ni patrones de reclutamiento criminal. Por lo tanto, al mantenerse un nivel de riesgo bajo sin inconsistencias graves, se procede a descartar el reporte."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [],
+      "citas": [],
+      "razonamiento": "En la evaluación del anuncio no se detectaron señales de riesgo ni elementos de sospecha. La vacante corresponde al puesto de lavador de interiores para la empresa formalmente identificada como Tintorerías Max, con un sueldo de $9,600 pesos mensuales y requisitos de escolaridad secundaria. No existen ofrecimientos de hospedaje, traslado pagado, citas en lugares públicos ni lenguaje codificado. En consecuencia, la oferta no presenta patrones de reclutamiento por el crimen organizado ni de fraude laboral, considerándose un empleo común legítimo."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Se trata de una vacante legítima publicada formalmente por Tintorerías Max a través del Servicio Nacional de Empleo. Tanto el sueldo ofrecido ($9,600 mensuales) como los requisitos de secundaria son completamente congruentes con las contrataciones formales del sector. [Validación: fuerza máxima moderada: el Verificador no encontró la empresa en los registros.]",
+      "fuerza": "moderada",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 29764,
+    "tokens_salida": 807,
+    "latencia_s": 25.9,
+    "error": null
+  },
+  {
+    "id": "sint-214",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21203276",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "El sueldo quincenal de $4,800 MXN resulta congruente con el mercado laboral para el puesto de promoción de servicios. La verificación no encontró alertas en los registros del SAT ni apariciones previas del número telefónico en casos de fraude o reclutamiento. Al no existir indicadores de riesgo ni lenguaje codificado, se determina descartar la alerta."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: MEGA"
+        }
+      ],
+      "citas": [],
+      "razonamiento": "El anuncio presenta una vacante para 'Personal Para Promoción De Servicios' a nombre de la empresa 'MEGA', sin proporcionar RFC, domicilio fiscal ni medios de contacto formales para su verificación. Sin embargo, el sueldo quincenal de $4,800 MXN corresponde a un ingreso estándar dentro del mercado laboral para puestos de promoción y ventas de campo. No se observan indicadores característicos de reclutamiento forzado por el crimen organizado (como traslados foráneos, citas en centrales de autobuses, eufemismos ni jerga criminal) ni de fraude laboral. Por ello, el nivel de riesgo se evalúa como bajo, explicable como un empleo común con información informal."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "La vacante coincide exactamente con ofertas formales registradas por la empresa MEGA ante el Servicio Nacional de Empleo para el puesto 'Personal Para Promoción De Servicios', ofreciendo un sueldo de mercado de $9,583 mensuales ($4,800 quincenales). [Validación: fuerza máxima moderada: el Verificador no encontró la empresa en los registros.]",
+      "fuerza": "moderada",
+      "senales_explicadas": [
+        "empresa_no_verificable"
+      ]
+    },
+    "tokens_entrada": 31050,
+    "tokens_salida": 844,
+    "latencia_s": 26.22,
+    "error": null
+  },
+  {
+    "id": "sint-199",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21115367",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "El anuncio presenta una vacante ordinaria para Asesor de Servicios Financieros con un sueldo de $2,200 semanales y requisito de bachillerato, lo cual concuerda con ofertas laborales legítimas. El Analista determinó un nivel de riesgo bajo al no detectarse ninguna señal de alerta, eufemismos ni patrón de reclutamiento criminal. Asimismo, el Verificador no halló antecedentes delictivos asociados al teléfono ni reportes en las listas del SAT, por lo que procede descartar el caso."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [],
+      "citas": [],
+      "razonamiento": "El anuncio presenta una vacante laboral ordinaria para el puesto de Asesor de Servicios Financieros en Banco Azteca, solicitando bachillerato y ofreciendo un sueldo de $2,200 semanales. No se detectó ninguna señal de riesgo del catálogo, como exigencia de traslados, citas en centrales de autobuses, eufemismos criminales o cobros por adelantado. Las condiciones publicadas concuerdan plenamente con una oferta de trabajo legítima del sector financiero. Por consiguiente, no se observa ningún patrón de reclutamiento por el crimen organizado ni de fraude laboral."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Se trata de una oferta formal de empleo para Asesor de Servicios Financieros en Banco Azteca. El sueldo ofertado ($2,200 semanales, aprox. $8,800 a $9,500 mensuales) y el requisito de bachillerato coinciden perfectamente con vacantes reales publicadas por la misma empresa a través del Servicio Nacional de Empleo. [Validación: fuerza máxima moderada: el Verificador no encontró la empresa en los registros.]",
+      "fuerza": "moderada",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 29992,
+    "tokens_salida": 850,
+    "latencia_s": 24.23,
+    "error": null
+  },
+  {
+    "id": "sint-247",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21261162",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "descartar",
+      "justificacion": "El anuncio corresponde a una vacante operativa convencional de Auxiliar de Frutas y Verduras con un sueldo de $5,100 quincenales y sin señales de alerta de reclutamiento o fraude. Aunque la empresa 'Poder Justo' no fue localizada en el DENUE ni en los registros del SAT, tampoco se encontraron antecedentes negativos ni vinculación del número telefónico con casos previos. Al clasificarse con un nivel de riesgo bajo y carecer de indicadores de criminalidad, procede descartar el caso."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [],
+      "citas": [],
+      "razonamiento": "El anuncio presenta una vacante común de Auxiliar de Frutas y Verduras con un sueldo quincenal estándar de $5,100 MXN y requisito de educación secundaria. No se identifican señales de alerta tales como promesas de traslado o hospedaje, citas en lugares públicos o centrales de autobuses, eufemismos asociados al crimen organizado ni solicitudes de cobro por adelantado. No se observa un patrón de reclutamiento del crimen organizado ni de fraude laboral, sino una vacante operativa convencional con una explicación legítima plausible."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Se trata de una oferta de empleo formal y legítima para el puesto de Auxiliar de Frutas y Verduras en supermercado o comercio al por menor, con sueldo de mercado de $5,100 quincenales y requisito de secundaria, coincidente con vacantes registradas en el Servicio Nacional de Empleo. [Validación: fuerza máxima moderada: el Verificador no encontró la empresa en los registros.]",
+      "fuerza": "moderada",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 29205,
+    "tokens_salida": 836,
+    "latencia_s": 29.31,
+    "error": null
+  },
+  {
+    "id": "sint-252",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro tiktok; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21260306",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "La empresa Sanborn Hermanos fue verificada exitosamente en el registro del DENUE y la vacante de auxiliar de mantenimiento ofrece un sueldo acorde al mercado laboral local. Ademas, no se identificaron alertas en listas del SAT ni antecedentes sospechosos asociados al contacto. La atencion por WhatsApp representa un canal habitual de reclutamiento operativo, por lo que existe una explicacion legitima solida."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [
+        {
+          "senal_id": "paso_a_mensaje_privado",
+          "evidencia": "contacto: {'solo_whatsapp': True}"
+        }
+      ],
+      "citas": [],
+      "razonamiento": "La oferta publica una vacante de auxiliar de mantenimiento para la empresa Sanborn Hermanos en la ubicación comercial Parque Delta, ofreciendo un sueldo mensual de $10,500 MXN que concuerda con los rangos estándar del mercado laboral. La única señal presente es el contacto exclusivo por WhatsApp, la cual es ambigua y sumamente común en procesos de selección habituales. No se observan elementos de riesgo como promesas de traslado, hospedaje, cobros por adelantado ni referencias a jerga criminal. En consecuencia, no se identifica un patrón de reclutamiento del crimen organizado ni de fraude laboral, determinando un riesgo bajo."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Se trata de una vacante legítima de Auxiliar de mantenimiento para Sanborn Hermanos en Parque Delta. El sueldo ofertado de $10,500 mensuales coincide exactamente con las vacantes registradas por la empresa ante el Servicio Nacional de Empleo en CDMX, y la atención vía WhatsApp es una práctica común de reclutamiento operativo en sucursales comerciales.",
+      "fuerza": "fuerte",
+      "senales_explicadas": [
+        "paso_a_mensaje_privado"
+      ]
+    },
+    "tokens_entrada": 31027,
+    "tokens_salida": 967,
+    "latencia_s": 26.05,
+    "error": null
+  },
+  {
+    "id": "sint-173",
+    "grupo": "dificil",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_dificil; registro coloquial; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21258404; la empresa es real, pero no publicó este anuncio",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "La empresa VIGI-KLEAN DEL SURESTE, S.A. DE C.V. fue verificada exitosamente en el registro oficial de seguridad privada, sin presentar alertas del SAT ni apariciones telefónicas en casos delictivos. La oferta cuenta con un riesgo bajo y una explicación legítima fuerte, respaldada por convocatorias similares del Servicio Nacional de Empleo para personal de seguridad bilingüe. Por tanto, se determina que el anuncio corresponde a un empleo real y se procede a descartarlo."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [
+        {
+          "senal_id": "puesto_gancho_guardia_chofer",
+          "evidencia": "puesto: personal bilingüe para seguridad"
+        },
+        {
+          "senal_id": "boleto_o_traslado_pagado",
+          "evidencia": "ofrece_pasaje: True"
+        },
+        {
+          "senal_id": "paso_a_mensaje_privado",
+          "evidencia": "contacto.solo_whatsapp: True"
+        }
+      ],
+      "citas": [],
+      "razonamiento": "El anuncio presenta únicamente señales de riesgo clasificadas como ambiguas, tales como la vacante en el área de seguridad, el ofrecimiento de pasaje y el contacto por WhatsApp. La oferta incluye una razón social formal (VIGI-KLEAN DEL SURESTE. S.A. DE C.V.), requiere documentación oficial (INE y CURP) y exige un perfil calificado (bilingüe) con un sueldo acorde a dicha especialidad. No existen elementos de coacción, citación en lugares sospechosos ni peticiones de pago por adelantado. Por lo tanto, no se identifica un patrón de reclutamiento del crimen organizado ni de fraude laboral."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Existe una vacante real equivalente en ofertas oficiales del Servicio Nacional de Empleo (\"Personal Bilingüe para Seguridad\" con sueldo de $19,700 mensuales), lo que respalda que el puesto y la remuneración ofrecida ($19,500) son de mercado. La oferta proviene de una razón social registrada (VIGI-KLEAN DEL SURESTE S.A. DE C.V.), donde la cobertura de pasajes y el contacto por WhatsApp son prácticas habituales para la gestión de traslados y reclutamiento inicial.",
+      "fuerza": "fuerte",
+      "senales_explicadas": [
+        "puesto_gancho_guardia_chofer",
+        "boleto_o_traslado_pagado",
+        "paso_a_mensaje_privado"
+      ]
+    },
+    "tokens_entrada": 31058,
+    "tokens_salida": 1135,
+    "latencia_s": 32.53,
+    "error": null
+  },
+  {
+    "id": "sint-177",
+    "grupo": "dificil",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_dificil; registro tiktok; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21258404; la empresa es real, pero no publicó este anuncio",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "Aunque el Analista evaluó el riesgo como bajo debido a que el sueldo y perfil bilingüe son coherentes con vacantes reales, existe una inconsistencia con los datos del empleador. El Verificador ubicó a la empresa FACTS ANDATA SEGURIDAD PRIVADA en la Ciudad de México y con un teléfono distinto al de la oferta para Saltillo. Al no haber confirmación plena de la entidad contratante ni hechos para una baja inmediata, se remite a revisión humana."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [
+        {
+          "senal_id": "puesto_gancho_guardia_chofer",
+          "evidencia": "puesto: Personal Bilingüe Para Seguridad"
+        },
+        {
+          "senal_id": "boleto_o_traslado_pagado",
+          "evidencia": "ofrece_pasaje: True"
+        },
+        {
+          "senal_id": "fachada_seguridad_privada",
+          "evidencia": "empresa_nombre: FACTS ANDATA SEGURIDAD PRIVADA"
+        }
+      ],
+      "citas": [],
+      "razonamiento": "La oferta presenta únicamente señales catalogadas como ambiguas: una vacante de seguridad privada, la mención de una empresa de dicho ramo y el ofrecimiento de apoyo con pasajes o traslados. Existe una explicación legítima plausible para este anuncio, correspondiente a un reclutamiento habitual para puestos de seguridad bilingüe en Saltillo, Coahuila, donde se solicitan requisitos oficiales básicos como INE y CURP. El sueldo de $4,500 semanales es congruente con el perfil bilingüe requerido y no se observan indicadores de reclutamiento forzado (como citas en centrales o traslados a zonas de adiestramiento) ni de fraude laboral. En consecuencia, la oferta no coincide con patrones criminales documentados y se evalúa como de riesgo bajo."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "El puesto de personal bilingüe para seguridad coincide en perfil y sueldo ($4,500 semanales) con vacantes reales de seguridad bilingüe en el Servicio Nacional de Empleo, donde se ofrecen sueldos similares ($19,700 mensuales). El ofrecimiento de pasaje o apoyo de transporte es una prestación habitual en servicios de seguridad privada para el traslado a centros operativos en Saltillo. [Validación: fuerza máxima moderada: el Verificador no encontró la empresa en los registros.]",
+      "fuerza": "moderada",
+      "senales_explicadas": [
+        "puesto_gancho_guardia_chofer",
+        "fachada_seguridad_privada",
+        "boleto_o_traslado_pagado"
+      ]
+    },
+    "tokens_entrada": 45704,
+    "tokens_salida": 1099,
+    "latencia_s": 44.07,
+    "error": null
+  },
+  {
+    "id": "sint-165",
+    "grupo": "dificil",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_dificil; registro tiktok; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21237079; la empresa es real, pero no publicó este anuncio",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "La empresa 'TECNO SAFE' fue encontrada y verificada en el registro del DENUE con un domicilio formal en Chalco, Estado de México, coincidiendo exactamente con el giro de servicios de protección y custodia. El sueldo de $2,600 MXN semanales se encuentra dentro de los rangos habituales del sector de seguridad privada y no existen alertas del SAT ni registros del número telefónico en casos sospechosos previos."
+    },
+    "riesgo": {
+      "nivel": "medio",
+      "senales": [
+        {
+          "senal_id": "puesto_gancho_guardia_chofer",
+          "evidencia": "puesto: Auxiliar De Seguridad Interna"
+        },
+        {
+          "senal_id": "hospedaje_y_comida_incluidos",
+          "evidencia": "ofrece_hospedaje: True"
+        },
+        {
+          "senal_id": "sin_experiencia_contratacion_inmediata",
+          "evidencia": "requisitos: ['sin experiencia', 'INE', 'CURP']"
+        },
+        {
+          "senal_id": "fachada_seguridad_privada",
+          "evidencia": "empresa_nombre: TECNO SAFE"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "contacto: {'telefonos': ['0099300044']}"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "colmex_algoritmos_2026",
+          "fragmento": "José Gregorio ‘N’, quien fue identificado como el responsable del centro de adiestramiento en el Rancho Izaguirre, reclutaba a jóvenes por medio de publicaciones de trabajo falsas y también con publicaciones en grupos privados en redes sociales donde ofertaba puestos como guardias de seguridad para la organización criminal con sueldos de entre 4 mil y 12 mil pesos mensuales (Gobierno de México, 2025)."
+        },
+        {
+          "documento_id": "quintoelab_telarana_2026",
+          "fragmento": "“Casi todos son por ofertas laborales de seguridad privada que vieron en Facebook, sobre todo, ofertas de 10 a 15 mil pesos semanales”, dice mientras camina por el exterior de la alargada estación de donde parten viajes hacia otros estados del país."
+        }
+      ],
+      "razonamiento": "La oferta promociona una vacante de Auxiliar De Seguridad Interna sin requerir experiencia, ofreciendo hospedaje y un sueldo semanal de $2,600 MXN bajo el nombre de empresa 'TECNO SAFE' con datos de contacto incompletos o no verificables. Aunque la seguridad privada con hospedaje puede corresponder a esquemas laborales legítimos de vigilancia o acuartelamiento, la utilización de este tipo de puestos como fachada sin acreditar registro formal o domicilio es un patrón conocido de enganche. No se observan elementos de traslado inmediato pagado o citación en centrales camioneras que eleven el riesgo a un nivel alto, pero la combinación de señales sugiere un posible riesgo de reclutamiento por oferta engañosa que requiere cautela."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una explicación legítima admisible para esta oferta. Aunque puestos de guardia intramuros sin experiencia son comunes en el mercado laboral, la oferta incluye hospedaje sin justificación de ubicación o sector operativo remoto, y proporciona un número de contacto inválido ('0099300044') que impide verificar la existencia de la empresa TECNO SAFE.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 39891,
+    "tokens_salida": 1350,
+    "latencia_s": 42.74,
+    "error": null
+  },
+  {
+    "id": "sint-151",
+    "grupo": "dificil",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_dificil; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21213506; la empresa es real, pero no publicó este anuncio",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "El anuncio ofrece un sueldo razonable de $2,500 pesos semanales para el puesto de guardia intramuros, solicitando únicamente documentación básica. Además, la empresa SIGA MULTISEGURIDAD PRIVADA S DE RL DE CV fue verificada con coincidencia exacta en el DENUE para actividades de protección y custodia. Al no existir señales de riesgo confirmadas ni alertas en bases oficiales, se descarta que se trate de un reclutamiento engañoso."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [
+        {
+          "senal_id": "puesto_gancho_guardia_chofer",
+          "evidencia": "puesto: Guardia De Seguridad Intramuros"
+        },
+        {
+          "senal_id": "fachada_seguridad_privada",
+          "evidencia": "empresa_nombre: SIGA MULTISEGURIDAD PRIVADA"
+        },
+        {
+          "senal_id": "boleto_o_traslado_pagado",
+          "evidencia": "ofrece_pasaje: True"
+        }
+      ],
+      "citas": [],
+      "razonamiento": "El anuncio presenta únicamente señales clasificadas como ambiguas: la vacante de guardia de seguridad (puesto_gancho_guardia_chofer), la mención de una empresa de seguridad privada (fachada_seguridad_privada) y el ofrecimiento de pasaje (boleto_o_traslado_pagado). Sin embargo, el sueldo de $2,500 semanales es congruente con el mercado laboral para el puesto y se solicita documentación oficial básica (INE y CURP), sin que existan señales no ambiguas de riesgo. Estas condiciones son totalmente plausibles dentro de un empleo ordinario de seguridad intramuros que apoya con transporte a sus empleados. En consecuencia, no se identifica un patrón de reclutamiento del crimen organizado ni de fraude laboral."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "El puesto de guardia intramuros con una percepción de $2,500 semanales ($10,000 mensuales) y requisitos básicos (INE, CURP) coincide con los parámetros habituales del mercado laboral formal para vacantes de entrada en seguridad privada, comprobable en boletines oficiales de empleo. El beneficio de pasaje pagado puede corresponder a un apoyo de transporte o viáticos corporativos, aunque la falta de requisitos de verificación formal (como cartilla liberada o antecedentes no penales) impide que la explicación sea plenamente concluyente.",
+      "fuerza": "moderada",
+      "senales_explicadas": [
+        "puesto_gancho_guardia_chofer",
+        "fachada_seguridad_privada",
+        "boleto_o_traslado_pagado"
+      ]
+    },
+    "tokens_entrada": 45691,
+    "tokens_salida": 1177,
+    "latencia_s": 42.89,
+    "error": null
+  },
+  {
+    "id": "sint-166",
+    "grupo": "dificil",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_dificil; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21262323; la empresa es real, pero no publicó este anuncio",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "El anuncio presenta un riesgo bajo y cuenta con una explicación legítima fuerte, respaldada por la verificación de la empresa GEREH GESTION DE RECURSOS HUMANOS SA DE CV en el DENUE. Además, la vacante exige requisitos formales como contrato y alta en el IMSS con un sueldo congruente, coincidiendo con vacantes documentadas en el Servicio Nacional de Empleo. Por ello, se determina que se trata de una oferta real y se procede a descartar el caso."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [
+        {
+          "senal_id": "hospedaje_y_comida_incluidos",
+          "evidencia": "ofrece_hospedaje: True"
+        },
+        {
+          "senal_id": "sin_experiencia_contratacion_inmediata",
+          "evidencia": "requisitos: ['sin experiencia']"
+        },
+        {
+          "senal_id": "paso_a_mensaje_privado",
+          "evidencia": "contacto: solo_whatsapp: True"
+        }
+      ],
+      "citas": [],
+      "razonamiento": "El anuncio presenta únicamente señales de riesgo clasificadas como ambiguas: contacto exclusivo por WhatsApp, opción de sin experiencia y ofrecimiento de hospedaje. Estas características se explican por la naturaleza del reclutamiento operativo y se compensan con indicios de contratación formal, tales como la solicitud de INE, CURP, firma de contrato y alta en el IMSS por parte de una consultora de recursos humanos. Asimismo, la vacante ofrece un sueldo de $5,400 quincenales congruente con el puesto y no muestra patrones de reclutamiento forzado ni de fraude laboral."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Existe una oferta de empleo real y documentada en el boletín del Servicio Nacional de Empleo para 'Supervisor de Torre BBVA Reforma' con el mismo sueldo de $10,826 mensuales ($5,400 quincenales). El trámite exige documentos oficiales (INE, CURP, contrato y alta ante el IMSS), lo cual concuerda con contrataciones formales de administración de instalaciones corporativas.",
+      "fuerza": "fuerte",
+      "senales_explicadas": [
+        "hospedaje_y_comida_incluidos",
+        "sin_experiencia_contratacion_inmediata",
+        "paso_a_mensaje_privado"
+      ]
+    },
+    "tokens_entrada": 37353,
+    "tokens_salida": 1203,
+    "latencia_s": 34.92,
+    "error": null
+  },
+  {
+    "id": "sint-274",
+    "grupo": "dudoso",
+    "etiqueta": "dudoso",
+    "notas": "tipo dudoso; registro formal",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "Regla fija: El anuncio es demasiado vago para analizarlo con confianza."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [],
+      "citas": [],
+      "razonamiento": "La evidencia disponible es insuficiente, ya que únicamente registra un número de contacto mediante WhatsApp sin detallar puesto, empresa, sueldo, requisitos ni lugar de trabajo. No se identificaron señales asociadas a patrones de reclutamiento del crimen organizado (tales como citas en puntos públicos, transporte pagado o eufemismos criminales) ni a modalidades de fraude laboral. Conforme a los criterios de evaluación, no se debe elevar el nivel de riesgo por la falta de información en el anuncio. Por lo tanto, el riesgo se evalúa como bajo al no haber evidencia de ninguno de los dos patrones."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No es posible construir una explicación legítima concreta debido a la falta de información en el anuncio (carece de puesto, ubicación, empresa o condiciones de trabajo), registrando únicamente un contacto de WhatsApp. Tampoco se identificaron señales de riesgo previas por neutralizar.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 24921,
+    "tokens_salida": 599,
+    "latencia_s": 24.76,
+    "error": null
+  },
+  {
+    "id": "sint-272",
+    "grupo": "dudoso",
+    "etiqueta": "dudoso",
+    "notas": "tipo dudoso; registro coloquial",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "Regla fija: El anuncio es demasiado vago para analizarlo con confianza."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [],
+      "citas": [],
+      "razonamiento": "El anuncio presenta información sumamente vaga e insuficiente, contando únicamente con un número de contacto vía WhatsApp y sin especificar empresa, puesto, ubicación ni remuneración. No se identifican señales de alerta ni evidencia de patrones de reclutamiento por el crimen organizado (como traslados pagados, citas en lugares públicos o eufemismos) ni de fraude laboral (como cobros por adelantado o trabajo por tareas). La falta de datos por sí sola no justifica elevar el nivel de riesgo en ausencia de indicios sospechosos explícitos. Por consiguiente, se evalúa con un nivel de riesgo bajo al no observarse ninguno de estos dos patrones."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "El anuncio no presenta una oferta laboral estructurada ni contiene señales de riesgo de reclutamiento criminal; únicamente cuenta con un canal de contacto por WhatsApp, lo cual es habitual en comunicaciones cotidianas, comerciales o de atención informal. [Validación: fuerza máxima moderada: el Verificador no encontró la empresa en los registros.]",
+      "fuerza": "moderada",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 25066,
+    "tokens_salida": 606,
+    "latencia_s": 25.98,
+    "error": null
+  },
+  {
+    "id": "sint-277",
+    "grupo": "dudoso",
+    "etiqueta": "dudoso",
+    "notas": "tipo dudoso; registro formal",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "Regla fija: El anuncio es demasiado vago para analizarlo con confianza."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [
+        {
+          "senal_id": "paso_a_mensaje_privado",
+          "evidencia": "contacto.solo_whatsapp: True"
+        }
+      ],
+      "citas": [],
+      "razonamiento": "La información contenida en el anuncio es sumamente escasa e insuficiente, ya que no se detallan puesto, sueldo, empresa, ubicación ni requisitos. El único dato disponible es el contacto exclusivo vía WhatsApp, una práctica habitual en ofertas informales de empleo legítimo. Al no observarse elementos como cobros por adelantado, traslados a otros estados, promesas desproporcionadas ni eufemismos de delincuencia organizada, no existen indicios de amenaza. En consecuencia, no se identifica un patrón de reclutamiento criminal ni de fraude laboral."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "El contacto exclusivo a través de WhatsApp es una práctica cotidiana y habitual en pequeños comercios, servicios independientes y contrataciones informales para facilitar la comunicación directa con los solicitantes. Por sí sola, esta vía de contacto no constituye evidencia de ilicitud, aunque la falta de mayores datos sobre el puesto o la empresa en la publicación limita un respaldo más completo.",
+      "fuerza": "moderada",
+      "senales_explicadas": [
+        "paso_a_mensaje_privado"
+      ]
+    },
+    "tokens_entrada": 32985,
+    "tokens_salida": 618,
+    "latencia_s": 27.98,
+    "error": null
+  },
+  {
+    "id": "sint-297",
+    "grupo": "dudoso",
+    "etiqueta": "dudoso",
+    "notas": "tipo dudoso; registro tiktok",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "Regla fija: El anuncio es demasiado vago para analizarlo con confianza."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [
+        {
+          "senal_id": "paso_a_mensaje_privado",
+          "evidencia": "contacto: solo_whatsapp=True"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        }
+      ],
+      "citas": [],
+      "razonamiento": "El anuncio presenta información insuficiente, al no detallar el puesto, sueldo, ubicación de trabajo, requisitos ni la razón social de la empresa. Únicamente se identifica el contacto vía WhatsApp y el uso de un emoji informativo, lo cual corresponde a señales ambiguas comunes en vacantes informales o incompletas. Al no existir evidencias de traslado pagado, hospedaje, citas en centrales o cobros por adelantado, no se observa un patrón de reclutamiento forzado ni de fraude laboral. Por tanto, ante la falta de elementos de riesgo confirmados, la evaluación arroja un nivel de riesgo bajo."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "El contacto exclusivo por WhatsApp y la omisión del nombre de la empresa son prácticas cotidianas en avisos informales de redes sociales o contrataciones de pequeños negocios locales, donde se suelen emplear emojis comunes como 👀. Sin embargo, al tratarse de una publicación con información insuficiente y sin detalles del puesto o empleador, la explicación legítima carece de respaldo formal concreto.",
+      "fuerza": "moderada",
+      "senales_explicadas": [
+        "paso_a_mensaje_privado",
+        "empresa_no_verificable"
+      ]
+    },
+    "tokens_entrada": 26157,
+    "tokens_salida": 647,
+    "latencia_s": 25.54,
+    "error": null
+  },
+  {
+    "id": "sint-279",
+    "grupo": "dudoso",
+    "etiqueta": "dudoso",
+    "notas": "tipo dudoso; registro tiktok",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "Regla fija: El anuncio es demasiado vago para analizarlo con confianza."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [],
+      "citas": [],
+      "razonamiento": "La información proporcionada en la evidencia es insuficiente y muy vaga, ya que no especifica el puesto, la empresa, el sueldo ni la ubicación de la oferta. No se observan señales características de reclutamiento por el crimen organizado, tales como ofertas de traslado, hospedaje, citas en lugares públicos o uso de eufemismos de grupos delictivos. Tampoco se detectan patrones de fraude laboral, como cobro por adelantado o esquemas de trabajo remoto por tareas. Por lo tanto, al no haber elementos para determinar un patrón delictivo, el nivel de riesgo evaluado es bajo."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "El anuncio no contiene señales de riesgo detectadas por el Analista ni elementos que sugieran reclutamiento criminal. El uso de emojis cotidianos es común en publicaciones informales en redes sociales, si bien la publicación presenta información insuficiente sobre el puesto. [Validación: fuerza máxima moderada: el Verificador no encontró la empresa en los registros.]",
+      "fuerza": "moderada",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 21430,
+    "tokens_salida": 522,
+    "latencia_s": 21.73,
+    "error": null
+  }
+]
