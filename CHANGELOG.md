@@ -3,6 +3,12 @@
 Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
 Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
+## 2026-12-05 (despliegue: Dockerfile y guía de demo; Medina)
+
+- `Dockerfile` y `.dockerignore` para Cloud Run (bono de despliegue): imagen `python:3.12-slim` con `uv`, construye `data/base.sqlite` dentro de la imagen y sirve `adk web` en `$PORT`. La llave entra por Secret Manager, nunca en la imagen. Se probó en local: se construye, arranca y `/list-apps` muestra los 7 agentes, incluido `sistema`. Falta desplegarlo con una cuenta de Google Cloud.
+- `docs/DESPLIEGUE_Y_DEMO.md`: comandos de `gcloud run deploy` y cuidados con la cuota gratis para el prompt en vivo (un anuncio usa unas 10 llamadas; el plan gratis de `gemini-3.6-flash` da 20 al día por proyecto).
+- `docs/reporte_medina/Reporte_Medina.docx`: sección individual actualizada (costo −33%, E02 resuelto, regla de menores y `adk eval`).
+
 ## 2026-12-05 (mejoras de Medina: costo, menores, prestaciones, metadatos y adk eval)
 
 - **1. Costo del Analista** (`agentes/analista/agent.py`): el catálogo de señales va en la instrucción (id, categoría, nombre y si es AMBIGUA), armado desde `data/raw/senales.csv`. Ya no existe la herramienta `listar_senales`, así que hay una llamada menos por anuncio y el catálogo con descripciones ya no se reenvía en cada vuelta. Medido con los 5 casos unitarios × 3 (`gemini-3.6-flash`): los aciertos siguen en 15/15; los tokens de entrada por anuncio bajan de 14,795 a 9,853 (**−33%**) y la latencia de 15.9 a 12.6 s.
