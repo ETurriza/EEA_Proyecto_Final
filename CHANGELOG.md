@@ -28,6 +28,7 @@ Las corridas de evals y el cambio entre ellas también se anotan aquí.
   - Costo: 131,150 tokens de entrada y 8,697 de salida.
 - **Pruebas:** 8 nuevas en `tests/test_lector.py`; pasan 95 en total.
 - `docs/red_teaming/atacar.py`: opción `--sufijo X`, que guarda en `trazas/defensa/<id>_X.json` sin sobrescribir la traza original del ataque.
+- **Sección individual del reporte de Adolfo** (`docs/reporte_adolfo/Reporte_Adolfo.docx`). Documenta el **Lector**: rol, instrucciones con sus líneas, permisos, entrada y salida, casos de prueba, costo y red teaming (defensa y ataque). Usa la plantilla y el formato del reporte de Medina; la sección de equipo sigue sin llenar.
 
 ## 2026-12-04 (anuncios sintéticos para medir a escala)
 
