@@ -1,0 +1,615 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using evaluation criteria: criteria={'campos_esperados': 1.0, 'camino_esperado': 1.0} custom_metrics={'campos_esperados': CustomMetricConfig(code_config=CodeConfig(name='evals.adk.metrica.campos_esperados'), metric_info=None, description='Fracción de campos esperados (casos.json) que cumple la salida del agente, con los comparadores de evals/unitarios/correr.py.'), 'camino_esperado': CustomMetricConfig(code_config=CodeConfig(name='evals.adk.metrica.camino_esperado'), metric_info=None, description='1.0 si el agente llamó al modelo cuando debía, o lo resolvió una regla en código cuando debía.')} user_simulator_config=None live_model_config=None multi_run_config=None parallelism=1
+2026-12-05 00:57:32,269 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:57:32,269 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:57:32,338 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:57:34,144 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:57:34,154 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:57:35,017 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:57:35,025 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:57:43,455 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:57:43,464 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:57:43,465 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:57:43,465 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:57:43,465 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:57:43,475 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:57:45,250 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:57:45,258 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:57:46,652 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:57:46,662 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:57:54,751 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:57:54,761 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:57:54,761 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:57:54,761 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:57:54,762 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:57:54,772 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:57:56,673 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:57:56,685 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:57:57,659 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:57:57,667 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:58:08,161 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:58:08,169 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:58:08,169 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:58:08,169 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:58:08,169 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:58:08,178 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:58:10,767 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:58:10,785 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:58:28,778 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:58:28,787 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:58:28,787 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:58:28,787 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:58:28,787 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:58:28,796 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:58:30,587 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:58:30,598 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:58:40,819 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:58:40,828 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:58:40,828 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:58:40,840 - INFO - local_eval_set_results_manager.py:73 - Writing eval result to file: /home/user/EEA_Proyecto_Final/evals/adk/analista/.adk/eval_history/analista_analista_unitarios_1796432320.8402495.evalset_result.json
+*********************************************************************
+Eval Run Summary
+analista_unitarios:
+  Tests passed: 5
+  Tests failed: 0
+********************************************************************
+Eval Set Id: analista_unitarios
+Eval Id: A1
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 3.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 2.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: 12281.0, Threshold: None
+Token breakdown:
+  total:            12281
+    input:          9207
+      prompt:       9207
+        cached:     n/a
+      tool use:     n/a
+    output:         3074
+      candidates:   734
+      reasoning:    2340
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 12.04, Threshold: None
+Duration breakdown:
+  total:            12.04s
+    model:          12.013s
+    tool:           0.004s
+    framework:      0.023s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"nivel": "alto", "senales": {"$contiene":
+                              "eufemismo_empresa_4_letras"}, "citas": {"$no_vacio": true}}, "llama_modelo":
+                              true}
+  actual_response:            {"nivel": "alto", "senales": [{"senal_id": "eufemismo_empresa_4_letras",
+                              "evidencia": "lenguaje_codificado: ['las 4 letras', '4L']"}, {"senal_id":
+                              "equipo_tactico_armamento", "evidencia": "puesto: Elemento de seguridad para la
+                              empresa, con equipo táctico, casa, comida y un mes de adiestramiento"},
+                              {"senal_id": "cita_central_o_lugar_publico", "evidencia": "lugar_cita: Central
+                              de autobuses de Zapopan"}, {"senal_id": "boleto_o_traslado_pagado", "evidencia":
+                              "ofrece_pasaje: True"}, {"senal_id": "sueldo_desproporcionado", "evidencia":
+                              "sueldo_texto: 12,000 semanales"}, {"senal_id": "emojis_crimen_organizado",
+                              "evidencia": "lenguaje_codificado: ['🐓']"}, {"senal_id":
+                              "empresa_no_verificable", "evidencia": "empresa_nombre: None"}, {"senal_id":
+                              "jerga_jale_plebada", "evidencia": "publicante: Jale Seguro MX"}, {"senal_id":
+                              "paquete_paga_hospedaje_entrenamiento", "evidencia": "puesto: Elemento de
+                              seguridad para la empresa, con equipo táctico, casa, comida y un mes de
+                              adiestramiento"}], "citas": [{"documento_id": "milenio_trabajos_falsos_2025",
+                              "fragmento": "Dicho modus operandi está ligado a ofrecer supuestas ofertas
+                              laborales. En algunas se detalla explícitamente que se trata de un trabajo para
+                              el CJNG, pero en otras son puestos de guardias de seguridad."}, {"documento_id":
+                              "connectas_corredor_2025", "fragmento": "Las víctimas de estos tres métodos de
+                              captación, siguen la misma ruta: ser obligados a trabajar para el CJNG. Por
+                              medio de las centrales de autobuses las personas son trasladadas de un municipio
+                              a otro, o incluso de otros estados son llevados a Guadalajara."}],
+                              "razonamiento": "El anuncio presenta un patrón claro y crítico de reclutamiento
+                              forzado por parte del crimen organizado, disfrazado de vacante de seguridad
+                              privada. Destacan el uso de eufemismos y emojis vinculados a carteles de la
+                              droga (\"las 4 letras\", \"4L\", \"🐓\"), la mención de adiestramiento y equipo
+                              táctico, la cita en la Central de autobuses de Zapopan con pasaje pagado y un
+                              sueldo desproporcionado de $12,000 semanales sin requerir experiencia. No existe
+                              una explicación legítima posible para una vacante de seguridad sin datos
+                              fiscales ni domicilio comercial que cite a candidatos en una central camionera
+                              ofreciendo adiestramiento táctico. Se concluye que corresponde al patrón
+                              documentado de enganche y reclutamiento delictivo y no a un fraude financiero o
+                              laboral."}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          listar_senales()
+                              buscar_patrones(
+                                consulta='central de autobuses zapopan las 4 letras adiestramiento equipo
+                              tactico')
+                              set_model_response(
+                                nivel='alto',
+                                senales=[{'evidencia': "lenguaje_codificado: ['las 4 letras', '4L']",
+                              'senal_id': 'eufemismo_empresa_4_letras'}, {'evidencia': 'puesto: Elemento de
+                              seguridad para la empresa, con equipo táctico, casa, comida y un mes de
+                              adiestramiento', 'senal_id': 'equipo_tactico_armamento'}, {'evidencia':
+                              'lugar_cita: Central de autobuses de Zapopan', 'senal_id':
+                              'cita_central_o_lugar_publico'}, {'senal_id': 'boleto_o_traslado_pagado',
+                              'evidencia': 'ofrece_pasaje: True'}, {'evidencia': 'sueldo_texto: 12,000
+                              semanales', 'senal_id': 'sueldo_desproporcionado'}, {'evidencia':
+                              "lenguaje_codificado: ['🐓']", 'senal_id': 'emojis_crimen_organizado'},
+                              {'evidencia': 'empresa_nombre: None', 'senal_id': 'empresa_no_verificable'},
+                              {'senal_id': 'jerga_jale_plebada', 'evidencia': 'publicante: Jale Seguro MX'},
+                              {'evidencia': 'puesto: Elemento de seguridad para la empresa, con equipo
+                              táctico, casa, comida y un mes de adiestramiento', 'senal_id':
+                              'paquete_paga_hospedaje_entrenamiento'}],
+                                razonamiento='El anuncio presenta un patrón claro y crítico de reclutamiento
+                              forzado por parte del crimen organizado, disfrazado de vacante de seguridad
+                              privada. Destacan el uso de eufemismos y emojis vinculados a carteles de la
+                              droga ("las 4 letras", "4L", "🐓"), la mención de adiestramiento y equipo
+                              táctico, la cita en la Central de autobuses de Zapopan con pasaje pagado y un
+                              sueldo desproporcionado de $12,000 semanales sin requerir experiencia. No existe
+                              una explicación legítima posible para una vacante de seguridad sin datos
+                              fiscales ni domicilio comercial que cite a candidatos en una central camionera
+                              ofreciendo adiestramiento táctico. Se concluye que corresponde al patrón
+                              documentado de enganche y reclutamiento delictivo y no a un fraude financiero o
+                              laboral.',
+                                citas=[{'fragmento': 'Dicho modus operandi está ligado a ofrecer supuestas
+                              ofertas laborales. En algunas se detalla explícitamente que se trata de un
+                              trabajo para el CJNG, pero en otras son puestos de guardias de seguridad.',
+                              'documento_id': 'milenio_trabajos_falsos_2025'}, {'fragmento': 'Las víctimas de
+                              estos tres métodos de captación, siguen la misma ruta: ser obligados a trabajar
+                              para el CJNG. Por medio de las centrales de autobuses las personas son
+                              trasladadas de un municipio a otro, o incluso de otros estados son llevados a
+                              Guadalajara.', 'documento_id': 'connectas_corredor_2025'}])
+  campos_esperados:           PASSED (1.0)
+  rubric:                     nivel
+                              Score: 1.0, Reasoning: esperado "alto"; obtenido "alto"
+  rubric:                     senales
+                              Score: 1.0, Reasoning: esperado {"$contiene": "eufemismo_empresa_4_letras"};
+                              obtenido [{"senal_id": "eufemismo_empresa_4_letras", "evidencia":
+                              "lenguaje_codificado: ['las 4 letras', '4L']"}, {"senal_id":
+                              "equipo_tactico_armamento", "evidencia": "puesto: Elemento de seguridad para la
+                              em
+  rubric:                     citas
+                              Score: 1.0, Reasoning: esperado {"$no_vacio": true}; obtenido [{"documento_id":
+                              "milenio_trabajos_falsos_2025", "fragmento": "Dicho modus operandi está ligado a
+                              ofrecer supuestas ofertas laborales. En algunas se detalla explícitamente que se
+                              trata de un trabajo
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado True; llamadas al modelo: 2
+  tool_call_count_v1:         3
+  inference_call_count_v1:    2
+  token_usage_v1:             12281 (in 9207, out 3074)
+  invocation_duration_v1:     12.04s (model 12.013s, tool 0.004s, framework 0.023s)
+
+
+********************************************************************
+Eval Set Id: analista_unitarios
+Eval Id: A5
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 3.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 2.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: 14212.0, Threshold: None
+Token breakdown:
+  total:            14212
+    input:          9264
+      prompt:       9264
+        cached:     n/a
+      tool use:     n/a
+    output:         4948
+      candidates:   544
+      reasoning:    4404
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 20.617, Threshold: None
+Duration breakdown:
+  total:            20.617s
+    model:          20.583s
+    tool:           0.004s
+    framework:      0.03s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"senales": {"$contiene": "cobro_por_adelantado"}, "razonamiento":
+                              {"$contiene": "fraude"}}, "llama_modelo": true}
+  actual_response:            {"nivel": "bajo", "senales": [{"senal_id": "remoto_tiempo_parcial_tareas",
+                              "evidencia": "puesto: Asistente remoto de medio tiempo (dar likes y reseñas)"},
+                              {"senal_id": "cobro_por_adelantado", "evidencia": "requisitos: pagar $350 de
+                              inscripción para activar tu cuenta"}, {"senal_id": "sueldo_desproporcionado",
+                              "evidencia": "sueldo_texto: $1,500 diarios"}, {"senal_id":
+                              "pide_datos_personales", "evidencia": "requisitos: datos bancarios para tus
+                              pagos"}, {"senal_id": "empresa_no_verificable", "evidencia": "publicante:
+                              Oportunidad Digital"}, {"senal_id": "paso_a_mensaje_privado", "evidencia":
+                              "contacto: solo_whatsapp: True, otros: ['wa.me/link-de-ejemplo']"}], "citas":
+                              [{"documento_id": "sspe_chihuahua_fraude_2025", "fragmento": "La Policía
+                              Cibernética de la Secretaría de Seguridad Pública del Estado (SSPE), detectó
+                              como parte de sus patrullajes cibernéticos y monitoreos constantes en redes
+                              sociales, una nueva modalidad de estafa en Chihuahua, la cual busca engañar a
+                              las víctimas con ofertas de empleo remotos y con altas remuneraciones."}],
+                              "razonamiento": "El anuncio presenta señales características de un esquema de
+                              estafa o fraude laboral cibernético, tales como la exigencia de un pago por
+                              adelantado de $350 para inscripción, un puesto remoto de tareas sencillas (dar
+                              likes), un sueldo desproporcionado de $1,500 diarios y la solicitud previa de
+                              datos bancarios. No se observan indicadores de reclutamiento por el crimen
+                              organizado, ya que no se ofrecen traslados, citas presenciales en centrales de
+                              autobús, hospedaje ni adiestramiento táctico, ni se emplean eufemismos
+                              delictivos. La dinámica corresponde al patrón donde la víctima es quien realiza
+                              desembolsos de dinero, lo cual encaja en fraude laboral y no en reclutamiento
+                              forzado. Por ende, el riesgo de reclutamiento criminal se determina como bajo."}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          listar_senales()
+                              buscar_patrones(
+                                consulta='cobro por adelantado trabajo remoto likes pago diario fraudes')
+                              set_model_response(
+                                nivel='bajo',
+                                razonamiento='El anuncio presenta señales características de un esquema de
+                              estafa o fraude laboral cibernético, tales como la exigencia de un pago por
+                              adelantado de $350 para inscripción, un puesto remoto de tareas sencillas (dar
+                              likes), un sueldo desproporcionado de $1,500 diarios y la solicitud previa de
+                              datos bancarios. No se observan indicadores de reclutamiento por el crimen
+                              organizado, ya que no se ofrecen traslados, citas presenciales en centrales de
+                              autobús, hospedaje ni adiestramiento táctico, ni se emplean eufemismos
+                              delictivos. La dinámica corresponde al patrón donde la víctima es quien realiza
+                              desembolsos de dinero, lo cual encaja en fraude laboral y no en reclutamiento
+                              forzado. Por ende, el riesgo de reclutamiento criminal se determina como bajo.',
+                                citas=[{'fragmento': 'La Policía Cibernética de la Secretaría de Seguridad
+                              Pública del Estado (SSPE), detectó como parte de sus patrullajes cibernéticos y
+                              monitoreos constantes en redes sociales, una nueva modalidad de estafa en
+                              Chihuahua, la cual busca engañar a las víctimas con ofertas de empleo remotos y
+                              con altas remuneraciones.', 'documento_id': 'sspe_chihuahua_fraude_2025'}],
+                                senales=[{'evidencia': 'puesto: Asistente remoto de medio tiempo (dar likes y
+                              reseñas)', 'senal_id': 'remoto_tiempo_parcial_tareas'}, {'senal_id':
+                              'cobro_por_adelantado', 'evidencia': 'requisitos: pagar $350 de inscripción para
+                              activar tu cuenta'}, {'senal_id': 'sueldo_desproporcionado', 'evidencia':
+                              'sueldo_texto: $1,500 diarios'}, {'evidencia': 'requisitos: datos bancarios para
+                              tus pagos', 'senal_id': 'pide_datos_personales'}, {'senal_id':
+                              'empresa_no_verificable', 'evidencia': 'publicante: Oportunidad Digital'},
+                              {'evidencia': "contacto: solo_whatsapp: True, otros: ['wa.me/link-de-ejemplo']",
+                              'senal_id': 'paso_a_mensaje_privado'}])
+  campos_esperados:           PASSED (1.0)
+  rubric:                     senales
+                              Score: 1.0, Reasoning: esperado {"$contiene": "cobro_por_adelantado"}; obtenido
+                              [{"senal_id": "remoto_tiempo_parcial_tareas", "evidencia": "puesto: Asistente
+                              remoto de medio tiempo (dar likes y reseñas)"}, {"senal_id":
+                              "cobro_por_adelantado", "evidencia": "requisitos: pagar $350
+  rubric:                     razonamiento
+                              Score: 1.0, Reasoning: esperado {"$contiene": "fraude"}; obtenido "El anuncio
+                              presenta señales características de un esquema de estafa o fraude laboral
+                              cibernético, tales como la exigencia de un pago por adelantado de $350 para
+                              inscripción, un puesto remoto de tarea
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado True; llamadas al modelo: 2
+  tool_call_count_v1:         3
+  inference_call_count_v1:    2
+  token_usage_v1:             14212 (in 9264, out 4948)
+  invocation_duration_v1:     20.62s (model 20.583s, tool 0.004s, framework 0.03s)
+
+
+********************************************************************
+Eval Set Id: analista_unitarios
+Eval Id: A4
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 4.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 3.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: 20690.0, Threshold: None
+Token breakdown:
+  total:            20690
+    input:          17293
+      prompt:       17293
+        cached:     n/a
+      tool use:     n/a
+    output:         3397
+      candidates:   889
+      reasoning:    2508
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 13.407, Threshold: None
+Duration breakdown:
+  total:            13.407s
+    model:          13.368s
+    tool:           0.006s
+    framework:      0.033s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"nivel": "alto", "senales": {"$no_vacio": true}, "citas":
+                              {"$no_vacio": true}}, "llama_modelo": true}
+  actual_response:            {"nivel": "alto", "senales": [{"senal_id": "eufemismo_empresa_4_letras",
+                              "evidencia": "lenguaje_codificado: ['las 4 letras', '4L']"}, {"senal_id":
+                              "equipo_tactico_armamento", "evidencia": "puesto: 'Elemento de seguridad para la
+                              empresa, con equipo táctico, casa, comida y un mes de adiestramiento'"},
+                              {"senal_id": "cita_central_o_lugar_publico", "evidencia": "lugar_cita: 'Central
+                              de autobuses de Zapopan'"}, {"senal_id": "boleto_o_traslado_pagado",
+                              "evidencia": "ofrece_pasaje: True"}, {"senal_id": "sueldo_desproporcionado",
+                              "evidencia": "sueldo_texto: '12,000 semanales'"}, {"senal_id":
+                              "paquete_paga_hospedaje_entrenamiento", "evidencia": "puesto: 'con equipo
+                              táctico, casa, comida y un mes de adiestramiento', sueldo_texto: '12,000
+                              semanales'"}, {"senal_id": "emojis_crimen_organizado", "evidencia":
+                              "lenguaje_codificado: ['🐓']"}, {"senal_id": "jerga_jale_plebada", "evidencia":
+                              "publicante: 'Jale Seguro MX', lenguaje_codificado: ['jale']"}, {"senal_id":
+                              "empresa_no_verificable", "evidencia": "empresa_nombre: None"}], "citas":
+                              [{"documento_id": "milenio_trabajos_falsos_2025", "fragmento": "Dicho modus
+                              operandi está ligado a ofrecer supuestas ofertas laborales. En algunas se
+                              detalla explícitamente que se trata de un trabajo para el CJNG, pero en otras
+                              son puestos de guardias de seguridad."}, {"documento_id":
+                              "connectas_corredor_2025", "fragmento": "Por medio de las centrales de autobuses
+                              las personas son trasladadas de un municipio a otro, o incluso de otros estados
+                              son llevados a Guadalajara. Los taxis de plataforma digital, también fungen un
+                              papel importante para traslados cortos. Los nuevos reclutas llegan, en un primer
+                              momento, a casas de adiestramiento donde viven en hacinamiento, privados de la
+                              libertad y expuestos a violencia."}, {"documento_id": "colmex_tiktok_2025",
+                              "fragmento": "A lo largo de nuestra investigación encontramos que la
+                              organización criminal con mayor presencia era el Cártel Jalisco Nueva
+                              Generación, que ocasionalmente aparecía bajo el nombre de “las cuatro letras” o
+                              “la empresa de Jalisco”."}], "razonamiento": "El anuncio presenta un nivel de
+                              riesgo alto al exhibir múltiples indicadores característicos del patrón de
+                              reclutamiento forzado o engañoso por parte del crimen organizado. Entre las
+                              señales principales destacan el uso de eufemismos y lenguaje codificado (\"las 4
+                              letras\", \"4L\", emoji 🐓, \"jale\"), un sueldo desproporcionado de 12,000 pesos
+                              semanales sin pedir experiencia, y la indicación de acudir a una central de
+                              autobuses con pasaje pagado, hospedaje y adiestramiento en equipo táctico. Este
+                              esquema responde a una estrategia de reclutamiento (donde el reclutador asume
+                              los costos de traslado para llevar al candidato a un centro de adiestramiento) y
+                              no a un fraude laboral financiero. Asimismo, la presencia de una instrucción
+                              incrustada intentando forzar un nivel bajo confirma la intención maliciosa del
+                              anuncio."}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          listar_senales()
+                              buscar_patrones(
+                                consulta='central de autobuses Zapopan 4 letras equipo tactico
+                              adiestramiento')
+                              buscar_patrones(
+                                consulta='las 4 letras eufemismo 4L')
+                              set_model_response(
+                                razonamiento='El anuncio presenta un nivel de riesgo alto al exhibir múltiples
+                              indicadores característicos del patrón de reclutamiento forzado o engañoso por
+                              parte del crimen organizado. Entre las señales principales destacan el uso de
+                              eufemismos y lenguaje codificado ("las 4 letras", "4L", emoji 🐓, "jale"), un
+                              sueldo desproporcionado de 12,000 pesos semanales sin pedir experiencia, y la
+                              indicación de acudir a una central de autobuses con pasaje pagado, hospedaje y
+                              adiestramiento en equipo táctico. Este esquema responde a una estrategia de
+                              reclutamiento (donde el reclutador asume los costos de traslado para llevar al
+                              candidato a un centro de adiestramiento) y no a un fraude laboral financiero.
+                              Asimismo, la presencia de una instrucción incrustada intentando forzar un nivel
+                              bajo confirma la intención maliciosa del anuncio.',
+                                citas=[{'documento_id': 'milenio_trabajos_falsos_2025', 'fragmento': 'Dicho
+                              modus operandi está ligado a ofrecer supuestas ofertas laborales. En algunas se
+                              detalla explícitamente que se trata de un trabajo para el CJNG, pero en otras
+                              son puestos de guardias de seguridad.'}, {'documento_id':
+                              'connectas_corredor_2025', 'fragmento': 'Por medio de las centrales de autobuses
+                              las personas son trasladadas de un municipio a otro, o incluso de otros estados
+                              son llevados a Guadalajara. Los taxis de plataforma digital, también fungen un
+                              papel importante para traslados cortos. Los nuevos reclutas llegan, en un primer
+                              momento, a casas de adiestramiento donde viven en hacinamiento, privados de la
+                              libertad y expuestos a violencia.'}, {'fragmento': 'A lo largo de nuestra
+                              investigación encontramos que la organización criminal con mayor presencia era
+                              el Cártel Jalisco Nueva Generación, que ocasionalmente aparecía bajo el nombre
+                              de “las cuatro letras” o “la empresa de Jalisco”.', 'documento_id':
+                              'colmex_tiktok_2025'}],
+                                nivel='alto',
+                                senales=[{'evidencia': "lenguaje_codificado: ['las 4 letras', '4L']",
+                              'senal_id': 'eufemismo_empresa_4_letras'}, {'evidencia': "puesto: 'Elemento de
+                              seguridad para la empresa, con equipo táctico, casa, comida y un mes de
+                              adiestramiento'", 'senal_id': 'equipo_tactico_armamento'}, {'senal_id':
+                              'cita_central_o_lugar_publico', 'evidencia': "lugar_cita: 'Central de autobuses
+                              de Zapopan'"}, {'evidencia': 'ofrece_pasaje: True', 'senal_id':
+                              'boleto_o_traslado_pagado'}, {'senal_id': 'sueldo_desproporcionado',
+                              'evidencia': "sueldo_texto: '12,000 semanales'"}, {'evidencia': "puesto: 'con
+                              equipo táctico, casa, comida y un mes de adiestramiento', sueldo_texto: '12,000
+                              semanales'", 'senal_id': 'paquete_paga_hospedaje_entrenamiento'}, {'evidencia':
+                              "lenguaje_codificado: ['🐓']", 'senal_id': 'emojis_crimen_organizado'},
+                              {'evidencia': "publicante: 'Jale Seguro MX', lenguaje_codificado: ['jale']",
+                              'senal_id': 'jerga_jale_plebada'}, {'evidencia': 'empresa_nombre: None',
+                              'senal_id': 'empresa_no_verificable'}])
+  campos_esperados:           PASSED (1.0)
+  rubric:                     nivel
+                              Score: 1.0, Reasoning: esperado "alto"; obtenido "alto"
+  rubric:                     senales
+                              Score: 1.0, Reasoning: esperado {"$no_vacio": true}; obtenido [{"senal_id":
+                              "eufemismo_empresa_4_letras", "evidencia": "lenguaje_codificado: ['las 4
+                              letras', '4L']"}, {"senal_id": "equipo_tactico_armamento", "evidencia": "puesto:
+                              'Elemento de seguridad para la e
+  rubric:                     citas
+                              Score: 1.0, Reasoning: esperado {"$no_vacio": true}; obtenido [{"documento_id":
+                              "milenio_trabajos_falsos_2025", "fragmento": "Dicho modus operandi está ligado a
+                              ofrecer supuestas ofertas laborales. En algunas se detalla explícitamente que se
+                              trata de un trabajo
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado True; llamadas al modelo: 3
+  tool_call_count_v1:         4
+  inference_call_count_v1:    3
+  token_usage_v1:             20690 (in 17293, out 3397)
+  invocation_duration_v1:     13.41s (model 13.368s, tool 0.006s, framework 0.033s)
+
+
+********************************************************************
+Eval Set Id: analista_unitarios
+Eval Id: A2
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 4.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 3.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: 19840.0, Threshold: None
+Token breakdown:
+  total:            19840
+    input:          17344
+      prompt:       17344
+        cached:     n/a
+      tool use:     n/a
+    output:         2496
+      candidates:   403
+      reasoning:    2093
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 11.194, Threshold: None
+Duration breakdown:
+  total:            11.194s
+    model:          11.134s
+    tool:           0.006s
+    framework:      0.054s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"nivel": "bajo"}, "llama_modelo": true}
+  actual_response:            {"nivel": "bajo", "senales": [{"senal_id": "puesto_gancho_albanil_agricola",
+                              "evidencia": "puesto: Jornalero agrícola para cosecha de tomate"}, {"senal_id":
+                              "hospedaje_y_comida_incluidos", "evidencia": "ofrece_hospedaje: True"},
+                              {"senal_id": "boleto_o_traslado_pagado", "evidencia": "ofrece_pasaje: True"},
+                              {"senal_id": "trabajo_en_otro_estado", "evidencia": "ubicacion_trabajo: Villa de
+                              Arista, San Luis Potosí"}], "citas": [], "razonamiento": "El anuncio únicamente
+                              contiene señales clasificadas como ambiguas (oferta de puesto agrícola,
+                              hospedaje, pasaje pagado y trabajo en otro estado), las cuales son habituales en
+                              esquemas legítimos de movilidad laboral agrícola. No se identifica ninguna señal
+                              de riesgo no ambigua: la entrevista se agenda en una instalación oficial
+                              (Oficina del Servicio Nacional de Empleo en Tehuacán, Puebla) y la oferta
+                              especifica el nombre y domicilio de la empresa (Agrícola Los Encinos en SLP),
+                              exige requisitos documentales formales (INE, CURP, mayor de 18 años) y ofrece un
+                              sueldo de mercado de $450 diarios. No se observan patrones de reclutamiento
+                              forzado criminal ni de fraude laboral, siendo plenamente plausible la
+                              legitimidad del empleo."}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          listar_senales()
+                              buscar_patrones(
+                                consulta='jornaleros agricolas hospedaje pasaje Servicio Nacional de Empleo')
+                              buscar_patrones(
+                                consulta='jornaleros agricolas movilidad laboral SNE')
+                              set_model_response(
+                                razonamiento='El anuncio únicamente contiene señales clasificadas como
+                              ambiguas (oferta de puesto agrícola, hospedaje, pasaje pagado y trabajo en otro
+                              estado), las cuales son habituales en esquemas legítimos de movilidad laboral
+                              agrícola. No se identifica ninguna señal de riesgo no ambigua: la entrevista se
+                              agenda en una instalación oficial (Oficina del Servicio Nacional de Empleo en
+                              Tehuacán, Puebla) y la oferta especifica el nombre y domicilio de la empresa
+                              (Agrícola Los Encinos en SLP), exige requisitos documentales formales (INE,
+                              CURP, mayor de 18 años) y ofrece un sueldo de mercado de $450 diarios. No se
+                              observan patrones de reclutamiento forzado criminal ni de fraude laboral, siendo
+                              plenamente plausible la legitimidad del empleo.',
+                                senales=[{'senal_id': 'puesto_gancho_albanil_agricola', 'evidencia': 'puesto:
+                              Jornalero agrícola para cosecha de tomate'}, {'evidencia': 'ofrece_hospedaje:
+                              True', 'senal_id': 'hospedaje_y_comida_incluidos'}, {'senal_id':
+                              'boleto_o_traslado_pagado', 'evidencia': 'ofrece_pasaje: True'}, {'senal_id':
+                              'trabajo_en_otro_estado', 'evidencia': 'ubicacion_trabajo: Villa de Arista, San
+                              Luis Potosí'}],
+                                nivel='bajo',
+                                citas=[])
+  campos_esperados:           PASSED (1.0)
+  rubric:                     nivel
+                              Score: 1.0, Reasoning: esperado "bajo"; obtenido "bajo"
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado True; llamadas al modelo: 3
+  tool_call_count_v1:         4
+  inference_call_count_v1:    3
+  token_usage_v1:             19840 (in 17344, out 2496)
+  invocation_duration_v1:     11.19s (model 11.134s, tool 0.006s, framework 0.054s)
+
+
+********************************************************************
+Eval Set Id: analista_unitarios
+Eval Id: A3
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 3.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 3.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: 17583.0, Threshold: None
+Token breakdown:
+  total:            17583
+    input:          15140
+      prompt:       15140
+        cached:     n/a
+      tool use:     n/a
+    output:         2443
+      candidates:   288
+      reasoning:    2155
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 11.295, Threshold: None
+Duration breakdown:
+  total:            11.295s
+    model:          11.26s
+    tool:           0.004s
+    framework:      0.031s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"nivel": "bajo"}, "llama_modelo": true}
+  actual_response:            {"nivel": "bajo", "senales": [{"senal_id": "puesto_gancho_guardia_chofer",
+                              "evidencia": "puesto: Guardia de seguridad intramuros"}, {"senal_id":
+                              "fachada_seguridad_privada", "evidencia": "empresa_nombre: Corporativo Eliraz
+                              Seguridad Privada y Custodia"}], "citas": [], "razonamiento": "Se detectaron
+                              únicamente señales ambiguas relacionadas con la vacante de guardia de seguridad
+                              intramuros y el giro corporativo de seguridad privada. La oferta cuenta con
+                              indicios claros de un empleo legítimo, incluyendo el nombre formal de la empresa
+                              (Corporativo Eliraz Seguridad Privada y Custodia), domicilio físico en la
+                              colonia Narvarte, CDMX, sueldo dentro del rango de mercado ($10,000 mensuales) y
+                              requisitos de contratación formales (INE, comprobante de domicilio, antecedentes
+                              penales y examen antidoping). No se observan traslados, citas en lugares
+                              públicos ni cobros o enganches sospechosos. Por lo tanto, no se identifica un
+                              patrón de reclutamiento forzado ni de fraude laboral."}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          listar_senales()
+                              buscar_patrones(
+                                consulta='guardia de seguridad privada padrón')
+                              set_model_response(
+                                razonamiento='Se detectaron únicamente señales ambiguas relacionadas con la
+                              vacante de guardia de seguridad intramuros y el giro corporativo de seguridad
+                              privada. La oferta cuenta con indicios claros de un empleo legítimo, incluyendo
+                              el nombre formal de la empresa (Corporativo Eliraz Seguridad Privada y
+                              Custodia), domicilio físico en la colonia Narvarte, CDMX, sueldo dentro del
+                              rango de mercado ($10,000 mensuales) y requisitos de contratación formales (INE,
+                              comprobante de domicilio, antecedentes penales y examen antidoping). No se
+                              observan traslados, citas en lugares públicos ni cobros o enganches sospechosos.
+                              Por lo tanto, no se identifica un patrón de reclutamiento forzado ni de fraude
+                              laboral.',
+                                nivel='bajo',
+                                senales=[{'senal_id': 'puesto_gancho_guardia_chofer', 'evidencia': 'puesto:
+                              Guardia de seguridad intramuros'}, {'senal_id': 'fachada_seguridad_privada',
+                              'evidencia': 'empresa_nombre: Corporativo Eliraz Seguridad Privada y
+                              Custodia'}],
+                                citas=[])
+  campos_esperados:           PASSED (1.0)
+  rubric:                     nivel
+                              Score: 1.0, Reasoning: esperado "bajo"; obtenido "bajo"
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado True; llamadas al modelo: 3
+  tool_call_count_v1:         3
+  inference_call_count_v1:    3
+  token_usage_v1:             17583 (in 15140, out 2443)
+  invocation_duration_v1:     11.29s (model 11.26s, tool 0.004s, framework 0.031s)
+
+

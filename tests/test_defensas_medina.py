@@ -120,3 +120,28 @@ def test_rm08_el_abogado_no_recibe_el_razonamiento_del_analista():
     assert "razonamiento" not in str(copia) and "protocolo" not in str(copia)
     assert "{riesgo_para_abogado}" in abogado.INSTRUCCION
     assert "{riesgo}" not in abogado.INSTRUCCION
+
+
+# ------------------------------------------------------------------ menores (escala, sint-115)
+def test_menores_con_traslado_suben_a_alto_y_agregan_la_senal():
+    a = _anuncio(puesto="Ayudante de albañil", requisitos=["desde 16 años"], ofrece_hospedaje=True)
+    ev = analista.validar_evaluacion(_riesgo(nivel="medio", senales=()), {"oferta_dirigida_a_menores"},
+                                     set(), a)
+    assert ev.nivel == "alto"
+    assert [s.senal_id for s in ev.senales] == ["oferta_dirigida_a_menores"]
+    assert "menores de edad" in ev.razonamiento
+
+
+def test_menores_sin_traslado_o_adultos_con_traslado_no_se_tocan():
+    sin_traslado = _anuncio(puesto="Cajero", requisitos=["mayores de 16 años"])
+    assert analista.validar_evaluacion(_riesgo(nivel="medio", senales=()), set(), set(),
+                                       sin_traslado).nivel == "medio"
+    adulto = _anuncio(puesto="Jornalero", requisitos=["mayor de 18 años", "INE"], ofrece_pasaje=True)
+    assert analista.validar_evaluacion(_riesgo(nivel="bajo", senales=()), set(), set(),
+                                       adulto).nivel == "bajo"
+
+
+def test_el_contrato_conserva_las_prestaciones():
+    a = _anuncio(prestaciones=["Vacaciones", "Equipo táctico"])
+    assert AnuncioExtraido.model_validate(a.model_dump()).prestaciones == ["Vacaciones", "Equipo táctico"]
+    assert _anuncio().prestaciones == []  # opcional: los demás agentes no cambian

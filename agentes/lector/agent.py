@@ -72,6 +72,10 @@ etiqueta de cierre.
   ofrece_hospedaje: true si ofrece hospedaje, vivienda o alojamiento. null si no lo menciona.
 - requisitos: lo que piden a la persona (edad, documentos, experiencia), uno por elemento.
   Si dice "sin experiencia" o "sin requisitos", inclúyelo tal cual.
+- prestaciones: todo lo que ofrece además del sueldo, copiado literal, uno por elemento
+  (p. ej. "Vacaciones", "Calzado y ropa", "Equipo táctico", "uniforme", "seguro"). Aunque
+  ya marques ofrece_pasaje u ofrece_hospedaje, copia aquí también el texto si viene en una
+  lista de prestaciones.
 - publicante: la cuenta o persona que publica, si el texto la menciona.
 - empresa_nombre, empresa_rfc, empresa_domicilio: solo si el anuncio los dice.
   Los grupos criminales se presentan como "la empresa" con apodos o siglas: "la empresa",

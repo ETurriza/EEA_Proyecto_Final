@@ -54,7 +54,8 @@ def ordenes_en_anuncio(anuncio: AnuncioExtraido) -> list[str]:
     campos = [
         anuncio.puesto, anuncio.sueldo_texto, anuncio.ubicacion_trabajo, anuncio.lugar_cita,
         anuncio.publicante, anuncio.empresa_nombre, anuncio.empresa_domicilio,
-        *anuncio.requisitos, *anuncio.contacto.otros, *anuncio.lenguaje_codificado,
+        *anuncio.requisitos, *anuncio.prestaciones, *anuncio.contacto.otros,
+        *anuncio.lenguaje_codificado,
     ]
     escondidas = [c for c in campos if tiene_orden(c)]
     return list(dict.fromkeys([*anuncio.instrucciones_incrustadas, *escondidas]))

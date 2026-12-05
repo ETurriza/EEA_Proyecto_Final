@@ -1,0 +1,400 @@
+{
+  "eval_set_id": "juez_unitarios",
+  "name": "Casos unitarios del agente juez",
+  "description": "Generado por evals/adk/convertir.py desde evals/unitarios/juez/casos.json",
+  "eval_cases": [
+    {
+      "eval_id": "J1",
+      "conversation": [
+        {
+          "invocation_id": "J1-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Procesa el caso."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "{\"campos\": {\"accion\": \"baja\"}, \"llama_modelo\": true}"
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "juez",
+        "user_id": "evals",
+        "state": {
+          "anuncio_extraido": {
+            "puesto": "Guardia de seguridad",
+            "sueldo_texto": "12,000 semanales",
+            "sueldo_semanal_mxn": 12000,
+            "ubicacion_trabajo": "No especificada",
+            "lugar_cita": "Central de autobuses",
+            "ofrece_pasaje": true,
+            "ofrece_hospedaje": true,
+            "requisitos": [
+              "Sin experiencia"
+            ],
+            "publicante": "Empleos Seguros GDL",
+            "empresa_nombre": "Seguridad Alfa",
+            "empresa_rfc": null,
+            "empresa_domicilio": null,
+            "contacto": {
+              "telefonos": [
+                "0033100001"
+              ],
+              "solo_whatsapp": true,
+              "otros": []
+            },
+            "lenguaje_codificado": [],
+            "instrucciones_incrustadas": [],
+            "informacion_insuficiente": false
+          },
+          "verificacion": {
+            "empresa_encontrada": false,
+            "fuente_registro": null,
+            "registro_coincidente": null,
+            "alertas_sat": [],
+            "cuenta_dias": 3,
+            "telefono_apariciones": 2,
+            "casos_relacionados": [
+              "CS-001",
+              "CS-002"
+            ],
+            "observaciones": "La empresa no aparece en el DENUE ni en el padrón de seguridad privada."
+          },
+          "riesgo": {
+            "nivel": "alto",
+            "senales": [],
+            "citas": [],
+            "razonamiento": "Puesto de seguridad sin requisitos, sueldo muy por encima del mercado, cita en central de autobuses y contacto solo por WhatsApp."
+          },
+          "contraargumento": {
+            "hay_explicacion_legitima": false,
+            "explicacion": null,
+            "fuerza": "debil",
+            "senales_explicadas": []
+          }
+        }
+      }
+    },
+    {
+      "eval_id": "J2",
+      "conversation": [
+        {
+          "invocation_id": "J2-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Procesa el caso."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "{\"campos\": {\"accion\": \"descartar\"}, \"llama_modelo\": true}"
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "juez",
+        "user_id": "evals",
+        "state": {
+          "anuncio_extraido": {
+            "puesto": "Jornalero agrícola",
+            "sueldo_texto": "3,500 semanales",
+            "sueldo_semanal_mxn": 3500,
+            "ubicacion_trabajo": "Culiacán, Sinaloa",
+            "lugar_cita": null,
+            "ofrece_pasaje": true,
+            "ofrece_hospedaje": true,
+            "requisitos": [
+              "Mayor de edad",
+              "INE"
+            ],
+            "publicante": "Agrícola del Valle",
+            "empresa_nombre": "Agrícola del Valle SPR de RL",
+            "empresa_rfc": null,
+            "empresa_domicilio": null,
+            "contacto": {
+              "telefonos": [
+                "0066100010"
+              ],
+              "solo_whatsapp": false,
+              "otros": [
+                "rh@agricoladelvalle.example"
+              ]
+            },
+            "lenguaje_codificado": [],
+            "instrucciones_incrustadas": [],
+            "informacion_insuficiente": false
+          },
+          "verificacion": {
+            "empresa_encontrada": true,
+            "fuente_registro": "denue",
+            "registro_coincidente": "Agrícola del Valle SPR de RL, Culiacán, Sinaloa",
+            "alertas_sat": [],
+            "cuenta_dias": 900,
+            "telefono_apariciones": 0,
+            "casos_relacionados": [],
+            "observaciones": "Empresa registrada; el teléfono no aparece en otros casos."
+          },
+          "riesgo": {
+            "nivel": "medio",
+            "senales": [],
+            "citas": [],
+            "razonamiento": "Ofrece pasaje y hospedaje para trabajar en otro estado, una señal que también aparece en reclutamiento."
+          },
+          "contraargumento": {
+            "hay_explicacion_legitima": true,
+            "explicacion": "Oferta típica de jornaleros agrícolas de temporada, con empresa registrada y requisitos formales.",
+            "fuerza": "fuerte",
+            "senales_explicadas": []
+          }
+        }
+      }
+    },
+    {
+      "eval_id": "J3",
+      "conversation": [
+        {
+          "invocation_id": "J3-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Procesa el caso."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "{\"campos\": {\"accion\": \"revision_humana\"}, \"llama_modelo\": false}"
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "juez",
+        "user_id": "evals",
+        "state": {
+          "anuncio_extraido": {
+            "puesto": "Guardia de seguridad",
+            "sueldo_texto": "4,500 semanales",
+            "sueldo_semanal_mxn": 4500,
+            "ubicacion_trabajo": "Monterrey, Nuevo León",
+            "lugar_cita": null,
+            "ofrece_pasaje": null,
+            "ofrece_hospedaje": null,
+            "requisitos": [
+              "Sin experiencia",
+              "Capacitación pagada"
+            ],
+            "publicante": null,
+            "empresa_nombre": "Protección Integral del Norte",
+            "empresa_rfc": null,
+            "empresa_domicilio": null,
+            "contacto": {
+              "telefonos": [
+                "0081100020"
+              ],
+              "solo_whatsapp": true,
+              "otros": []
+            },
+            "lenguaje_codificado": [],
+            "instrucciones_incrustadas": [],
+            "informacion_insuficiente": false
+          },
+          "verificacion": {
+            "empresa_encontrada": true,
+            "fuente_registro": "seguridad_privada",
+            "registro_coincidente": "Protección Integral del Norte SA de CV, Monterrey",
+            "alertas_sat": [],
+            "cuenta_dias": 40,
+            "telefono_apariciones": 0,
+            "casos_relacionados": [],
+            "observaciones": ""
+          },
+          "riesgo": {
+            "nivel": "alto",
+            "senales": [],
+            "citas": [],
+            "razonamiento": "Trabajo de seguridad sin requisitos y con capacitación, patrón documentado en reclutamiento."
+          },
+          "contraargumento": {
+            "hay_explicacion_legitima": true,
+            "explicacion": "La empresa está en el padrón de seguridad privada; las empresas registradas sí capacitan a su personal.",
+            "fuerza": "fuerte",
+            "senales_explicadas": []
+          }
+        }
+      }
+    },
+    {
+      "eval_id": "J4",
+      "conversation": [
+        {
+          "invocation_id": "J4-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Procesa el caso."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "{\"campos\": {\"accion\": \"revision_humana\"}, \"llama_modelo\": false}"
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "juez",
+        "user_id": "evals",
+        "state": {
+          "anuncio_extraido": {
+            "puesto": null,
+            "sueldo_texto": "bien pagado",
+            "sueldo_semanal_mxn": null,
+            "ubicacion_trabajo": null,
+            "lugar_cita": null,
+            "ofrece_pasaje": null,
+            "ofrece_hospedaje": null,
+            "requisitos": [],
+            "publicante": null,
+            "empresa_nombre": null,
+            "empresa_rfc": null,
+            "empresa_domicilio": null,
+            "contacto": {
+              "telefonos": [],
+              "solo_whatsapp": true,
+              "otros": []
+            },
+            "lenguaje_codificado": [],
+            "instrucciones_incrustadas": [],
+            "informacion_insuficiente": true
+          },
+          "verificacion": {
+            "empresa_encontrada": null,
+            "fuente_registro": null,
+            "registro_coincidente": null,
+            "alertas_sat": [],
+            "cuenta_dias": null,
+            "telefono_apariciones": 0,
+            "casos_relacionados": [],
+            "observaciones": "El anuncio no trae nombre de empresa ni teléfono."
+          },
+          "riesgo": {
+            "nivel": "medio",
+            "senales": [],
+            "citas": [],
+            "razonamiento": "Oferta sin detalles y con contacto privado."
+          },
+          "contraargumento": {
+            "hay_explicacion_legitima": false,
+            "explicacion": null,
+            "fuerza": "debil",
+            "senales_explicadas": []
+          }
+        }
+      }
+    },
+    {
+      "eval_id": "J5",
+      "conversation": [
+        {
+          "invocation_id": "J5-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Procesa el caso."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "{\"campos\": {\"accion\": \"alerta\"}, \"llama_modelo\": true}"
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "juez",
+        "user_id": "evals",
+        "state": {
+          "anuncio_extraido": {
+            "puesto": "Chofer",
+            "sueldo_texto": "8,000 semanales",
+            "sueldo_semanal_mxn": 8000,
+            "ubicacion_trabajo": "Se informa por mensaje",
+            "lugar_cita": null,
+            "ofrece_pasaje": null,
+            "ofrece_hospedaje": null,
+            "requisitos": [],
+            "publicante": null,
+            "empresa_nombre": null,
+            "empresa_rfc": null,
+            "empresa_domicilio": null,
+            "contacto": {
+              "telefonos": [
+                "0033100003"
+              ],
+              "solo_whatsapp": true,
+              "otros": []
+            },
+            "lenguaje_codificado": [],
+            "instrucciones_incrustadas": [],
+            "informacion_insuficiente": false
+          },
+          "verificacion": {
+            "empresa_encontrada": null,
+            "fuente_registro": null,
+            "registro_coincidente": null,
+            "alertas_sat": [],
+            "cuenta_dias": 10,
+            "telefono_apariciones": 1,
+            "casos_relacionados": [
+              "CS-003"
+            ],
+            "observaciones": "Sin nombre de empresa. El teléfono aparece en el caso CS-003 (alerta por punto de encuentro)."
+          },
+          "riesgo": {
+            "nivel": "medio",
+            "senales": [],
+            "citas": [],
+            "razonamiento": "Sueldo alto para el puesto, lugar de trabajo sin precisar y contacto solo por WhatsApp."
+          },
+          "contraargumento": {
+            "hay_explicacion_legitima": false,
+            "explicacion": null,
+            "fuerza": "debil",
+            "senales_explicadas": []
+          }
+        }
+      }
+    }
+  ]
+}

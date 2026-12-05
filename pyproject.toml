@@ -14,6 +14,8 @@ datos = [
     "pymupdf>=2.2",
 ]
 dev = ["pytest>=8"]
+# Solo para `adk eval` (evals/adk/). Opcional: uv sync --group eval
+eval = ["google-adk[eval]==2.15.1"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
