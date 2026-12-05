@@ -7,7 +7,7 @@ Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
 - `Dockerfile` y `.dockerignore` para Cloud Run (bono de despliegue): imagen `python:3.12-slim` con `uv`, construye `data/base.sqlite` dentro de la imagen y sirve `adk web` en `$PORT`. La llave entra por Secret Manager, nunca en la imagen. Se probó en local: se construye, arranca y `/list-apps` muestra los 7 agentes, incluido `sistema`. Falta desplegarlo con una cuenta de Google Cloud.
 - `docs/DESPLIEGUE_Y_DEMO.md`: comandos de `gcloud run deploy` y cuidados con la cuota gratis para el prompt en vivo (un anuncio usa unas 10 llamadas; el plan gratis de `gemini-3.6-flash` da 20 al día por proyecto).
-- `docs/reporte_medina/Reporte_Medina.docx`: sección individual actualizada (costo −33%, E02 resuelto, regla de menores y `adk eval`).
+- Se quita `docs/reporte_medina/` del repositorio: el reporte individual se entrega aparte.
 
 ## 2026-12-05 (mejoras de Medina: costo, menores, prestaciones, metadatos y adk eval)
 
