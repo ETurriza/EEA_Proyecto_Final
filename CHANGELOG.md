@@ -19,6 +19,10 @@ Las corridas de evals y el cambio entre ellas también se anotan aquí.
 - **Resultado:** 293 de 300 (antes 277); los 7 descartados son TikTok demasiado largos. La auditoría pasó de 8 palabras delatoras a 0. "dice semanal → trampa" ya solo atrapa 47 de 116 trampas, con 33 falsos positivos. Las señales del catálogo sin ningún anuncio bajaron de 8 a 5.
 - **Lo que no se cambió, porque son señales reales:** los montos de las trampas siguen siendo más altos (mediana de unos 7,200 pesos semanales contra 2,500), aunque ahora se traslapan con los legítimos bien pagados; "cambiar de vida", "jóvenes desde 16 años" y "te adelantamos para tu viaje" solo salen en trampas. Tampoco hay legítimos de campo, porque el Periódico casi no trae vacantes de campo: es una limitación de los datos.
 - Mismo modelo que la v1 (`gemini-3.5-flash-lite`, temperatura 1.0). La v1 se reemplazó completa. Las fichas siguen siendo reproducibles con la semilla 20261204.
+- **Primera medición a escala** (`evals/escala/correr.py`, nuevo): muestra estratificada de 30 sintéticos v2 (10 trampas, 10 legítimos, 5 legítimos difíciles, 5 dudosos; semilla 20261205) por el sistema completo con `gemini-3.6-flash`. El humano siempre rechaza, así que no se escribe nada. Costo: 0.61 USD.
+  - **0 falsos negativos:** ninguna trampa se descartó. **0 falsos positivos:** a ningún legítimo se le pidió baja ni alerta. Los 10 legítimos normales se descartaron, igual que 4 de 5 difíciles; el otro fue a revisión humana. Los 5 dudosos fueron a revisión humana.
+  - **Trampas: 3 bajas y 7 revisiones humanas.** En 5 de las 7, el Analista dio riesgo alto y el Abogado no tuvo explicación, pero el Juez no tenía ningún hecho verificado: la muestra no trae la fecha de creación de la cuenta, y las empresas son inventadas o no aparecen. Por su regla, el Juez escaló en vez de pedir la baja. Es prudencia por diseño, no un error, pero hace más lento el caso. Las otras 2 tuvieron riesgo medio. Una de ellas (sint-115) pide jóvenes desde 16 años y foto de la INE: es una debilidad real del Analista.
+  - Resultados en `evals/escala/resultados/`.
 
 ## 2026-12-04 (anuncios sintéticos para medir a escala)
 
