@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "campos_esperados": 1.0,
+    "camino_esperado": 1.0
+  },
+  "custom_metrics": {
+    "campos_esperados": {
+      "code_config": {"name": "evals.adk.metrica.campos_esperados"},
+      "description": "Fracción de campos esperados (casos.json) que cumple la salida del agente, con los comparadores de evals/unitarios/correr.py."
+    },
+    "camino_esperado": {
+      "code_config": {"name": "evals.adk.metrica.camino_esperado"},
+      "description": "1.0 si el agente llamó al modelo cuando debía, o lo resolvió una regla en código cuando debía."
+    }
+  },
+  "parallelism": 1
+}

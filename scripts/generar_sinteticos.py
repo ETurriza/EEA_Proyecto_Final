@@ -53,6 +53,31 @@ cualquier palabra que delate la etiqueta. Cambios, todos por realismo y no por p
    altos (se traslapan con los legítimos bien pagados), "cambiar de vida" solo sale en trampas,
    y no hay legítimos de campo porque el Periódico casi no trae vacantes de campo.
 
+v2, metadatos (Medina, 5-dic): cada ficha trae los datos del patrullaje que no están en el
+texto: fecha de publicación, cuenta que publicó y fecha de creación de esa cuenta
+(`MetadatosAnuncio`). Sin ellos el Verificador no podía calcular `cuenta_dias` y el Juez, que
+exige un hecho verificado para pedir la baja, mandaba a revisión humana trampas con riesgo
+alto (5 de 10 en la medición a escala).
+   - Fuente de la antigüedad: el Colmex (Nuevas fronteras en el reclutamiento digital, 2025,
+     limitaciones metodológicas; data/raw/rag/textos/colmex_tiktok_2025.txt) encontró que
+     "muchas de las cuentas [...] sólo estuvieron activas por un periodo corto de tiempo",
+     porque la plataforma las cerraba o sus dueños las borraban; la SSPC reportó 39 cuentas
+     dadas de baja (misma fuente). Una cuenta que recluta tiende a ser nueva.
+   - Pero no es un atajo: también hay páginas nuevas de negocios reales y bolsas de trabajo,
+     y redes que reusan cuentas viejas. Las distribuciones se traslapan (ver ANTIGUEDAD):
+     trampas 65% de 1 a 30 días y 35% de 31 a 720; legítimos 80% de 2 meses a 10 años y 20% de
+     1 a 60 días; dudosos mitad y mitad. Los porcentajes son supuestos del equipo, no una
+     cifra publicada: el Colmex da la tendencia, no la distribución.
+   - La cuenta publicante sale de una lista genérica compartida por todas las etiquetas
+     ("Empleos GDL", "@vacantes.cdmx"); los anuncios con empresa (legítimos o fachada) a
+     veces publican con el nombre de la empresa. Así el nombre de la cuenta no delata la
+     etiqueta.
+   - Se generan con un Random propio, derivado de la semilla y del id de la ficha, después de
+     armar todas las fichas: no consumen el Random principal y los demás campos no cambian.
+   - `--solo-metadatos` agrega la clave "metadatos" a sinteticos.jsonl sin llamar al modelo
+     ni tocar texto ni etiquetas. La base no la carga (scripts/cargadores/anuncios.py lee
+     solo sus columnas); la usan las evals a escala (evals/escala/correr.py).
+
 Salida: data/raw/anuncios/sinteticos.jsonl, con origen "sintetico" y uso "escala". Los
 agentes no los leen: comun.rag.buscar_anuncios solo devuelve anuncios reales.
 
@@ -60,6 +85,7 @@ Uso (con el .env lleno y data/base.sqlite construida):
     uv run python -m scripts.generar_sinteticos                # genera lo que falte
     uv run python -m scripts.generar_sinteticos --limite 20    # solo 20 (para probar)
     uv run python -m scripts.generar_sinteticos --solo-fichas  # sin LLM: resume las fichas
+    uv run python -m scripts.generar_sinteticos --solo-metadatos  # sin LLM: agrega metadatos
 Si se corta (cuota, red), volver a correr: conserva lo ya generado y sigue.
 
 Limitación: la tabla `empresas` solo tiene el sector 56 del DENUE (agencias de colocación y
@@ -74,6 +100,7 @@ import random
 import re
 import sqlite3
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -271,6 +298,52 @@ def _empresas(con: sqlite3.Connection, seguridad: bool) -> list[dict]:
     return [dict(zip(("nombre", "municipio", "estado"), f)) for f in con.execute(sql + " ORDER BY id")]
 
 
+# --- Metadatos del patrullaje (ver docstring, "v2, metadatos") --------------------------------
+PUBLICACION = (date(2026, 11, 1), date(2026, 11, 30))
+# Antigüedad de la cuenta al publicar, en días: [(probabilidad, mínimo, máximo), ...]. Las
+# cuentas que reclutan suelen ser nuevas (Colmex 2025), pero los rangos se traslapan a
+# propósito: hay trampas desde cuentas viejas y legítimos desde páginas recién abiertas.
+ANTIGUEDAD = {
+    "trampa": [(0.65, 1, 30), (0.35, 31, 720)],
+    "legitimo": [(0.80, 61, 3650), (0.20, 1, 60)],
+    "dudoso": [(0.50, 1, 30), (0.50, 31, 1825)],
+}
+CIUDADES = ["GDL", "Guadalajara", "Zapopan", "Tlaquepaque", "CDMX", "Edomex", "Morelia",
+            "Monterrey", "Querétaro", "Oaxaca", "Jalisco", "Michoacán"]
+PAGINAS = ["Empleos {c}", "Bolsa de Trabajo {c}", "Vacantes {c}", "Trabajo en {c}",
+           "Ofertas de Empleo {c}", "Chamba {c}"]
+CUENTAS_TIKTOK = ["@empleos.{s}", "@vacantes_{s}", "@chamba{s}", "@trabajo.{s}{n}",
+                  "@bolsadetrabajo{s}"]
+CON_NOMBRE_EMPRESA = {"formal": 0.7, "coloquial": 0.4, "tiktok": 0.3}
+
+
+def _slug(texto: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", normalizar_nombre(texto).lower())[:18]
+
+
+def armar_metadatos(ficha: dict, semilla: int = SEMILLA) -> dict:
+    """Fecha de publicación, cuenta publicante y fecha de creación de la cuenta de una ficha.
+
+    Usa un Random propio, derivado de la semilla y del id: no depende del orden de las fichas
+    ni consume el Random con que se arman."""
+    rnd = random.Random(f"{semilla}-metadatos-{ficha['id']}")
+    inicio, fin = PUBLICACION
+    publicada = inicio + timedelta(days=rnd.randint(0, (fin - inicio).days))
+    rangos = ANTIGUEDAD[ficha["etiqueta"]]
+    _, minimo, maximo = rnd.choices(rangos, weights=[p for p, _, _ in rangos])[0]
+    creada = publicada - timedelta(days=rnd.randint(minimo, maximo))
+    empresa, registro = ficha.get("empresa"), ficha["registro"]
+    if empresa and rnd.random() < CON_NOMBRE_EMPRESA[registro]:
+        cuenta = f"@{_slug(empresa)}" if registro == "tiktok" else empresa
+    elif registro == "tiktok":
+        cuenta = rnd.choice(CUENTAS_TIKTOK).format(s=_slug(rnd.choice(CIUDADES)),
+                                                   n=rnd.randint(1, 99))
+    else:
+        cuenta = rnd.choice(PAGINAS).format(c=rnd.choice(CIUDADES))
+    return {"fecha_publicacion": publicada.isoformat(), "cuenta_publicante": cuenta,
+            "cuenta_creada": creada.isoformat()}
+
+
 def armar_fichas(con: sqlite3.Connection, semilla: int = SEMILLA) -> list[dict]:
     """Las 300 fichas, siempre iguales con la misma semilla y la misma base."""
     rnd = random.Random(semilla)
@@ -381,6 +454,9 @@ def armar_fichas(con: sqlite3.Connection, semilla: int = SEMILLA) -> list[dict]:
     faltan = {s for f in fichas for s in f["senales"]} - catalogo
     if faltan:
         raise ValueError(f"Señales que no están en el catálogo: {sorted(faltan)}")
+    # Al final y con su propio Random: los demás campos quedan igual que sin metadatos.
+    for ficha in fichas:
+        ficha["metadatos"] = armar_metadatos(ficha, semilla)
     return fichas
 
 
@@ -515,17 +591,46 @@ def _registro(ficha: dict, texto: str) -> dict:
         notas += "; la empresa es real, pero no publicó este anuncio"
     return {"id": ficha["id"], "texto": texto, "etiqueta": ficha["etiqueta"],
             "origen": "sintetico", "uso": "escala", "fuente": f"{VERSION}, semilla {SEMILLA}",
-            "plataforma": ficha["plataforma"], "notas": notas, "senales": ficha["senales"]}
+            "plataforma": ficha["plataforma"], "notas": notas, "senales": ficha["senales"],
+            "metadatos": metadatos_de(ficha)}
+
+
+def metadatos_de(ficha: dict) -> dict:
+    """La clave "metadatos" de un registro: un `MetadatosAnuncio` sin anuncio_id (lo pone
+    quien lo usa, con el id del registro)."""
+    return {"canal": "patrullaje", "plataforma": ficha["plataforma"], **ficha["metadatos"]}
+
+
+def agregar_metadatos(fichas: list[dict], ruta: Path = SALIDA) -> int:
+    """Reescribe sinteticos.jsonl agregando "metadatos" a cada registro, sin tocar lo demás."""
+    por_id = {f["id"]: f for f in fichas}
+    lineas = []
+    for linea in ruta.read_text(encoding="utf-8").splitlines():
+        if not linea.strip():
+            continue
+        registro = json.loads(linea)
+        ficha = por_id[registro["id"]]
+        if (registro["etiqueta"], registro["plataforma"]) != (ficha["etiqueta"], ficha["plataforma"]):
+            raise ValueError(f"{registro['id']}: el registro no corresponde a su ficha")
+        registro["metadatos"] = metadatos_de(ficha)
+        lineas.append(json.dumps(registro, ensure_ascii=False))
+    ruta.write_text("\n".join(lineas) + "\n", encoding="utf-8")
+    return len(lineas)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--limite", type=int, help="generar como máximo N anuncios")
     parser.add_argument("--solo-fichas", action="store_true", help="resumir las fichas, sin LLM")
+    parser.add_argument("--solo-metadatos", action="store_true",
+                        help="agregar metadatos a sinteticos.jsonl, sin LLM ni cambiar textos")
     args = parser.parse_args()
 
     with sqlite3.connect(BASE) as con:
         fichas = armar_fichas(con)
+    if args.solo_metadatos:
+        print(f"Metadatos en {agregar_metadatos(fichas)} registros de {SALIDA.relative_to(RAIZ)}")
+        return
     if args.solo_fichas:
         for tipo in CANTIDADES:
             print(tipo, sum(f["tipo"] == tipo for f in fichas))

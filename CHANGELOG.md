@@ -3,6 +3,27 @@
 Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
 Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
+## 2026-12-05 (mejoras de Medina: costo, menores, prestaciones, metadatos y adk eval)
+
+- **1. Costo del Analista** (`agentes/analista/agent.py`): el catálogo de señales va en la instrucción (id, categoría, nombre y si es AMBIGUA), armado desde `data/raw/senales.csv`. Ya no existe la herramienta `listar_senales`, así que hay una llamada menos por anuncio y el catálogo con descripciones ya no se reenvía en cada vuelta. Medido con los 5 casos unitarios × 3 (`gemini-3.6-flash`): los aciertos siguen en 15/15; los tokens de entrada por anuncio bajan de 14,795 a 9,853 (**−33%**) y la latencia de 15.9 a 12.6 s.
+- **4. Campo `prestaciones` en `AnuncioExtraido`** (`comun/contratos.py`, decisión de los 3 propuesta por Medina) y en la instrucción del Lector: lo que ofrece además del sueldo, copiado literal. Antes el Lector descartaba "Equipo táctico", "Vacaciones" y "Calzado y ropa" de E02 y el Analista nunca los veía. Ahora el Lector los conserva 3 de 3 veces y sus evals unitarias siguen 6/6. Es opcional: los demás agentes no cambian. `comun/inyeccion.py` también revisa este campo.
+- **2. Menores de edad** (Analista): nueva regla en la instrucción, y en código en `validar_evaluacion`: una oferta a menores de 18 años con traslado (pasaje, hospedaje, cita en una central o "te recogemos") es riesgo alto y lleva la señal `oferta_dirigida_a_menores`. Sin traslado no se toca: puede ser un empleo legítimo para mayores de 16. Pruebas en `tests/test_defensas_medina.py`.
+- **3. Metadatos en los sintéticos** (`scripts/generar_sinteticos.py`): cada anuncio trae fecha de publicación, cuenta publicante y fecha de creación de la cuenta, generadas sin LLM y reproducibles. La antigüedad es una señal real pero no un atajo: el Colmex documenta que las cuentas que reclutan duran poco, y por eso el 65% de las trampas viene de cuentas de 30 días o menos y el 35% de cuentas más viejas; el 20% de los legítimos viene de páginas nuevas. Los porcentajes son supuestos del equipo. Nuevo modo `--solo-metadatos`; `evals/escala/correr.py` los usa. La auditoría de atajos sigue en 0.
+- **7. `adk eval`** (bono): grupo opcional `eval` (`google-adk[eval]==2.15.1`; `uv sync --group eval`). `evals/adk/` corre los casos unitarios del Analista, el Abogado y el Juez con la herramienta de ADK:
+  - `convertir.py` genera los evalsets desde `evals/unitarios/*/casos.json`, así que hay una sola fuente de casos;
+  - una envoltura emite la salida validada como `final_response`;
+  - dos métricas propias (`campos_esperados` y `camino_esperado`) tienen umbral 1.0, y ADK reporta solo los tokens y la latencia.
+  
+  Corrida con `gemini-3.6-flash` y num_runs 1: Juez 5/5, Analista 5/5 y Abogado 5/5 (`evals/adk/resultados/`). La del Analista se corrió antes de los cambios 1 y 2, y no se pudo repetir porque se acabó el saldo. Pruebas sin modelo en `tests/test_adk_eval.py`. El Gestor queda fuera porque su pausa de aprobación no cabe en un evalset; para él está el runner propio.
+- **Corrida 5 de punta a punta: 14/15** (481,333 tokens de entrada y 21,986 de salida; 0.31 USD estimados):
+  - **E02 ya pide la baja**, gracias a `prestaciones`.
+  - E13 pasó.
+  - **E11 falló:** con fraude por cobro adelantado, el Juez decidió `revision_humana` en vez de `alerta` (riesgo medio, Abogado débil). No lo toca ningún cambio de esta entrada; es una decisión del Juez.
+  - Los tokens de entrada por corrida bajan de 598,887 (corrida 4) a 481,333 (−20%), sobre todo por el cambio 1.
+- **Escala con metadatos: parcial.** Se acabó el saldo prepagado de la API a la mitad (error 402): solo se completaron 12 de 30 anuncios.
+  - En las 10 trampas: **5 bajas y 5 revisiones humanas** (antes 3 y 7), 0 descartadas. Los 2 legítimos que alcanzaron a correr se descartaron.
+  - Archivo: `evals/escala/resultados/*-parcial-sin-saldo.json`. Falta repetir la muestra completa.
+
 ## 2026-12-05 (sintéticos v2: sin atajos; Medina, a petición de Turriza)
 
 - **Problema en la v1:** una sola palabra adivinaba la etiqueta. "semanales" estaba en el 100% de las trampas y en ningún otro anuncio: la regla "dice semanal → trampa" acertaba 113/113 sin falsos positivos. También "IMSS", "CURP", "contrato" y "horario" solo salían en legítimos, y "vacaciones, ropa y calzado" solo en trampas, aunque el catálogo marca esa señal como AMBIGUA. Un sistema podía "acertar" a escala por esas palabras sin entender el anuncio.
