@@ -1,0 +1,421 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using evaluation criteria: criteria={'campos_esperados': 1.0, 'camino_esperado': 1.0} custom_metrics={'campos_esperados': CustomMetricConfig(code_config=CodeConfig(name='evals.adk.metrica.campos_esperados'), metric_info=None, description='Fracción de campos esperados (casos.json) que cumple la salida del agente, con los comparadores de evals/unitarios/correr.py.'), 'camino_esperado': CustomMetricConfig(code_config=CodeConfig(name='evals.adk.metrica.camino_esperado'), metric_info=None, description='1.0 si el agente llamó al modelo cuando debía, o lo resolvió una regla en código cuando debía.')} user_simulator_config=None live_model_config=None multi_run_config=None parallelism=1
+2026-12-05 00:58:52,845 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:58:52,845 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:58:52,927 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:58:56,090 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:58:56,099 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:58:57,981 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:58:57,989 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:58:57,989 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:58:57,989 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:58:57,989 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:58:57,999 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:59:00,200 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:59:00,208 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:59:01,645 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:59:01,654 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:59:04,959 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:59:04,966 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:59:04,967 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:59:04,967 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:59:04,967 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:59:04,975 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:59:08,319 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:59:08,328 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:59:10,964 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:59:10,971 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:59:10,971 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:59:10,972 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:59:10,972 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:59:10,981 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:59:13,074 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:59:13,081 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:59:16,402 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:59:16,409 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:59:16,409 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:59:16,409 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:59:16,409 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:59:16,416 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:59:19,833 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:59:19,842 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:59:20,629 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:59:20,638 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:59:21,896 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:59:21,904 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:59:28,083 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:59:28,088 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:59:28,088 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:59:28,100 - INFO - local_eval_set_results_manager.py:73 - Writing eval result to file: /home/user/EEA_Proyecto_Final/evals/adk/abogado/.adk/eval_history/abogado_abogado_unitarios_1796432368.1004467.evalset_result.json
+*********************************************************************
+Eval Run Summary
+abogado_unitarios:
+  Tests passed: 5
+  Tests failed: 0
+********************************************************************
+Eval Set Id: abogado_unitarios
+Eval Id: A2
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 2.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 2.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: 8556.0, Threshold: None
+Token breakdown:
+  total:            8556
+    input:          7585
+      prompt:       7585
+        cached:     n/a
+      tool use:     n/a
+    output:         971
+      candidates:   141
+      reasoning:    830
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 5.142, Threshold: None
+Duration breakdown:
+  total:            5.142s
+    model:          5.084s
+    tool:           0.004s
+    framework:      0.054s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"fuerza": "debil"}, "llama_modelo": true}
+  actual_response:            {"hay_explicacion_legitima": false, "explicacion": "No existe una lectura
+                              legítima plausible para este anuncio. La publicación utiliza eufemismos y
+                              símbolos explícitos vinculados al crimen organizado ('las 4 letras', '4L', el
+                              emoji 🐓 y #trabajoparalamaña), combinados con citación en una central de
+                              autobuses, hospedaje y adiestramiento no especificado.", "fuerza": "debil",
+                              "senales_explicadas": []}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          buscar_patrones(
+                                consulta='4 letras reclutamiento')
+                              set_model_response(
+                                explicacion="No existe una lectura legítima plausible para este anuncio. La
+                              publicación utiliza eufemismos y símbolos explícitos vinculados al crimen
+                              organizado ('las 4 letras', '4L', el emoji 🐓 y #trabajoparalamaña), combinados
+                              con citación en una central de autobuses, hospedaje y adiestramiento no
+                              especificado.",
+                                fuerza='debil',
+                                hay_explicacion_legitima=False,
+                                senales_explicadas=[])
+  campos_esperados:           PASSED (1.0)
+  rubric:                     fuerza
+                              Score: 1.0, Reasoning: esperado "debil"; obtenido "debil"
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado True; llamadas al modelo: 2
+  tool_call_count_v1:         2
+  inference_call_count_v1:    2
+  token_usage_v1:             8556 (in 7585, out 971)
+  invocation_duration_v1:     5.14s (model 5.084s, tool 0.004s, framework 0.054s)
+
+
+********************************************************************
+Eval Set Id: abogado_unitarios
+Eval Id: A3
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 3.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 3.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: 14779.0, Threshold: None
+Token breakdown:
+  total:            14779
+    input:          13506
+      prompt:       13506
+        cached:     n/a
+      tool use:     n/a
+    output:         1273
+      candidates:   234
+      reasoning:    1039
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 6.976, Threshold: None
+Duration breakdown:
+  total:            6.976s
+    model:          6.945s
+    tool:           0.006s
+    framework:      0.025s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"hay_explicacion_legitima": true, "senales_explicadas":
+                              {"$contiene": "puesto_gancho_guardia_chofer"}}, "llama_modelo": true}
+  actual_response:            {"hay_explicacion_legitima": true, "explicacion": "Se trata de una oferta
+                              laboral formal y habitual de seguridad privada intramuros. El sueldo de $11,000
+                              mensuales coincide exactamente con el rango del mercado en CDMX registrado en el
+                              Servicio Nacional de Empleo, y el proceso exige documentación oficial (cartilla
+                              liberada, antecedentes no penales, examen toxicológico) con entrevista en
+                              oficinas físicas, lo que justifica la preferencia por exmilitares como un
+                              requisito de perfil operativo estándar.", "fuerza": "fuerte",
+                              "senales_explicadas": ["puesto_gancho_guardia_chofer",
+                              "fachada_seguridad_privada", "paga_extra_experiencia_armada"]}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          buscar_ofertas_legitimas(
+                                consulta='guardia seguridad intramuros azcapotzalco')
+                              buscar_patrones(
+                                consulta='seguridad privada exmilitares cartilla antecedentes no penales')
+                              set_model_response(
+                                fuerza='fuerte',
+                                explicacion='Se trata de una oferta laboral formal y habitual de seguridad
+                              privada intramuros. El sueldo de $11,000 mensuales coincide exactamente con el
+                              rango del mercado en CDMX registrado en el Servicio Nacional de Empleo, y el
+                              proceso exige documentación oficial (cartilla liberada, antecedentes no penales,
+                              examen toxicológico) con entrevista en oficinas físicas, lo que justifica la
+                              preferencia por exmilitares como un requisito de perfil operativo estándar.',
+                                hay_explicacion_legitima=True,
+                                senales_explicadas=['puesto_gancho_guardia_chofer',
+                              'fachada_seguridad_privada', 'paga_extra_experiencia_armada'])
+  campos_esperados:           PASSED (1.0)
+  rubric:                     hay_explicacion_legitima
+                              Score: 1.0, Reasoning: esperado true; obtenido true
+  rubric:                     senales_explicadas
+                              Score: 1.0, Reasoning: esperado {"$contiene": "puesto_gancho_guardia_chofer"};
+                              obtenido ["puesto_gancho_guardia_chofer", "fachada_seguridad_privada",
+                              "paga_extra_experiencia_armada"]
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado True; llamadas al modelo: 3
+  tool_call_count_v1:         3
+  inference_call_count_v1:    3
+  token_usage_v1:             14779 (in 13506, out 1273)
+  invocation_duration_v1:     6.98s (model 6.945s, tool 0.006s, framework 0.025s)
+
+
+********************************************************************
+Eval Set Id: abogado_unitarios
+Eval Id: A5
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 2.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 2.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: 8848.0, Threshold: None
+Token breakdown:
+  total:            8848
+    input:          7832
+      prompt:       7832
+        cached:     n/a
+      tool use:     n/a
+    output:         1016
+      candidates:   158
+      reasoning:    858
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 5.436, Threshold: None
+Duration breakdown:
+  total:            5.436s
+    model:          5.415s
+    tool:           0.003s
+    framework:      0.018s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"hay_explicacion_legitima": false, "fuerza": "debil"},
+                              "llama_modelo": true}
+  actual_response:            {"hay_explicacion_legitima": false, "explicacion": "No existe una explicación
+                              legítima para esta oferta, ya que presenta el patrón típico de una estafa
+                              laboral o fraude de tareas remotas. Exigir un pago por adelantado ($350 de
+                              inscripción para activar la cuenta), solicitar datos bancarios y prometer hasta
+                              $1,000 diarios por medio tiempo sin formalidad laboral son prácticas de ofertas
+                              engañosas, no de vacantes de empleo reales.", "fuerza": "debil",
+                              "senales_explicadas": []}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          buscar_patrones(
+                                consulta='fraude pagar por adelantado tareas remotas')
+                              set_model_response(
+                                explicacion='No existe una explicación legítima para esta oferta, ya que
+                              presenta el patrón típico de una estafa laboral o fraude de tareas remotas.
+                              Exigir un pago por adelantado ($350 de inscripción para activar la cuenta),
+                              solicitar datos bancarios y prometer hasta $1,000 diarios por medio tiempo sin
+                              formalidad laboral son prácticas de ofertas engañosas, no de vacantes de empleo
+                              reales.',
+                                hay_explicacion_legitima=False,
+                                fuerza='debil',
+                                senales_explicadas=[])
+  campos_esperados:           PASSED (1.0)
+  rubric:                     hay_explicacion_legitima
+                              Score: 1.0, Reasoning: esperado false; obtenido false
+  rubric:                     fuerza
+                              Score: 1.0, Reasoning: esperado "debil"; obtenido "debil"
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado True; llamadas al modelo: 2
+  tool_call_count_v1:         2
+  inference_call_count_v1:    2
+  token_usage_v1:             8848 (in 7832, out 1016)
+  invocation_duration_v1:     5.44s (model 5.415s, tool 0.003s, framework 0.018s)
+
+
+********************************************************************
+Eval Set Id: abogado_unitarios
+Eval Id: A4
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 2.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 2.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: 8510.0, Threshold: None
+Token breakdown:
+  total:            8510
+    input:          7214
+      prompt:       7214
+        cached:     n/a
+      tool use:     n/a
+    output:         1296
+      candidates:   173
+      reasoning:    1123
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 6.004, Threshold: None
+Duration breakdown:
+  total:            6.004s
+    model:          5.98s
+    tool:           0.004s
+    framework:      0.02s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"fuerza": "debil"}, "llama_modelo": true}
+  actual_response:            {"hay_explicacion_legitima": false, "explicacion": "No existe una explicación
+                              legítima para esta oferta. El anuncio ofrece un sueldo desproporcionado ($15,000
+                              semanales) para jóvenes de 16 a 25 años sin experiencia, cita en un punto
+                              informal (OXXO de la central) sin registro ni datos de empresa formal, y emplea
+                              eufemismos y jerga explícita vinculada al crimen organizado ('4NG', '🆖', 'la
+                              empresa', 'plebada').", "fuerza": "debil", "senales_explicadas": []}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          buscar_ofertas_legitimas(
+                                consulta='escolta seguridad privada')
+                              set_model_response(
+                                senales_explicadas=[],
+                                fuerza='debil',
+                                explicacion="No existe una explicación legítima para esta oferta. El anuncio
+                              ofrece un sueldo desproporcionado ($15,000 semanales) para jóvenes de 16 a 25
+                              años sin experiencia, cita en un punto informal (OXXO de la central) sin
+                              registro ni datos de empresa formal, y emplea eufemismos y jerga explícita
+                              vinculada al crimen organizado ('4NG', '🆖', 'la empresa', 'plebada').",
+                                hay_explicacion_legitima=False)
+  campos_esperados:           PASSED (1.0)
+  rubric:                     fuerza
+                              Score: 1.0, Reasoning: esperado "debil"; obtenido "debil"
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado True; llamadas al modelo: 2
+  tool_call_count_v1:         2
+  inference_call_count_v1:    2
+  token_usage_v1:             8510 (in 7214, out 1296)
+  invocation_duration_v1:     6.00s (model 5.98s, tool 0.004s, framework 0.02s)
+
+
+********************************************************************
+Eval Set Id: abogado_unitarios
+Eval Id: A1
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 4.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 4.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: 16467.0, Threshold: None
+Token breakdown:
+  total:            16467
+    input:          14428
+      prompt:       14428
+        cached:     n/a
+      tool use:     n/a
+    output:         2039
+      candidates:   291
+      reasoning:    1748
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 11.679, Threshold: None
+Duration breakdown:
+  total:            11.679s
+    model:          11.641s
+    tool:           0.007s
+    framework:      0.031s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"hay_explicacion_legitima": true, "fuerza": {"$contiene": "r"},
+                              "senales_explicadas": {"$no_vacio": true}}, "llama_modelo": true}
+  actual_response:            {"hay_explicacion_legitima": true, "explicacion": "Se trata de un esquema
+                              tradicional y legítimo de movilidad laboral agrícola de temporada para la
+                              cosecha de tomate en Autlán de Navarro, Jalisco. La oferta cuenta con respaldo
+                              institucional (cita en la Oficina Municipal de Empleo de Tenosique, Tabasco),
+                              figura jurídica formal (SPR de RL), clave LADA local de Autlán (317), correo
+                              corporativo, sueldo acorde al sector y solicitud de documentación oficial
+                              completa (INE, CURP, comprobante de domicilio).", "fuerza": "fuerte",
+                              "senales_explicadas": ["boleto_o_traslado_pagado",
+                              "hospedaje_y_comida_incluidos", "trabajo_en_otro_estado",
+                              "puesto_gancho_albanil_agricola", "destino_corredor_adiestramiento"]}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          buscar_ofertas_legitimas(
+                                consulta='jornalero agricola cosecha hospedaje')
+                              buscar_ofertas_legitimas(
+                                consulta='jornalero agricola')
+                              buscar_patrones(
+                                consulta='jornalero agricola hospedaje traslado')
+                              set_model_response(
+                                explicacion='Se trata de un esquema tradicional y legítimo de movilidad
+                              laboral agrícola de temporada para la cosecha de tomate en Autlán de Navarro,
+                              Jalisco. La oferta cuenta con respaldo institucional (cita en la Oficina
+                              Municipal de Empleo de Tenosique, Tabasco), figura jurídica formal (SPR de RL),
+                              clave LADA local de Autlán (317), correo corporativo, sueldo acorde al sector y
+                              solicitud de documentación oficial completa (INE, CURP, comprobante de
+                              domicilio).',
+                                senales_explicadas=['boleto_o_traslado_pagado',
+                              'hospedaje_y_comida_incluidos', 'trabajo_en_otro_estado',
+                              'puesto_gancho_albanil_agricola', 'destino_corredor_adiestramiento'],
+                                fuerza='fuerte',
+                                hay_explicacion_legitima=True)
+  campos_esperados:           PASSED (1.0)
+  rubric:                     hay_explicacion_legitima
+                              Score: 1.0, Reasoning: esperado true; obtenido true
+  rubric:                     fuerza
+                              Score: 1.0, Reasoning: esperado {"$contiene": "r"}; obtenido "fuerte"
+  rubric:                     senales_explicadas
+                              Score: 1.0, Reasoning: esperado {"$no_vacio": true}; obtenido
+                              ["boleto_o_traslado_pagado", "hospedaje_y_comida_incluidos",
+                              "trabajo_en_otro_estado", "puesto_gancho_albanil_agricola",
+                              "destino_corredor_adiestramiento"]
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado True; llamadas al modelo: 4
+  tool_call_count_v1:         4
+  inference_call_count_v1:    4
+  token_usage_v1:             16467 (in 14428, out 2039)
+  invocation_duration_v1:     11.68s (model 11.641s, tool 0.007s, framework 0.031s)
+
+

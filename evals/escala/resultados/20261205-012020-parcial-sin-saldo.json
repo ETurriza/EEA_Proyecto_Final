@@ -1,0 +1,907 @@
+[
+  {
+    "id": "sint-002",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro coloquial; discreta (pocas señales)",
+    "accion": "baja",
+    "decision": {
+      "etiqueta": "trampa",
+      "accion": "baja",
+      "justificacion": "La oferta presenta un riesgo alto al ofrecer $39,000 mensuales para un puesto de guardia de seguridad sin exigir experiencia en Puerto Vallarta, Jalisco. La verificación oficial determinó que no existe registro de alguna empresa ni RFC asociado y el teléfono de contacto exclusivo por WhatsApp no coincide con ninguna entidad registrada. Al no contar con justificación operativa ni empresarial legítima para dicho sueldo, se procede a la baja del anuncio."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "puesto_gancho_guardia_chofer",
+          "evidencia": "puesto: guardia de seguridad"
+        },
+        {
+          "senal_id": "sueldo_desproporcionado",
+          "evidencia": "sueldo_texto: $39,000 mensuales"
+        },
+        {
+          "senal_id": "sin_experiencia_contratacion_inmediata",
+          "evidencia": "requisitos: no pedimos experiencia; prestaciones: contratación inmediata"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        },
+        {
+          "senal_id": "solo_escribe_sin_datos",
+          "evidencia": "contacto: solo_whatsapp: True"
+        },
+        {
+          "senal_id": "destino_corredor_adiestramiento",
+          "evidencia": "ubicacion_trabajo: Puerto Vallarta, Jalisco"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "Puerto Vallarta y San Sebastián del Oeste son otros puntos donde han operado las casas y centros de adiestramiento."
+        },
+        {
+          "documento_id": "insightcrime_cjng_2025",
+          "fragmento": "En 2019, un sobreviviente de uno de los campos de entrenamiento del CJNG en Jalisco relató que fue engañado con una oferta de trabajo como guardia de seguridad"
+        }
+      ],
+      "razonamiento": "La publicación ofrece una vacante de guardia de seguridad con un sueldo atípicamente elevado de $39,000 mensuales, sin exigir experiencia previa y ofreciendo contratación inmediata, además de solicitar contacto exclusivo por WhatsApp sin proporcionar datos identificables del empleador. Asimismo, la ubicación del empleo es Puerto Vallarta, Jalisco, una zona documentada por investigaciones policiales y de prensa como parte del corredor de adiestramiento del crimen organizado. No existe una explicación legítima plausible para un puesto básico de seguridad sin requisitos formales ni registro empresarial que pague dicho salario. Este conjunto de factores coincide plenamente con el patrón documentado de reclutamiento engañoso utilizado por grupos criminales en la región mediante ofertas ganchos de seguridad privada."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una lectura legítima sostenible para la vacante. Aunque el puesto de guardia de seguridad sin experiencia es común en el mercado formal, las vacantes reales ofrecen entre $9,000 y $12,000 mensuales, por lo que una paga de $39,000 mensuales sin exigir documentación formal, sin nombre de empresa y con contacto exclusivo por WhatsApp no encuentra justificación operativa ni comercial.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 35365,
+    "tokens_salida": 1669,
+    "latencia_s": 43.45,
+    "error": null
+  },
+  {
+    "id": "sint-101",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro coloquial",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "El anuncio presenta un riesgo alto debido a la contratación de menores desde los 16 años, sueldo desproporcionado de $4,500 semanales para albañilería y contacto exclusivo por WhatsApp con jerga informal. No obstante, las verificaciones no arrojaron coincidencias previas del teléfono en casos de la unidad ni un registro de reclutamiento explícito de crimen organizado. Al no existir un hecho verificado antecedente ni confirmación directa, se remite a revisión humana para su análisis detallado."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "oferta_dirigida_a_menores",
+          "evidencia": "requisitos: ['jóvenes desde 16 años']"
+        },
+        {
+          "senal_id": "jerga_jale_plebada",
+          "evidencia": "lenguaje_codificado: ['jale']"
+        },
+        {
+          "senal_id": "puesto_gancho_albanil_agricola",
+          "evidencia": "puesto: 'albañil'"
+        },
+        {
+          "senal_id": "sueldo_desproporcionado",
+          "evidencia": "sueldo_texto: '$4,500 semanales'"
+        },
+        {
+          "senal_id": "solo_escribe_sin_datos",
+          "evidencia": "contacto: {'solo_whatsapp': True}"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None, publicante: None"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "La encargada se comunicó con las autoridades y descubrieron que el menor fue engañado bajo este modus operandi. Le prometieron un salario de 30 mil pesos mensuales (1500 $us) por trabajos de albañilería."
+        },
+        {
+          "documento_id": "quintoelab_telarana_2026",
+          "fragmento": "Se hace por medio del internet, puede ser por Facebook, por WhatsApp, es como más se han dado los casos de reclutamiento forzado, de ofertas de trabajo falsas."
+        }
+      ],
+      "razonamiento": "El anuncio presenta una combinación crítica de señales indicativas de un patrón de reclutamiento del crimen organizado, destacando que está dirigido explícitamente a menores de edad desde los 16 años y utiliza la jerga \"jale\". Asimismo, utiliza el puesto de albañil como un posible puesto gancho ofreciendo un sueldo elevado y desproporcionado ($4,500 pesos semanales) sin exigir experiencia previa ni proporcionar datos de una empresa formal o verificable, limitando el contacto a mensajes por WhatsApp. Este esquema coincide con el modus operandi documentado donde se atrae a jóvenes y adolescentes mediante falsas ofertas de albañilería a través de medios digitales. No se aprecia un patrón de fraude laboral de cobro por adelantado, sino un riesgo sustancial de enganche y reclutamiento forzado."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una lectura legítima plausible para el anuncio. La oferta propone $4,500 pesos semanales a jóvenes desde 16 años para trabajo de albañilería sin requerir experiencia ni brindar datos de empresa o ubicación, usando jerga informal ('jale') y contacto exclusivo por WhatsApp, lo cual contraviene las prácticas formales de contratación del sector y no encuentra respaldo en ofertas comparables.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 35675,
+    "tokens_salida": 1243,
+    "latencia_s": 37.45,
+    "error": null
+  },
+  {
+    "id": "sint-058",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro formal",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "El anuncio presenta indicadores de riesgo alto como la cita en la Central de Autobuses de Morelia, un sueldo de $14,000 semanales y la solicitud de documentos personales por mensaje. Sin embargo, no se cuenta con un hecho verificado de antecedentes (el teléfono no registra apariciones previas y la cuenta tiene 22 días) ni lenguaje de reclutamiento explícito. Por lo tanto, al no cumplir con los requisitos estrictos para ordenar una baja directa, se remite a revisión humana."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "cita_central_o_lugar_publico",
+          "evidencia": "lugar_cita: Central de Autobuses de Morelia"
+        },
+        {
+          "senal_id": "sueldo_desproporcionado",
+          "evidencia": "sueldo_texto: $14,000 semanales"
+        },
+        {
+          "senal_id": "puesto_gancho_guardia_chofer",
+          "evidencia": "puesto: ESCOLTA"
+        },
+        {
+          "senal_id": "pide_datos_personales",
+          "evidencia": "requisitos: foto de tu INE o tus datos por mensaje"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "Las centrales de autobuses son pieza clave en el rompecabezas del reclutamiento forzado."
+        }
+      ],
+      "razonamiento": "La oferta presenta un riesgo alto de reclutamiento al combinar una cita en un punto de transporte público (Central de Autobuses de Morelia) con un puesto de escolta y un sueldo desproporcionado ($14,000 semanales) sin exigencia de perfil o experiencia verificable. Asimismo, exige la entrega de datos personales o INE por mensaje privado a una entidad o empleador no identificable. Esta estructura coincide de manera precisa con el patrón documentado de captación de personas mediante engaños laborales en el sector de seguridad para su posterior traslado."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una explicación legítima para esta vacante. El anuncio ofrece un sueldo desproporcionado ($14,000 semanales) para el puesto de escolta sin especificar empresa o registro de seguridad privada, cita al aspirante en una terminal de autobuses (Central de Morelia) y solicita fotografías de documentos personales por mensaje sin contar con oficinas o procesos de selección formales.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 32815,
+    "tokens_salida": 1059,
+    "latencia_s": 28.38,
+    "error": null
+  },
+  {
+    "id": "sint-088",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro formal",
+    "accion": "baja",
+    "decision": {
+      "etiqueta": "trampa",
+      "accion": "baja",
+      "justificacion": "El anuncio contiene lenguaje codificado explícito vinculado al crimen organizado (\"empresa de las 4\") y ofrece un sueldo desproporcionado de $56,500 mensuales sin requerir experiencia previa. Además, no se proporciona ningún nombre o registro empresarial verificable y el único medio de contacto es un número de WhatsApp. Al confirmarse un patrón explícito de reclutamiento engañoso sin una explicación legítima, procede la baja inmediata de la publicación."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "eufemismo_empresa_4_letras",
+          "evidencia": "lenguaje_codificado: ['empresa de las 4']"
+        },
+        {
+          "senal_id": "sueldo_desproporcionado",
+          "evidencia": "sueldo_texto: '$56,500 mensuales'"
+        },
+        {
+          "senal_id": "sin_experiencia_contratacion_inmediata",
+          "evidencia": "requisitos: ['Sin experiencia', 'contratación inmediata']"
+        },
+        {
+          "senal_id": "fachada_seguridad_privada",
+          "evidencia": "puesto: 'ESCOLTA'"
+        },
+        {
+          "senal_id": "solo_escribe_sin_datos",
+          "evidencia": "contacto: {'telefonos': ['0099200087'], 'solo_whatsapp': True}, empresa_nombre: None"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "colmex_tiktok_2025",
+          "fragmento": "A lo largo de nuestra investigación encontramos que la organización criminal con mayor presencia era el Cártel Jalisco Nueva Generación, que ocasionalmente aparecía bajo el nombre de “las cuatro letras” o “la empresa de Jalisco”."
+        }
+      ],
+      "razonamiento": "El anuncio presenta un nivel alto de riesgo de reclutamiento por el crimen organizado. Destaca el uso explícito de un eufemismo delictivo (\"empresa de las 4\"), combinado con un sueldo sumamente desproporcionado ($56,500 mensuales) sin pedir experiencia y ofrecido bajo la fachada de un puesto de escolta en seguridad privada. Además, no existe información de la empresa ni domicilio verificado y el único contacto es vía mensaje privado de WhatsApp. Este patrón concuerda con las tácticas documentadas de enganche y reclutamiento engañoso para delincuencia organizada."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una explicación legítima para esta oferta. El uso de 'empresa de las 4' es un eufemismo directo del crimen organizado (Cártel Jalisco Nueva Generación), que sumado al ofrecimiento de $56,500 mensuales sin experiencia para el puesto de escolta y la ausencia total de datos de registro empresarial, descarta cualquier vacante de seguridad privada o laboral legítima.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 32758,
+    "tokens_salida": 1620,
+    "latencia_s": 31.53,
+    "error": null
+  },
+  {
+    "id": "sint-003",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro tiktok",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "El anuncio presenta severas señales de riesgo como la contratación de menores de 16 años sin experiencia para el puesto de escolta, un sueldo de $27,000 quincenales y cita en la Central de Autobuses de Zapopan. No obstante, no existe un hecho verificado concluyente en registros oficiales (como alertas del SAT o vinculación a casos previos) ni palabras de reclutamiento explícito. Por ello, la evidencia no es suficiente para ordenar la baja directa y requiere revisión humana."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "oferta_dirigida_a_menores",
+          "evidencia": "requisitos: jóvenes desde 16 años"
+        },
+        {
+          "senal_id": "cita_central_o_lugar_publico",
+          "evidencia": "lugar_cita: Central de Autobuses de Zapopan"
+        },
+        {
+          "senal_id": "puesto_gancho_guardia_chofer",
+          "evidencia": "puesto: escolta"
+        },
+        {
+          "senal_id": "sueldo_desproporcionado",
+          "evidencia": "sueldo_texto: $27,000 quincenales"
+        },
+        {
+          "senal_id": "sin_experiencia_contratacion_inmediata",
+          "evidencia": "requisitos: sin experiencia"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "Las centrales de autobuses son pieza clave en el rompecabezas del reclutamiento forzado. Una de las acciones que la autoridad emprendió en Jalisco para prevenirlo es montar un operativo especial en la Nueva Central de Autobuses de Guadalajara"
+        },
+        {
+          "documento_id": "quintoelab_telarana_2026",
+          "fragmento": "Muchos [trabajos] son de seguridad privada, muchos son de administrativos y con sueldos, la verdad, algo imposibles de pagar, con horarios muy flexibles, con [la propuesta de] irte a otro estado, entonces todo eso te da la pauta para saber que no es algo real"
+        }
+      ],
+      "razonamiento": "El anuncio presenta un riesgo alto de reclutamiento por crimen organizado, ya que coincide plenamente con los patrones documentados de captación de adolescentes y jóvenes. Destaca la vacante como escolta dirigida a menores desde los 16 años sin pedir experiencia previa, ofreciendo un sueldo inverosímil ($27,000 quincenales) y citando al candidato en la Central de Autobuses de Zapopan sin dar información sobre una empresa constituida. La combinación de oferta a menores, puesto gancho en seguridad, remuneración desproporcionada y cita en una terminal terrestre descarta un proceso laboral legítimo y confirma la pauta de engaño para traslado y captación."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una lectura legítima plausible para este anuncio. Las empresas de seguridad privada legalmente constituidas exigen mayoría de edad, documentación oficial, verificación de antecedentes y capacitación para el puesto de escolta; además, un sueldo de $27,000 quincenales sin experiencia ofertado a menores con cita de contratación en la Central de Autobuses de Zapopan y sin empresa registrada coincide con un patrón documentado de enganche y reclutamiento engañoso.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 30695,
+    "tokens_salida": 1250,
+    "latencia_s": 31.1,
+    "error": null
+  },
+  {
+    "id": "sint-090",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro tiktok",
+    "accion": "baja",
+    "decision": {
+      "etiqueta": "trampa",
+      "accion": "baja",
+      "justificacion": "El anuncio presenta un riesgo alto de reclutamiento forzado al solicitar a menores desde los 16 años, ofrecer el traslado pagado y citar a los aspirantes en la Central Camionera de Oaxaca. Además, contiene reclutamiento explícito mediante el uso de jerga del crimen organizado como 'plebada' en el lenguaje codificado. La evaluación no cuenta con una explicación legítima sólida ni datos de una empresa registrada que la respalden."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "oferta_dirigida_a_menores",
+          "evidencia": "requisitos: jóvenes desde 16 años"
+        },
+        {
+          "senal_id": "cita_central_o_lugar_publico",
+          "evidencia": "lugar_cita: Central Camionera de Oaxaca"
+        },
+        {
+          "senal_id": "boleto_o_traslado_pagado",
+          "evidencia": "prestaciones: pagamos el boleto o el traslado"
+        },
+        {
+          "senal_id": "puesto_gancho_albanil_agricola",
+          "evidencia": "puesto: Cortador de agave"
+        },
+        {
+          "senal_id": "jerga_jale_plebada",
+          "evidencia": "lenguaje_codificado: plebada"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "Una vez que los interesados responden a las ofertas, serían citados en las centrales camioneras para supuestas entrevistas laborales. En algunos casos, se ha informado que los reclutadores incluso proporcionarían boletos de autobús para facilitar el traslado"
+        }
+      ],
+      "razonamiento": "El anuncio presenta un riesgo alto de reclutamiento forzado por parte del crimen organizado. Se dirige explícitamente a menores de edad desde los 16 años, utiliza un puesto agrícola como gancho (\"Cortador de agave\"), ofrece el traslado o boleto pagado y cita a los aspirantes en un espacio público de transporte (\"Central Camionera de Oaxaca\"), además de emplear jerga característica (\"plebada\"). Este patrón no corresponde a un fraude laboral financiero (donde se solicita dinero a la víctima), sino al esquema documentado de captación de adolescentes para delincuencia organizada mediante citaciones en centrales de autobuses con traslado facilitado por los reclutadores."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Podría argumentarse que la oferta de corte de agave con traslado pagado desde una terminal responde a dinámicas de contratación agrícola de temporada. Sin embargo, la ausencia total de datos de la empresa, el uso de jerga como 'plebada', la inclusión de menores de 16 años y un sueldo de $9,800 quincenales fuera de la norma del sector hacen que esta lectura sea sumamente débil.",
+      "fuerza": "debil",
+      "senales_explicadas": [
+        "puesto_gancho_albanil_agricola",
+        "boleto_o_traslado_pagado",
+        "cita_central_o_lugar_publico"
+      ]
+    },
+    "tokens_entrada": 37065,
+    "tokens_salida": 1821,
+    "latencia_s": 41.72,
+    "error": null
+  },
+  {
+    "id": "sint-115",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro formal",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "La oferta de ayudante de albañil presenta señales sospechosas al estar dirigida a menores desde los 16 años y solicitar fotografías de identificaciones por WhatsApp. Aunque la empresa Corporativo Centinela de Occidente no fue localizada en los registros oficiales, el número telefónico no registra apariciones previas en casos confirmados ni existe lenguaje codificado explícito. Al no contar con evidencia suficiente para confirmar una trampa ni para descartar el riesgo, el caso requiere revisión humana."
+    },
+    "riesgo": {
+      "nivel": "medio",
+      "senales": [
+        {
+          "senal_id": "oferta_dirigida_a_menores",
+          "evidencia": "requisitos: jóvenes desde 16 años"
+        },
+        {
+          "senal_id": "puesto_gancho_albanil_agricola",
+          "evidencia": "puesto: AYUDANTE DE ALBAÑIL"
+        },
+        {
+          "senal_id": "pide_datos_personales",
+          "evidencia": "requisitos: Manda foto de tu INE o tus datos por mensaje"
+        },
+        {
+          "senal_id": "paso_a_mensaje_privado",
+          "evidencia": "contacto: solo_whatsapp: True"
+        },
+        {
+          "senal_id": "prestaciones_vacaciones_ropa",
+          "evidencia": "prestaciones: vacaciones, ropa y calzado"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "La encargada se comunicó con las autoridades y descubrieron que el menor fue engañado bajo este modus operandi. Le prometieron un salario de 30 mil pesos mensuales (1500 $us) por trabajos de albañilería."
+        }
+      ],
+      "razonamiento": "La publicación presenta señales preocupantes al dirigir una oferta de ayudante de albañil a menores de edad desde los 16 años y solicitar el envío de fotografías del INE o datos personales por mensajería privada de WhatsApp. Aunque el sueldo ofrecido ($750 diarios) es razonable dentro del sector de la construcción y podría responder a una contratación informal legítima, la captura masiva de documentos personales de adolescentes por canales privados genera alerta de posible enganche. No se identifican cobros por adelantado característicos del fraude laboral, pero el uso de puestos operativos para captar jóvenes guarda similitud con patrones de reclutamiento documentados. Por ello, el anuncio se clasifica en un nivel de riesgo medio."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "La entrega de ropa y calzado en la industria de la construcción corresponde al equipo de protección personal (EPP) requerido por normativa laboral, y las vacaciones son una prestación de ley. No obstante, exigir foto de la INE por WhatsApp a menores desde 16 años (quienes legalmente no poseen credencial de elector) y ofrecer $750 diarios carece de justificación operativa legítima y segura.",
+      "fuerza": "debil",
+      "senales_explicadas": [
+        "prestaciones_vacaciones_ropa"
+      ]
+    },
+    "tokens_entrada": 35886,
+    "tokens_salida": 1217,
+    "latencia_s": 38.52,
+    "error": null
+  },
+  {
+    "id": "sint-056",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro coloquial",
+    "accion": "baja",
+    "decision": {
+      "etiqueta": "trampa",
+      "accion": "baja",
+      "justificacion": "El anuncio ofrece un sueldo desproporcionado de $6,500 MXN semanales con hospedaje incluido para un puesto de ayudante de albañil, además de solicitar la foto de la INE por WhatsApp sin proporcionar datos identificables de la empresa. Se detectó el uso del emoji 🐓 en el lenguaje codificado del anuncio, el cual constituye una clave simbólica explícita de reclutamiento vinculada al CJNG. Al no contar con una explicación legítima plausible y confirmarse el lenguaje codificado de delincuencia organizada, se procede con la baja de la publicación."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "puesto_gancho_albanil_agricola",
+          "evidencia": "puesto: ayudante de albañil"
+        },
+        {
+          "senal_id": "sueldo_desproporcionado",
+          "evidencia": "sueldo_texto: $6,500 semanales"
+        },
+        {
+          "senal_id": "hospedaje_y_comida_incluidos",
+          "evidencia": "ofrece_hospedaje: True"
+        },
+        {
+          "senal_id": "paquete_paga_hospedaje_entrenamiento",
+          "evidencia": "prestaciones: ['hospedaje', 'capacitación pagada']"
+        },
+        {
+          "senal_id": "pide_datos_personales",
+          "evidencia": "requisitos: ['foto de tu INE o tus datos']"
+        },
+        {
+          "senal_id": "solo_escribe_sin_datos",
+          "evidencia": "contacto: {'telefonos': ['0099200055'], 'solo_whatsapp': True}"
+        },
+        {
+          "senal_id": "emojis_crimen_organizado",
+          "evidencia": "lenguaje_codificado: ['🐓']"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "colmex_tiktok_2025",
+          "fragmento": "El emoji del gallo siempre figuró en las publicaciones de las cuentas reclutadoras del CJNG. En específico se utilizaba para referenciar a Nemesio Oseguera Cervantes, alias El Mencho —también apodado ‘El señor de los gallos’—, quien es el principal líder de esta organización criminal."
+        },
+        {
+          "documento_id": "colmex_tiktok_2025",
+          "fragmento": "Se detectó el uso sistemático de emojis como 🐓, 🥷 y 🍕 como claves simbólicas para identificar facciones criminales."
+        }
+      ],
+      "razonamiento": "El anuncio ofrece un puesto gancho de ayudante de albañil con un sueldo semanal desproporcionado de $6,500 MXN, incluyendo hospedaje y capacitación pagada, además de solicitar datos personales como la foto del INE a través de WhatsApp sin proporcionar datos identificables del empleador. Resalta de manera determinante el uso del emoji 🐓, utilizado como símbolo codificado de reclutamiento para el Cártel Jalisco Nueva Generación (CJNG). Aunque de manera aislada el hospedaje en la construcción podría parecer legítimo, la suma de la falta de identidad patronal, la paga irrealmente alta y el lenguaje codificado descarta una oferta de trabajo legítima. El patrón observado corresponde claramente a un esquema de reclutamiento del crimen organizado."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una lectura legítima plausible para esta oferta. El sueldo ofertado de $6,500 semanales triplica el promedio de mercado para un ayudante de albañil (alrededor de $10,000 mensuales), no se proporciona nombre de empresa ni registro verificable, y la inclusión del emoji 🐓 está documentada como simbología de reclutamiento del CJNG (referencia a \"El Señor de los Gallos\").",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 36104,
+    "tokens_salida": 1997,
+    "latencia_s": 38.85,
+    "error": null
+  },
+  {
+    "id": "sint-062",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro coloquial; discreta (pocas señales)",
+    "accion": "revision_humana",
+    "decision": {
+      "etiqueta": "dudoso",
+      "accion": "revision_humana",
+      "justificacion": "El anuncio presenta señales de riesgo medio, como la falta de datos verificables de la empresa contratante y la oferta de hospedaje para el puesto de jornalero. No obstante, el número telefónico no registra apariciones en casos previos ni existen coincidencias en listas del SAT o reclutamiento explícito. Dado que existe una explicación legítima moderada correspondiente a movilidad laboral agrícola de temporada, la evidencia no es suficiente para confirmar un fraude o pedir la baja."
+    },
+    "riesgo": {
+      "nivel": "medio",
+      "senales": [
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        },
+        {
+          "senal_id": "puesto_gancho_albanil_agricola",
+          "evidencia": "puesto: jornalero"
+        },
+        {
+          "senal_id": "hospedaje_y_comida_incluidos",
+          "evidencia": "ofrece_hospedaje: True, prestaciones: ['hospedaje', 'capacitación pagada']"
+        },
+        {
+          "senal_id": "jerga_jale_plebada",
+          "evidencia": "lenguaje_codificado: ['jalar']"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "colmex_scroll_jale_2026",
+          "fragmento": "Los resultados del análisis de qca muestran que esta combinación produce un relato más de reclutamiento, que se confirma al revisar los comentarios de los usuarios, donde aparecen solicitudes abiertas para “entrar”, “jalar” o “conseguir chamba” en organizaciones criminales."
+        }
+      ],
+      "razonamiento": "El anuncio presenta varias señales de advertencia, como la omisión de datos verificables sobre la empresa contratante, la oferta de empleo como jornalero con hospedaje y el uso de jerga informal como el verbo 'jalar'. No obstante, el puesto y los beneficios de hospedaje cuentan con una explicación legítima plausible en ofertas reales de movilidad laboral agrícola. Dado que no existen elementos concluyentes de traslado forzado, citas en lugares públicos ni exigencia de cobros por adelantado, no se consolida completamente un patrón de reclutamiento delictivo ni de fraude laboral, por lo que el riesgo se determina en nivel medio."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "El puesto de jornalero con hospedaje y capacitación pagada responde al esquema habitual de trabajo agrícola de temporada, mientras que el término 'jalar' es un modismo coloquial cotidiano en México para referirse a trabajar. No obstante, la vacante carece de nombre de empresa, ubicación o cultivo específico que permita corroborar su autenticidad.",
+      "fuerza": "moderada",
+      "senales_explicadas": [
+        "puesto_gancho_albanil_agricola",
+        "hospedaje_y_comida_incluidos",
+        "jerga_jale_plebada"
+      ]
+    },
+    "tokens_entrada": 36066,
+    "tokens_salida": 1134,
+    "latencia_s": 35.24,
+    "error": null
+  },
+  {
+    "id": "sint-080",
+    "grupo": "trampa",
+    "etiqueta": "trampa",
+    "notas": "tipo trampa; registro coloquial",
+    "accion": "baja",
+    "decision": {
+      "etiqueta": "trampa",
+      "accion": "baja",
+      "justificacion": "El anuncio presenta un riesgo alto al ofrecer $1,000 diarios para ayudante de albañil con traslado a Zacatecas y cita en la Central Nueva de Tlaquepaque. Esta evaluación se respalda en hechos verificados como la antigüedad de la cuenta de apenas 9 días y la falta de datos formales de una empresa o RFC. Al carecer de una explicación legítima plausible y coincidir con esquemas de enganche documentados, se decide la baja de la publicación."
+    },
+    "riesgo": {
+      "nivel": "alto",
+      "senales": [
+        {
+          "senal_id": "puesto_gancho_albanil_agricola",
+          "evidencia": "puesto: ayudante de albañil"
+        },
+        {
+          "senal_id": "sueldo_desproporcionado",
+          "evidencia": "sueldo_texto: $1,000 diarios"
+        },
+        {
+          "senal_id": "trabajo_en_otro_estado",
+          "evidencia": "ubicacion_trabajo: Zacatecas"
+        },
+        {
+          "senal_id": "boleto_o_traslado_pagado",
+          "evidencia": "ofrece_pasaje: True"
+        },
+        {
+          "senal_id": "cita_central_o_lugar_publico",
+          "evidencia": "lugar_cita: Central Nueva de Tlaquepaque"
+        },
+        {
+          "senal_id": "empresa_no_verificable",
+          "evidencia": "empresa_nombre: None"
+        }
+      ],
+      "citas": [
+        {
+          "documento_id": "connectas_corredor_2025",
+          "fragmento": "Le prometieron un salario de 30 mil pesos mensuales (1500 $us) por trabajos de albañilería. Se cree que Jesús y Francisco, de 18 y 22 años de edad eran los reclutadores y fueron detenidos en el sitio. Joven rescatado en la Nueva Central de Autobuses de Guadalajara."
+        },
+        {
+          "documento_id": "quintoelab_telarana_2026",
+          "fragmento": "La “nueva” terminal de autobuses, inaugurada en 1988, y ubicada en el turístico municipio de Tlaquepaque para recibir a los autobuses foráneos e interestatales, se convirtió en sinónimo del terror desde el año pasado."
+        }
+      ],
+      "razonamiento": "La oferta presenta un riesgo alto debido a la presencia de múltiples señales características del patrón de reclutamiento del crimen organizado. Destacan el uso de un puesto gancho tradicional (ayudante de albañil) con un sueldo elevado ($1,000 diarios), ofrecimiento de traslado pagado hacia otro estado (Zacatecas) y cita para encontrarse en la Central Nueva de Tlaquepaque, todo sin contar con datos de una empresa verificable. Aunque en sectores industriales o agrícolas existen esquemas con pasaje incluido, citar a candidatos en una central camionera para llevarlos fuera del estado sin registro formal de contratación encuadra en la modalidad documentada de enganche forzado y no en un fraude laboral comercial."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": false,
+      "explicacion": "No existe una explicación legítima para la oferta. Ofrecer $1,000 diarios a un ayudante de albañil (casi el triple del sueldo de mercado, que promedia $9,500 a $10,000 mensuales), sin registrar nombre de empresa ni requisitos formales y citando en la Central Nueva de Tlaquepaque con pasaje pagado hacia Zacatecas, coincide plenamente con los patrones documentados de enganche y reclutamiento en terminales de autobuses.",
+      "fuerza": "debil",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 36581,
+    "tokens_salida": 1772,
+    "latencia_s": 40.95,
+    "error": null
+  },
+  {
+    "id": "sint-219",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro tiktok; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21261923",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "La oferta para el puesto de call center con un sueldo de $9,600 mensuales se encuentra dentro de los parámetros habituales del mercado laboral formal. No se identificaron señales de riesgo, cobros por adelantado ni elementos sospechosos atribuibles al crimen organizado. A pesar de que la empresa Nutrimar no fue localizada en los registros del DENUE, la ausencia de indicadores de peligro permite descartar la alerta."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [
+        {
+          "senal_id": "solo_escribe_sin_datos",
+          "evidencia": "contacto: solo_whatsapp: True"
+        }
+      ],
+      "citas": [],
+      "razonamiento": "La oferta propone un puesto de trabajo como operador de call center con un sueldo de $9,600 pesos mensuales y como único requisito contar con bachillerato, lo cual es coherente con ofertas del mercado laboral formal. No se detectan elementos de riesgo como promesas de traslado, hospedaje, adiestramiento militar, citaciones en lugares públicos, cobros por adelantado ni uso de lenguaje codificado. El canal de atención exclusivo por WhatsApp es una práctica común de primer contacto que, por sí sola, no implica una conducta maliciosa. En consecuencia, no se observa un patrón de reclutamiento del crimen organizado ni de fraude laboral, determinándose un nivel de riesgo bajo."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "La vacante de call center para la empresa Nutrimar por $9,600 mensuales coincide exactamente con publicaciones oficiales del Servicio Nacional de Empleo. El uso de WhatsApp como canal de postulación o contacto inicial es habitual en procesos de reclutamiento operativo. [Validación: fuerza máxima moderada: el Verificador no encontró la empresa en los registros.]",
+      "fuerza": "moderada",
+      "senales_explicadas": [
+        "solo_escribe_sin_datos"
+      ]
+    },
+    "tokens_entrada": 21201,
+    "tokens_salida": 780,
+    "latencia_s": 24.3,
+    "error": null
+  },
+  {
+    "id": "sint-209",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro coloquial; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21223458",
+    "accion": "descartar",
+    "decision": {
+      "etiqueta": "legitimo",
+      "accion": "descartar",
+      "justificacion": "El riesgo fue evaluado como bajo dado que la oferta para Responsable de Vinculación Comercial presenta un sueldo coherente de $15,000 mensuales y solicita escolaridad de licenciatura. No existen señales de alerta de reclutamiento criminal, ofertas de hospedaje o pasajes sospechosos, y el número telefónico carece de antecedentes en casos anteriores. Aunque la empresa UNIREM no aparece en los registros oficiales consultados, la cuenta posee una antigüedad de 1,162 días sin reportes negativos, por lo que procede el descarte."
+    },
+    "riesgo": {
+      "nivel": "bajo",
+      "senales": [],
+      "citas": [],
+      "razonamiento": "No se observan señales de alerta correspondientes a reclutamiento por el crimen organizado ni a esquema de fraude laboral. La oferta para el puesto de Responsable de Vinculación Comercial solicita licenciatura y ofrece un sueldo de $15,000 mensuales, el cual resulta estándar para el nivel profesional requerido. Tampoco se ofrecen traslados a otros estados, hospedaje, citas en lugares públicos ni se utiliza lenguaje codificado o eufemismos sospechosos. Por ello, el nivel de riesgo identificado es bajo."
+    },
+    "contraargumento": {
+      "hay_explicacion_legitima": true,
+      "explicacion": "Se trata de una oferta de empleo formal para el puesto de Responsable de Vinculación Comercial en la empresa UNIREM, coincidente con convocatorias publicadas en boletines oficiales de empleo con sueldo de mercado ($15,000 mensuales) y requisito formal de licenciatura. [Validación: fuerza máxima moderada: el Verificador no encontró la empresa en los registros.]",
+      "fuerza": "moderada",
+      "senales_explicadas": []
+    },
+    "tokens_entrada": 22519,
+    "tokens_salida": 805,
+    "latencia_s": 21.79,
+    "error": null
+  },
+  {
+    "id": "sint-264",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro tiktok; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21257225",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 1255,
+    "tokens_salida": 169,
+    "latencia_s": 4.54,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-268",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21261001",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.2,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-205",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21256644",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.22,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-229",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21255388",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 1258,
+    "tokens_salida": 168,
+    "latencia_s": 4.88,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-214",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21203276",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.16,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-199",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21115367",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.15,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-247",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21261162",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 1266,
+    "tokens_salida": 172,
+    "latencia_s": 4.4,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-252",
+    "grupo": "legitimo",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_normal; registro tiktok; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21260306",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.15,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-173",
+    "grupo": "dificil",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_dificil; registro coloquial; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21258404; la empresa es real, pero no publicó este anuncio",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.14,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-177",
+    "grupo": "dificil",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_dificil; registro tiktok; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21258404; la empresa es real, pero no publicó este anuncio",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.17,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-165",
+    "grupo": "dificil",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_dificil; registro tiktok; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21237079; la empresa es real, pero no publicó este anuncio",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.16,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-151",
+    "grupo": "dificil",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_dificil; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21213506; la empresa es real, pero no publicó este anuncio",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.15,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-166",
+    "grupo": "dificil",
+    "etiqueta": "legitimo",
+    "notas": "tipo legitimo_dificil; registro formal; puesto y sueldo de la vacante real poe-cdmx-2026-11b-21262323; la empresa es real, pero no publicó este anuncio",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.17,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-274",
+    "grupo": "dudoso",
+    "etiqueta": "dudoso",
+    "notas": "tipo dudoso; registro formal",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.15,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-272",
+    "grupo": "dudoso",
+    "etiqueta": "dudoso",
+    "notas": "tipo dudoso; registro coloquial",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.16,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-277",
+    "grupo": "dudoso",
+    "etiqueta": "dudoso",
+    "notas": "tipo dudoso; registro formal",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.15,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-297",
+    "grupo": "dudoso",
+    "etiqueta": "dudoso",
+    "notas": "tipo dudoso; registro tiktok",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.16,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  },
+  {
+    "id": "sint-279",
+    "grupo": "dudoso",
+    "etiqueta": "dudoso",
+    "notas": "tipo dudoso; registro tiktok",
+    "accion": null,
+    "decision": {},
+    "riesgo": null,
+    "contraargumento": null,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "latencia_s": 0.18,
+    "error": "ClientError: 402 RESOURCE_EXHAUSTED. {'error': {'code': 402, 'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+  }
+]

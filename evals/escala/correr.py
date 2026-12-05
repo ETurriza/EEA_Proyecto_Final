@@ -41,6 +41,15 @@ def muestra(cuantos: dict[str, int]) -> list[dict]:
     return [dict(a, grupo=g) for g, n in cuantos.items() for a in rnd.sample(grupos[g], n)]
 
 
+def metadatos(anuncio: dict) -> dict:
+    """Los metadatos del patrullaje que escribió el generador (fechas y cuenta, para que el
+    Verificador calcule la antigüedad de la cuenta), con el id del anuncio. Si el registro no
+    los trae (sinteticos.jsonl anterior a los metadatos), solo canal y plataforma."""
+    base = anuncio.get("metadatos") or {"canal": "patrullaje",
+                                        "plataforma": anuncio.get("plataforma")}
+    return {**base, "anuncio_id": anuncio["id"]}
+
+
 async def main(cuantos: dict[str, int]) -> None:
     from agentes.sistema.agent import root_agent
 
@@ -48,8 +57,7 @@ async def main(cuantos: dict[str, int]) -> None:
     resultados = []
     for a in anuncios:
         caso = {"id": a["id"], "anuncio_id": a["id"], "humano": "rechazar",
-                "metadatos": {"anuncio_id": a["id"], "canal": "patrullaje",
-                              "plataforma": a.get("plataforma")},
+                "metadatos": metadatos(a),
                 # El runner de e2e exige un esperado; aquí no se califica por caso.
                 "esperado": {"accion_aceptable": ACCIONES, "etiqueta_aceptable": [],
                              "registra_caso": False, "agentes": []}}

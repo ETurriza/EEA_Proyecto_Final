@@ -116,6 +116,14 @@ class AnuncioExtraido(BaseModel):
     ofrece_pasaje: bool | None = None
     ofrece_hospedaje: bool | None = None
     requisitos: list[str] = Field(default_factory=list)
+    prestaciones: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Lo que ofrece además del sueldo, literal (vacaciones, ropa y calzado, uniforme, "
+            "equipo, comida, seguro). Sin este campo el Lector descartaba 'Equipo táctico' "
+            "y el Analista nunca lo veía (E02)."
+        ),
+    )
     publicante: str | None = Field(None, description="Cuenta o persona que publica.")
     empresa_nombre: str | None = None
     empresa_rfc: str | None = None

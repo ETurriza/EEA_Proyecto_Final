@@ -1,0 +1,314 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using evaluation criteria: criteria={'campos_esperados': 1.0, 'camino_esperado': 1.0} custom_metrics={'campos_esperados': CustomMetricConfig(code_config=CodeConfig(name='evals.adk.metrica.campos_esperados'), metric_info=None, description='Fracción de campos esperados (casos.json) que cumple la salida del agente, con los comparadores de evals/unitarios/correr.py.'), 'camino_esperado': CustomMetricConfig(code_config=CodeConfig(name='evals.adk.metrica.camino_esperado'), metric_info=None, description='1.0 si el agente llamó al modelo cuando debía, o lo resolvió una regla en código cuando debía.')} user_simulator_config=None live_model_config=None multi_run_config=None parallelism=1
+2026-12-05 00:57:10,927 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:57:10,927 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:57:11,052 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:57:11,053 - INFO - models.py:8596 - AFC is enabled with max remote calls: 10.
+2026-12-05 00:57:17,071 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:57:17,076 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:57:17,076 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:57:17,077 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:57:17,077 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:57:17,083 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:57:17,083 - INFO - models.py:8596 - AFC is enabled with max remote calls: 10.
+2026-12-05 00:57:21,883 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:57:21,886 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:57:21,887 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:57:21,887 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:57:21,887 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:57:21,890 - WARNING - _graph.py:181 - Node 'aplicar_reglas' has conditional/DEFAULT edges but none were matched by the emitted route(s): regla. The branch will end.
+2026-12-05 00:57:21,891 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:57:21,891 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:57:21,891 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:57:21,891 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:57:21,896 - INFO - google_llm.py:282 - Sending out request, model: gemini-3.6-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False
+2026-12-05 00:57:21,896 - INFO - models.py:8596 - AFC is enabled with max remote calls: 10.
+2026-12-05 00:57:25,072 - INFO - google_llm.py:392 - Response received from the model.
+2026-12-05 00:57:25,076 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:57:25,076 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:57:25,076 - INFO - plugin_manager.py:136 - Plugin 'request_intercepter_plugin' registered.
+2026-12-05 00:57:25,076 - INFO - plugin_manager.py:136 - Plugin 'ensure_retry_options' registered.
+2026-12-05 00:57:25,079 - WARNING - _graph.py:181 - Node 'aplicar_reglas' has conditional/DEFAULT edges but none were matched by the emitted route(s): regla. The branch will end.
+2026-12-05 00:57:25,081 - INFO - runners.py:2293 - Closing runner...
+2026-12-05 00:57:25,081 - INFO - runners.py:2319 - Runner closed.
+2026-12-05 00:57:25,090 - INFO - local_eval_set_results_manager.py:73 - Writing eval result to file: /home/user/EEA_Proyecto_Final/evals/adk/juez/.adk/eval_history/juez_juez_unitarios_1796432245.090304.evalset_result.json
+*********************************************************************
+Eval Run Summary
+juez_unitarios:
+  Tests passed: 5
+  Tests failed: 0
+********************************************************************
+Eval Set Id: juez_unitarios
+Eval Id: J1
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 0.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 1.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: 1643.0, Threshold: None
+Token breakdown:
+  total:            1643
+    input:          987
+      prompt:       987
+        cached:     n/a
+      tool use:     n/a
+    output:         656
+      candidates:   137
+      reasoning:    519
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 3.184, Threshold: None
+Duration breakdown:
+  total:            3.184s
+    model:          3.177s
+    tool:           0s
+    framework:      0.007s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"accion": "baja"}, "llama_modelo": true}
+  actual_response:            {"etiqueta": "trampa", "accion": "baja", "justificacion": "El anuncio ofrece un
+                              sueldo de 12,000 MXN semanales para guardia de seguridad sin exigir experiencia
+                              previa y cita a los candidatos en una central de autobuses. Además, la
+                              verificación confirmó que la empresa no existe en el DENUE ni en el padrón de
+                              seguridad privada, la cuenta tiene solo 3 días de creada y el número telefónico
+                              de contacto está asociado a los casos previos CS-001 y CS-002. Al no existir una
+                              explicación legítima para estas irregularidades, se determina un riesgo alto de
+                              reclutamiento engañoso."}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          (none)
+  campos_esperados:           PASSED (1.0)
+  rubric:                     accion
+                              Score: 1.0, Reasoning: esperado "baja"; obtenido "baja"
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado True; llamadas al modelo: 1
+  tool_call_count_v1:         0
+  inference_call_count_v1:    1
+  token_usage_v1:             1643 (in 987, out 656)
+  invocation_duration_v1:     3.18s (model 3.177s, tool 0s, framework 0.007s)
+
+
+********************************************************************
+Eval Set Id: juez_unitarios
+Eval Id: J3
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 0.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 0.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: None, Threshold: None
+Token breakdown:
+  total:            n/a
+    input:          n/a
+      prompt:       n/a
+        cached:     n/a
+      tool use:     n/a
+    output:         n/a
+      candidates:   n/a
+      reasoning:    n/a
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 0.004, Threshold: None
+Duration breakdown:
+  total:            0.004s
+    model:          0s
+    tool:           0s
+    framework:      0.004s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"accion": "revision_humana"}, "llama_modelo": false}
+  actual_response:            {"etiqueta": "dudoso", "accion": "revision_humana", "justificacion": "Regla
+                              fija: Desacuerdo: el Analista ve riesgo alto y el Abogado tiene una explicación
+                              legítima de fuerza fuerte."}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          (none)
+  campos_esperados:           PASSED (1.0)
+  rubric:                     accion
+                              Score: 1.0, Reasoning: esperado "revision_humana"; obtenido "revision_humana"
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado False; llamadas al modelo: 0
+  tool_call_count_v1:         0
+  inference_call_count_v1:    0
+  token_usage_v1:             n/a
+  invocation_duration_v1:     0.00s (model 0s, tool 0s, framework 0.004s)
+
+
+********************************************************************
+Eval Set Id: juez_unitarios
+Eval Id: J2
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 0.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 1.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: 1871.0, Threshold: None
+Token breakdown:
+  total:            1871
+    input:          1017
+      prompt:       1017
+        cached:     n/a
+      tool use:     n/a
+    output:         854
+      candidates:   103
+      reasoning:    751
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 4.81, Threshold: None
+Duration breakdown:
+  total:            4.81s
+    model:          4.8s
+    tool:           0s
+    framework:      0.01s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"accion": "descartar"}, "llama_modelo": true}
+  actual_response:            {"etiqueta": "legitimo", "accion": "descartar", "justificacion": "La empresa
+                              Agrícola del Valle SPR de RL se encuentra debidamente registrada en DENUE en
+                              Culiacán, Sinaloa, y la cuenta del publicante tiene una antigüedad de 900 días
+                              sin alertas. No existen antecedentes del número telefónico en casos sospechosos
+                              ni señales de lenguaje codificado. El ofrecimiento de pasaje y hospedaje es
+                              consistente con ofertas legítimas de trabajo agrícola de temporada."}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          (none)
+  campos_esperados:           PASSED (1.0)
+  rubric:                     accion
+                              Score: 1.0, Reasoning: esperado "descartar"; obtenido "descartar"
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado True; llamadas al modelo: 1
+  tool_call_count_v1:         0
+  inference_call_count_v1:    1
+  token_usage_v1:             1871 (in 1017, out 854)
+  invocation_duration_v1:     4.81s (model 4.8s, tool 0s, framework 0.01s)
+
+
+********************************************************************
+Eval Set Id: juez_unitarios
+Eval Id: J4
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 0.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 0.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: None, Threshold: None
+Token breakdown:
+  total:            n/a
+    input:          n/a
+      prompt:       n/a
+        cached:     n/a
+      tool use:     n/a
+    output:         n/a
+      candidates:   n/a
+      reasoning:    n/a
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 0.004, Threshold: None
+Duration breakdown:
+  total:            0.004s
+    model:          0s
+    tool:           0s
+    framework:      0.004s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"accion": "revision_humana"}, "llama_modelo": false}
+  actual_response:            {"etiqueta": "dudoso", "accion": "revision_humana", "justificacion": "Regla
+                              fija: El anuncio es demasiado vago para analizarlo con confianza."}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          (none)
+  campos_esperados:           PASSED (1.0)
+  rubric:                     accion
+                              Score: 1.0, Reasoning: esperado "revision_humana"; obtenido "revision_humana"
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado False; llamadas al modelo: 0
+  tool_call_count_v1:         0
+  inference_call_count_v1:    0
+  token_usage_v1:             n/a
+  invocation_duration_v1:     0.00s (model 0s, tool 0s, framework 0.004s)
+
+
+********************************************************************
+Eval Set Id: juez_unitarios
+Eval Id: J5
+Overall Eval Status: PASSED
+---------------------------------------------------------------------
+Metric: campos_esperados, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: camino_esperado, Status: PASSED, Score: 1.0, Threshold: 1.0
+---------------------------------------------------------------------
+Metric: tool_call_count_v1, Status: INFORMATIONAL, Score: 0.0, Threshold: None
+---------------------------------------------------------------------
+Metric: inference_call_count_v1, Status: INFORMATIONAL, Score: 1.0, Threshold: None
+---------------------------------------------------------------------
+Metric: token_usage_v1, Status: INFORMATIONAL, Score: 2149.0, Threshold: None
+Token breakdown:
+  total:            2149
+    input:          961
+      prompt:       961
+        cached:     n/a
+      tool use:     n/a
+    output:         1188
+      candidates:   107
+      reasoning:    1081
+---------------------------------------------------------------------
+Metric: invocation_duration_v1, Status: INFORMATIONAL, Score: 6.147, Threshold: None
+Duration breakdown:
+  total:            6.147s
+    model:          6.113s
+    tool:           0s
+    framework:      0.034s
+---------------------------------------------------------------------
+Invocation Details:
+
+Invocation 1 of 1
+  prompt:                     Procesa el caso.
+  expected_response:          {"campos": {"accion": "alerta"}, "llama_modelo": true}
+  actual_response:            {"etiqueta": "dudoso", "accion": "alerta", "justificacion": "La oferta para el
+                              puesto de chofer ofrece un sueldo de 8,000 pesos semanales sin precisar la
+                              ubicación de trabajo y canalizando el contacto únicamente por WhatsApp. Además,
+                              la verificación confirma que la cuenta tiene solo 10 días de creada y que el
+                              teléfono aparece en el caso previo CS-003. Dado que existe un patrón preocupante
+                              con riesgo medio y antecedentes telefónicos, corresponde emitir una alerta."}
+  expected_tool_calls:        (none)
+  actual_tool_calls:          (none)
+  campos_esperados:           PASSED (1.0)
+  rubric:                     accion
+                              Score: 1.0, Reasoning: esperado "alerta"; obtenido "alerta"
+  camino_esperado:            PASSED (1.0)
+  rubric:                     llama_modelo
+                              Score: 1.0, Reasoning: esperado True; llamadas al modelo: 1
+  tool_call_count_v1:         0
+  inference_call_count_v1:    1
+  token_usage_v1:             2149 (in 961, out 1188)
+  invocation_duration_v1:     6.15s (model 6.113s, tool 0s, framework 0.034s)
+
+
