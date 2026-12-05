@@ -3,6 +3,15 @@
 Cambios al sistema, del más reciente al más antiguo. Cada entrada dice qué cambió y por qué.
 Las corridas de evals y el cambio entre ellas también se anotan aquí.
 
+## 2026-12-04 (despliegue en Cloud Run hecho; Adolfo)
+
+- **El sistema está desplegado** con el `Dockerfile` de Medina: https://reclutamiento-434029216058.us-central1.run.app/dev-ui/ (Cloud Run, `us-central1`, proyecto de Adolfo). Se revisó que `/dev-ui/` y `/list-apps` respondan y que aparezcan los 7 agentes.
+- **Modelo del despliegue: `gemini-3.5-flash-lite`.** Se desplegó con `gemini-3.6-flash`, pero el primer anuncio dio `429`: la cuota gratuita de ese modelo (20 llamadas al día por proyecto) ya estaba agotada por las corridas del red teaming. Se cambió con una variable de entorno, sin reconstruir la imagen. El comando para regresar está en la guía.
+- **Dos problemas que vale la pena saber** (detalle en `docs/DESPLIEGUE_Y_DEMO.md`, sección 3):
+  - una cuenta de facturación de prueba vencida se reabre con **Upgrade**, no agregando una tarjeta;
+  - un espacio después del `=` en el `.env` se guardaba en Secret Manager como parte de la llave. Se guardó una versión limpia y se destruyó la que tenía el espacio.
+- **Reportes fuera del repo:** se quitó `docs/reporte_adolfo/Reporte_Adolfo.docx`, igual que Medina quitó el suyo, porque se entregan aparte. El archivo se conserva en la computadora de Adolfo. `.gitignore` ahora ignora `docs/reporte_*/` y `Reporte_*.docx`, para que no se suban por accidente.
+
 ## 2026-12-05 (despliegue: Dockerfile y guía de demo; Medina)
 
 - `Dockerfile` y `.dockerignore` para Cloud Run (bono de despliegue): imagen `python:3.12-slim` con `uv`, construye `data/base.sqlite` dentro de la imagen y sirve `adk web` en `$PORT`. La llave entra por Secret Manager, nunca en la imagen. Se probó en local: se construye, arranca y `/list-apps` muestra los 7 agentes, incluido `sistema`. Falta desplegarlo con una cuenta de Google Cloud.

@@ -27,3 +27,7 @@ data/raw/**/fuente/
 
 # Archivos temporales de Word mientras un documento está abierto
 ~$*
+
+# Los reportes se entregan aparte, no se versionan
+docs/reporte_*/
+Reporte_*.docx
