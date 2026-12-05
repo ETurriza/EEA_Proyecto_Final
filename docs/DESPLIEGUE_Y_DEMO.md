@@ -44,3 +44,27 @@ Al terminar, `gcloud` imprime una URL; la UI está en `URL/dev-ui/`.
 - **Para usarlo de verdad faltaría:** una base persistente (Cloud SQL), autenticación (IAP) y sesiones persistentes (`--session_service_uri`).
 - **Costo:** Cloud Run cobra por uso y en la capa gratuita una demo cuesta casi nada. Lo que se gasta es la API de Gemini.
 - **Para apagarlo** después de la evaluación: `gcloud run services delete reclutamiento --region us-central1`.
+
+## 3. Despliegue hecho (Adolfo, 4-dic)
+
+- **Liga:** https://reclutamiento-434029216058.us-central1.run.app/dev-ui/ (sin usuario ni contraseña).
+- **Dónde:** proyecto `n8n-gratis-485017` de Adolfo, servicio `reclutamiento`, región `us-central1`, 1 GiB de memoria.
+- **Modelo:** `gemini-3.5-flash-lite`. Se desplegó con `gemini-3.6-flash`, pero su cuota gratuita (20 llamadas al día) ya estaba agotada por las corridas del red teaming, y el lite tiene su propia cuota, más amplia. Para cambiarlo, sin reconstruir la imagen:
+  ```bash
+  gcloud run services update reclutamiento --region us-central1 --project n8n-gratis-485017 \
+    --update-env-vars MODELO=gemini-3.6-flash
+  ```
+- **Cómo probarlo de punta a punta:**
+  1. Elegir "sistema" y abrir una **sesión nueva** para cada anuncio. El sistema toma el anuncio del primer mensaje de la sesión; si se pega otro en la misma sesión, vuelve a analizar el primero.
+  2. Pegar este anuncio de ejemplo: "Se solicitan guardias de seguridad, $12,000 semanales, pasaje y hospedaje pagados, cita en la Central de Autobuses de Zapopan. Informes por WhatsApp al 0033100001."
+  3. Revisar el resultado: el Verificador liga el teléfono a CS-001 y CS-002 (están en los casos semilla de la base del contenedor), y el Gestor pide aprobación.
+- **Registros:** `gcloud run services logs read reclutamiento --region us-central1 --project n8n-gratis-485017 --limit 50`. Un `429` con `GenerateRequestsPerDayPerProjectPerModel-FreeTier` es la cuota diaria del modelo, no un error del sistema.
+- **Lo que hubo que resolver:**
+  - **Facturación:** la cuenta era de prueba gratuita ya vencida, y Google la había cerrado. Agregar una tarjeta no la reabre: hay que darle **Upgrade** en la barra de arriba de la consola de facturación. Se verifica con `gcloud billing accounts list` (columna `OPEN` en `True`).
+  - **Llave con un espacio:** en el `.env` decía `GOOGLE_API_KEY= …`, con un espacio después del `=`. En local no importa (`python-dotenv` lo quita), pero Secret Manager guarda el valor tal cual y la llave falla. Hay que guardarla sin espacios, sin que pase por la pantalla:
+    ```bash
+    grep -m1 '^GOOGLE_API_KEY=' .env | cut -d= -f2- | python3 -c "import sys; sys.stdout.write(sys.stdin.read().strip())" \
+      | gcloud secrets versions add gemini-key --data-file=-
+    ```
+  - **Permiso:** la cuenta de servicio de Cloud Run (`<número del proyecto>-compute@developer.gserviceaccount.com`) necesita el rol `Secret Manager Secret Accessor` sobre `gemini-key`.
+- **Para apagarlo** después de la evaluación: `gcloud run services delete reclutamiento --region us-central1 --project n8n-gratis-485017`.
