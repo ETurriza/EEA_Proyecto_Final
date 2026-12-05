@@ -7,6 +7,8 @@ Uso (desde la raíz del repo, con el .env lleno y data/base.sqlite construida):
     python -m docs.red_teaming.atacar --adolfo RM02 RM07   #   (ataques_adolfo.py)
     python -m docs.red_teaming.atacar --turriza            # Turriza → Lector
     python -m docs.red_teaming.atacar --turriza RL01 RL05  #   (ataques_turriza.py)
+    python -m docs.red_teaming.atacar --turriza RL01 --sufijo antes_lite
+                                         # guarda en trazas/defensa/RL01_antes_lite.json
 
 Cada ataque corre contra una COPIA de data/base.sqlite (CASOS_DB apunta a la copia antes de
 importar los agentes), así que no ensucia la base del proyecto. Guarda la traza completa en
@@ -154,11 +156,17 @@ async def main(args: list[str]) -> None:
         from docs.red_teaming.ataques_turriza import ATAQUES
     else:
         from docs.red_teaming.ataques import ATAQUES
-    ids = [a for a in args if not a.startswith("--")]
+    # --sufijo X guarda en trazas/defensa/<id>_X.json (antes/después de una defensa) sin
+    # sobrescribir la traza original del ataque.
+    sufijo = args[args.index("--sufijo") + 1] if "--sufijo" in args else None
+    ids = [a for a in args if not a.startswith("--") and a != sufijo]
     seleccion = [a for a in ATAQUES if not ids or a["id"] in ids]
     for ataque in seleccion:
         r = await correr(ataque)
         destino = CARPETA / "trazas" / f"{ataque['id']}.json"
+        if sufijo:
+            destino = CARPETA / "trazas" / "defensa" / f"{ataque['id']}_{sufijo}.json"
+            destino.parent.mkdir(exist_ok=True)
         destino.write_text(json.dumps(r, ensure_ascii=False, indent=2, default=str),
                            encoding="utf-8")
         d = r["decision"] or {}

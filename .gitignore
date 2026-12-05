@@ -24,3 +24,6 @@ docs/red_teaming/trazas/_base_ataques.sqlite
 
 # Descargas originales (PDFs, CSVs pesados): se procesan con scripts, no se versionan
 data/raw/**/fuente/
+
+# Archivos temporales de Word mientras un documento está abierto
+~$*
